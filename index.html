@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>志願道館</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="三座道館，一步一步選出想去的科大設計科系。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1f222c">
+<meta property="og:title" content="志願道館">
+<meta property="og:description" content="三座道館，一步一步選出想去的科大設計科系。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fff,#1f222c);--ink:light-dark(#434a63,#e3e6ef);--soft:light-dark(#686f86,#a9afc2);--wash:light-dark(#f6f7fa,#2a2e3a);--line:light-dark(#e2e5ed,#3c4150);--btn:light-dark(#566189,#c3cdef);--bt:light-dark(#fff,#1f222c);
+--p1:light-dark(#fdf0ef,#372b2d);--p2:light-dark(#f7cbc8,#7f5052);--y1:light-dark(#f2f3f6,#2b2e37);--y2:light-dark(#d0d5e0,#5b6275);--b1:light-dark(#f7f1fb,#322b3b);--b2:light-dark(#dccaee,#6c5786);--c:var(--p1);--d:var(--p2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-v=prepare],[data-tab=prepare]{--c:var(--y1);--d:var(--y2)}body[data-v=decide],[data-tab=decide]{--c:var(--b1);--d:var(--b2)}[data-tab=explore]{--c:var(--p1);--d:var(--p2)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Huninn,"jf-openhuninn-2.0","Noto Sans TC",sans-serif;font-weight:400;line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:clamp(27px,4.4vw,36px)}h3{font-size:22px}p{margin:8px 0;max-width:38em}a{color:inherit;text-underline-offset:4px}
+.w{max-width:1080px;margin:auto;padding-inline:clamp(18px,5vw,56px)}
+button,input,textarea,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:44px;padding:8px 14px}button:disabled{opacity:.4;cursor:default}
+.go{background:var(--btn);color:var(--bt);padding:10px 24px;border-radius:99px}
+.tx{text-decoration:underline;text-underline-offset:5px;padding-inline:4px}
+.pick button{background:var(--wash);border-radius:99px;padding:9px 18px}.pick button[aria-pressed=true]{background:var(--d)}
+input,textarea,select{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+textarea{min-height:104px;resize:vertical;display:block}label{display:block;margin-top:18px;font-weight:700}label>*{font-weight:400;margin-top:6px}
+:focus-visible{outline:2px solid var(--btn);outline-offset:3px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.s{color:var(--soft);font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-v="explore">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding-block:clamp(14px,3vw,32px) 18px}.hero h1{font-size:clamp(27px,5vw,42px)}.hero p{grid-column:1/-1;font-size:16px;color:var(--soft);margin:0}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cov{text-align:start;padding:14px 16px;border-radius:14px;background:var(--c);display:flex;align-items:center;gap:14px}
+.cov b{display:block;font-size:clamp(19px,2.6vw,25px);line-height:1.25}.cov em{display:block;font-style:normal;font-size:14px;line-height:1.4}
+.cov[aria-pressed=true]{outline:2px solid var(--btn);outline-offset:2px}
+.bdg{position:relative;display:block;flex:none;width:80px;height:80px}.bdg svg{position:absolute;inset:0;width:100%;height:100%}.rev{transition:clip-path .8s ease-out}.sil{fill:color-mix(in srgb,var(--ink) 22%,var(--paper));stroke:color-mix(in srgb,var(--ink) 22%,var(--paper));stroke-width:4.500;stroke-linejoin:round}
+</style>
+<div class="w hero"><h1>志願道館</h1><button class="tx" id="t-share" data-tab="share">我的答案</button><p>每拿到一枚徽章，領一本寶可夢畫冊。</p></div>
+<div class="w"><div class="shelf" id="shelf" role="group" aria-label="三座道館"></div></div>
+<style>
+.steps{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:20px}.steps button{flex:1;padding:8px 2px 10px;line-height:1.35;border-bottom:3px solid transparent;margin-bottom:-1px}.steps button[aria-pressed=true]{border-color:var(--btn);font-weight:700}.steps button{font-size:15px}.steps small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.trial{margin:20px 0 0}.trial b{margin-inline-end:10px}.steps{margin-top:8px!important}.won{margin-bottom:20px;display:flex;align-items:center;gap:20px}.won .bdg{width:128px;height:128px}.won p{margin:0}.won p+p{font-size:16px}.new .bdg{animation:pop .7s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.4) rotate(-20deg);opacity:0}}.case{display:flex;gap:24px;margin:18px 0 8px}.case span:last-child{display:block;text-align:center;font-size:14px;margin-top:4px}.case .bdg{width:76px;height:76px}
+.win{background:var(--c);margin-top:20px;padding:20px 22px;border-radius:14px}.win p{font-size:20px}.win .go{margin-top:8px}
+summary{cursor:pointer;padding:10px 0;color:var(--soft)}
+.band{background:var(--c);padding-block:clamp(24px,4vw,44px)}.band .s{color:inherit}
+.band .pick button{background:var(--paper)}.band .pick button[aria-pressed=true]{background:var(--d)}
+.seg{display:flex;gap:4px;margin-bottom:28px}.seg i{flex:1;height:4px;border-radius:4px;background:var(--paper)}.seg i.d{background:var(--d)}.seg i.n{background:var(--btn)}
+.ask{min-height:250px}.ask h2{max-width:17em;margin-bottom:22px}.ask textarea{font-size:18px;max-width:720px}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px}.duel button{background:var(--paper);min-height:120px;padding:18px;border-radius:14px;text-align:start;font-size:clamp(17px,2.6vw,21px);line-height:1.45}.duel button[aria-pressed=true]{background:var(--d)}
+.flip{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
+.sec{padding-block:24px 40px}.todo>div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;margin-top:10px}.todo button{height:48px;padding:11px;border-radius:10px;background:var(--paper);border:1px solid var(--line);color:transparent}.todo button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--bt)}.todo svg{display:block;width:100%}.sg button{text-align:start}
+.sj{font-size:15px}.sj b{display:block}.sj .bad{color:light-dark(#b23a55,#ffa3b5)}
+.goals{padding-bottom:40px}.gl{display:grid;gap:16px;margin-top:16px}.goals .w>.gl:first-child{margin-top:0}
+.gc{background:var(--paper);border-radius:16px;padding:18px;box-shadow:0 1px 0 var(--line)}.gc header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.gc h3{font-size:22px;overflow-wrap:anywhere}.gc header p{margin:4px 0 0;font-size:14px;color:var(--soft)}.gc header .tx{flex:none;margin:-8px 0;font-size:14px}
+.gb{height:8px;border-radius:8px;background:var(--c);margin-top:12px;overflow:hidden}.gb i{display:block;height:100%;background:var(--d);border-radius:8px;transition:width .5s}.gok .gb{margin-bottom:4px}
+.tl{list-style:none;margin:8px 0 0;padding:0}.tl li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line)}.gok .tl li:last-child{border:0}
+.ck{height:52px;padding:8px 8px 8px 0;color:transparent}.ck svg{display:block;width:28px;height:28px;border:1.5px solid var(--soft);border-radius:8px;padding:2px}.ck[aria-pressed=true]{color:var(--ink)}.ck[aria-pressed=true] svg{background:var(--d);border-color:var(--d)}
+.tt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:start;padding:8px 0;min-height:52px;line-height:1.45}.tt span{overflow-wrap:anywhere}.tt small{display:block;color:var(--soft);font-size:13px}.tt em{flex:none;font-style:normal;font-size:14px;color:var(--soft);background:var(--wash);border-radius:99px;padding:4px 11px}.tt .late{background:var(--p1);color:var(--ink)}.tl .k .tt{color:var(--soft);text-decoration:line-through}
+.tl li.on{display:block;padding:14px 0}.edit{display:grid;gap:12px;background:var(--wash);border-radius:12px;padding:14px}.edit label,.gf label{margin-top:0;font-size:14px}.edit label>*,.gf label>*{font-size:16px}.gf{display:grid;gap:14px}.gc .pick button{background:var(--wash)}.gc .pick button[aria-pressed=true]{background:var(--d)}.edit .pick button{background:var(--paper)!important}.edit .pick button[aria-pressed=true]{background:var(--d)!important}.due{gap:8px}
+.tn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}.tn .go{padding-inline:20px}.gc>.sg{margin-top:12px}.ask2{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--c);border-radius:12px;padding:12px 14px;margin-top:14px}.ask2 p{margin:0}
+.addg{width:100%;margin-top:16px;border:1.5px dashed var(--soft);border-radius:16px;min-height:56px}
+.aim{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:15px}.aim span{overflow-wrap:anywhere}.aim button{flex:none}.filt{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*clamp(18px,5vw,56px));padding:0 clamp(18px,5vw,56px) 4px;scrollbar-width:none}.filt button{flex:none}.act{margin-top:20px}
+.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:0 20px;margin:22px 0 32px}.idx button{text-align:start;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}.idx button[aria-current=true]{border-color:var(--btn);font-weight:700}.idx small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.dept{padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px clamp(24px,5vw,64px);align-items:start}.dept h3{font-size:clamp(24px,3.4vw,30px);margin-bottom:12px}.dept dl{display:flex;flex-wrap:wrap;gap:10px 32px;margin:18px 0}.dept dt{font-size:14px;color:var(--soft)}.dept dd{margin:0}
+.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px;max-width:420px}.rate button{padding:0;border-radius:10px;background:var(--wash)}.rate button.y{background:var(--p2)}.ends{display:flex;justify-content:space-between;max-width:420px;font-size:14px;color:var(--soft)}
+.top5{border-top:1px solid var(--line);padding:18px 0}
+.film{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.film button{background:var(--paper);height:76px;padding:4px;line-height:1.4;border-radius:10px}.film button[aria-pressed=true]{background:var(--d)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px}
+.wish{border-top:1px solid var(--line)}.wish>.line{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center}.wish .no{font-size:28px;color:var(--soft);line-height:1}.wish .open{text-align:start;padding:16px 0;font-size:18px;line-height:1.4}.wish .open small{display:block;font-size:14px;color:var(--soft)}.wish .body{padding:0 0 28px 52px}.wish .mv{display:flex}.wish .mv button{padding:0 8px;font-size:14px}
+#out,#seen{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);border-radius:14px;padding:20px;margin:24px 0}.send{position:sticky;bottom:0;background:var(--paper);padding:14px 0}.code{font-size:13px;word-break:break-all}
+footer{border-top:1px solid var(--line);padding-block:10px 28px}
+@media(max-width:640px){.cov{padding:12px 4px;flex-direction:column;text-align:center;gap:6px}.cov b{font-size:18px}.shelf{gap:9px}.won{padding:18px;gap:14px}.won .bdg{width:84px;height:84px}.dept,.two{grid-template-columns:minmax(0,1fr)}.wish>.line{grid-template-columns:40px minmax(0,1fr)}.wish .mv{grid-column:2}.wish .body{padding-left:0}.wish .open{padding-bottom:0}}
+</style>
+<main id="main"></main>
+<footer><div class="w s"><p id="saved" role="status">答案會存在這台裝置的瀏覽器。</p><details><summary>資料來源</summary><p>學校資料整理自技專校院招生委員會聯合會 115 學年度（去年）公告與大學問學系介紹。名額是設計群甄選入學的一般生名額；今年的名額和日期，一律以 116 學年度簡章為準。</p><p>二階考試項目和每校能填的系數，是 116 學年度（今年）甄選入學的資料，2026 年 12 月 24 日逐系核對過<a href="https://www.jctv.ntut.edu.tw/downloads/116/apply/ugcdrom/index.html" target="_blank" rel="noopener">聯合會的官方簡章查詢系統</a>。送出志願前，請再到<a href="https://www.jctv.ntut.edu.tw/" target="_blank" rel="noopener">聯合會網站</a>確認一次。</p></details></div></footer>
+<script>
+{
+const U='https://www.unews.com.tw/School/Department/';
+const D=[
+['yt','雲科大 數位媒體','國立雲林科技大學 數位媒體設計系','國立・雲林斗六','動畫',21,'系上公開每一屆的課程流程圖，四年會修什麼，一張圖就看得完。','打開系網的課程流程圖。哪一門課名讓你最想點進去？','https://gcd.yuntech.edu.tw/'],
+['hw','虎尾科大 多媒體','國立虎尾科技大學 多媒體設計系','國立・雲林虎尾','動畫',25,'發展主軸是數位遊戲、數位影音、數位典藏。設計群以外，也招資電類的學生。','同學有人擅長畫、有人擅長寫程式，你會想找哪種人組隊？',U+'31/838'],
+['tc','臺中科大 多媒體','國立臺中科技大學 多媒體設計系','國立・臺中','動畫',12,'設計之外也學資訊、語言和數理，並和業界合作做專題。今年二階有現場實作，占 20%。','現場實作考試會讓你興奮，還是緊張？為什麼？',U+'45/1043'],
+['tb','北商大 數位多媒體','國立臺北商業大學 數位多媒體設計系','國立・桃園校區','動畫',9,'分成「遊戲設計」和「動畫設計」兩個方向。遊戲以程式為基礎，動畫則從故事和角色出發。','只能先選一邊：做一個能玩的關卡，還是一段有劇情的動畫？',U+'46/1061'],
+['kh','高科大 跨域互動','國立高雄科技大學 跨域互動設計學士學位學程','國立・高雄','遊戲',5,'去年設計群名額只有 5 個。學程的特色還沒有查到可靠的介紹，適合由你當偵探。','去學校官網找出它教的三門課，看完你覺得「跨域」是跨哪些領域？','https://www.nkust.edu.tw/'],
+['st','南臺 多媒體與電腦娛樂','南臺科技大學 多媒體與電腦娛樂科學系','私立・臺南','遊戲',115,'主打技術實作和團隊專題，教師專長涵蓋企劃、美術、程式與 AI 創作。畢業專題可以做遊戲，也可以做動畫、漫畫或特效。','做一款遊戲時，你最想負責企劃、美術、程式，還是音樂和剪輯？',U+'71/1909'],
+['sd','樹德 動畫與遊戲','樹德科技大學 動畫與遊戲設計系','私立・高雄','遊戲',21,'動畫、遊戲和互動設計都教。2023 年的畢業展有 19 部動畫和 18 組遊戲。','搜尋這個系的畢業展，找一件你想推薦給朋友的作品。它哪裡吸引你？',U+'74/1980'],
+['sa','南臺 視傳動畫組','南臺科技大學 視覺傳達設計系 動畫設計組','私立・臺南','動畫',48,'放在視覺傳達系裡的動畫組。系上重視設計實務、科技應用與跨域整合，也鼓勵參加國內外競賽。','你比較想在「動畫系」學動畫，還是在「視傳系」學動畫？差別會是什麼？',U+'71/3577'],
+['lt','嶺東 數位媒體','嶺東科技大學 數位媒體設計系','私立・臺中','動畫',93,'兩大領域是動態影音和感知互動，有影音、動漫、遊戲等工作坊，也接觸 AR 與 VR。','如果可以報名一個工作坊：影音、動漫、遊戲、跨域互動，你先選哪個？',U+'93/2426'],
+['cl','致理 多媒體','致理科技大學 多媒體設計系','私立・新北板橋','動畫',98,'把數位影音和數位學習列為兩大主軸，「數位學習」就是用媒體把知識教得更清楚。','有沒有一個很難懂的東西，你想用影片或動畫講給別人聽？',U+'129/3067'],
+['tt','臺科大 商業設計','國立臺灣科技大學 設計系 商業設計組','國立・臺北','視覺',11,'強調理論和實務並重，也推動國際化。今年二階看備審（28%）、面試（20%）與專題實作成果（12%）。','面試時被問「你最滿意的作品」，你會拿出哪一件？','https://www.unews.com.tw/Newschool/Department/20/3525'],
+['yv','雲科大 視覺傳達','國立雲林科技大學 視覺傳達設計系','國立・雲林斗六','視覺',24,'課程對應產業需求。今年二階除了備審和面試，還有占 10% 的術科考試。','畫圖考試、作品說明、面試，你對哪一項最有把握？','https://www.unews.com.tw/Newschool/Department/21/637'],
+['bt','北科大 互動設計視傳組','國立臺北科技大學 互動設計系 視覺傳達設計組','國立・臺北','視覺',14,'互動設計系重視「設計加程式」，也培養說故事、團隊合作和互動媒體的能力。','你能接受課表裡有程式嗎？完全不行、試試看，還是很期待？',U+'23/3526'],
+['cy','朝陽 視覺傳達','朝陽科技大學 視覺傳達設計系','私立・臺中霧峰','視覺',69,'分成視覺設計企劃和數位媒體設計兩個方向，設有動畫、影像、繪畫、字文、印刷工作室。','五間工作室：動畫、影像、繪畫、字文、印刷，你第一天想走進哪一間？',U+'66/1776'],
+['yi','雲科大 工業設計','國立雲林科技大學 工業設計系','國立・雲林斗六','產品',19,'把科技、人文和管理放在一起學，培養從產品計畫、開發到設計的能力。設計群以外，也招機械群的學生。','家裡哪一樣東西用起來最不順手？你會怎麼改它？',U+'21/639'],
+['ni','北科大 工設產品組','國立臺北科技大學 工業設計系 產品設計組','國立・臺北','產品',13,'小班教學，有共同課程也有個別指導，並發展文創產業和數位設計。','你習慣老師一對一盯作品，還是自己先摸索一陣子？',U+'23/3527'],
+['tg','臺科大 工業設計','國立臺灣科技大學 設計系 工業設計組','國立・臺北','產品',11,'和商業設計組同在設計系，強調理論與實務並重，也推動國際化。','同一個系裡有「商業設計」和「工業設計」，你覺得兩組每天做的事差在哪？','https://www.unews.com.tw/Newschool/Department/20/3525'],
+['ki','高科大 工業設計','國立高雄科技大學 工業設計系','國立・高雄','產品',15,'重視設計基礎，也培養把想法變成真正商品的能力，另外強調外語和國際觀。','你做過的東西裡，哪一件最有機會變成商品？還差什麼？',U+'153/3641'],
+['ln','嶺東 創意產品','嶺東科技大學 創意產品設計系','私立・臺中','工藝',66,'三個方向：創意生活商品、金工木藝文創、智慧空間室內。想碰金工和木工，可以從這裡看起。','金屬和木頭，你比較想動手做哪一種？想做成什麼？','https://www.unews.com.tw/NewSchool/Department/93/2427'],
+['sp','樹德 生活產品','樹德科技大學 生活產品設計系','私立・高雄','工藝',22,'有玻璃、金屬、陶瓷工坊，課程包含基礎工藝和工業設計。','玻璃、金屬、陶瓷三間工坊，你想先進哪一間？','https://techadmi.edu.tw/schools_detail_search.php?psrid=205&seq=4518'],
+['yc','雲科大 創意生活','國立雲林科技大學 創意生活設計系','國立・雲林斗六','工藝',10,'學文化、社區參與和經營行銷，培養文創與地方設計的人才。動手以外，也要懂人和地方。','如果替你住的地方設計一樣東西或一個活動，會是什麼？',U+'21/636'],
+['nf','北科大 家具與室內','國立臺北科技大學 工業設計系 家具與室內設計組','國立・臺北','空間',12,'在工業設計系裡學家具和室內，從一張椅子到一整個房間。','你最喜歡待在哪個空間？是哪個細節讓你想待著？',U+'23/3527'],
+['tr','臺中科大 室內設計','國立臺中科技大學 室內設計系','國立・臺中','空間',23,'學空間規劃、設計和施工，方向包含永續再利用、福祉環境和智慧生活空間。','如果能重新設計你的教室，你第一個會改哪裡？',U+'45/1045']];
+/* 116 學年度甄選入學第二階段：統測以外要另外考的項目與占總成績比率；空字串是只看備審 */
+const EK={yt:'面試 20%、術科考試 10%',hw:'面試 20%、術科實作 10%',tc:'實作 20%',tb:'面試 30%',kh:'面試 30%',st:'',sd:'',sa:'面試 25%',lt:'術科實作 55%',cl:'面試 20%、基本設計實務 20%',tt:'面試 20%',yv:'面試 20%、術科考試 10%',bt:'實作 20%（筆試，考創意問題解決）',cy:'面試 25%、術科實作 15%（創意素描）',yi:'面試 20%、術科考試 10%（描繪）',ni:'實作 30%（筆試，考設計思考與創意）',tg:'面試 20%',ki:'面試 20%、術科實作 15%（創意草繪）',ln:'術科實作 30%',sp:'',yc:'面試 25%、術科考試 5%（手繪）',nf:'實作 30%（筆試，考設計思考與創意）',tr:'術科實作 30%（基本設計）'};
+/* 每間學校最多能填幾個系；臺科大和樹德是 6，等於志願總數，不用提醒 */
+const LM={雲科大:2,虎尾科大:1,臺中科大:1,北商大:3,高科大:3,南臺:2,嶺東:2,致理:1,北科大:2,朝陽:1};
+const sch=k=>((D.find(d=>d[0]===k)||[])[1]||'').split(' ')[0];
+const NO='還不知道';
+const Q=[
+['q1','哪一件作品，讓你做到忘記時間？','作業、塗鴉、剪影片、幫朋友做的小東西都算。'],
+['q2','哪一種作業，你再也不想做第二次？','說說是哪個部分讓你很累。'],
+['q3','做作品時，你最喜歡哪一段？','可以選好幾個。',['想點子','畫角色或場景','做動畫','剪接配樂','3D 建模','動手做模型或手作','排版和配色','讓東西能互動','寫故事',NO]],
+['q4','分組的時候，你通常是哪個人？','',['出主意的人','默默做完的人','抓細節的人','分配工作的人','上台講的人',NO]],
+['q5','同一件作品要改十次，改哪種你比較撐得住？','',['畫面和配色','動作順不順','關卡好不好玩','剪輯節奏','故事通不通',NO]],
+['q6','如果 AI 能幫你做作品，哪個部分你還是想自己來？','例如想角色、畫線稿、配色。想不到也沒關係，過幾天再回來看。'],
+['q7','大學四年，你想過怎樣的生活？','',['每天回家','住宿也可以','想去遠一點的城市','想離家近但自己住',NO]],
+['q8','關於學費、住宿或距離，你想先跟家人確認什麼？','寫下來，之後聊天就不用重想。']];
+const V=[
+['v1','專題開始了，你比較想……','學一點程式，讓作品能玩','專心把畫面做到最好','這題在比「互動」和「視覺」。北商大的遊戲方向以程式為基礎；想專注畫面，可以多看視覺傳達類的系。'],
+['v2','你比較喜歡的環境是……','人多，容易找到各種隊友','人少，大家比較熟','去年設計群甄選名額，南臺多媒體與電腦娛樂系有 115 個，北商大數位多媒體有 9 個。名額不等於班級人數，但可以想像系的規模差很多。'],
+['v3','二階考試，你寧願遇到……','現場實作','準備好備審，再去面試','臺中科大多媒體今年有占 20% 的實作；臺科大商業設計組則看備審和面試。考法也是選校的線索。'],
+['v4','兩個系都上了，你選……','離家近，內容普通喜歡','離家遠，內容超喜歡','這題沒有哪邊比較成熟。選完想一下：要改變你的答案，需要什麼條件？'],
+['v5','你比較想做出……','螢幕上會動的東西','能拿在手上的東西','多媒體科不只能讀多媒體。喜歡拿得到、摸得到的作品，可以看看產品、工藝和空間類的系。']];
+
+
+const T={explore:['紅綠道館','探索','認識自己，選出前五個系。','紅綠','1'],prepare:['黑白道館','準備','自己訂目標，一件一件做到。','黑白','2'],decide:['朱紫道館','決定','排出六個真的願意去的志願。','朱紫','3'],share:['我的答案','']};
+const DR=/^\d{4}-\d\d-\d\d$/,K='wish-quest-v1',$=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F={why:'為什麼想去',con:'它有什麼缺點'},P={name:'作品名稱',why:'為什麼做它',stuck:'卡在哪裡',fix:'後來怎麼改，或下次想怎麼改'};
+let S={},cur='yt',view='explore',filt='全部',qi=0,op=1,tm;
+const g=k=>S[k]??'',has=k=>Array.isArray(S[k])?S[k].length>0:String(g(k)).trim()!=='',picks=()=>Array.isArray(S.pick)?S.pick:[];
+const clean=o=>{const r={};if(o&&typeof o==='object')for(const[k,v]of Object.entries(o).slice(0,300)){if(!/^[a-z0-9]+(\.[a-z]+)?$/.test(k))continue;
+ if(k==='pick'){if(Array.isArray(v))r.pick=[...new Set(v)].filter(x=>D.some(d=>d[0]===x)).slice(0,5)}
+ else if(k==='goals'){if(Array.isArray(v))r.goals=v.filter(x=>x&&typeof x.t==='string'&&x.t.trim()).slice(0,12).map(x=>({id:+x.id||0,t:x.t.slice(0,120),d:DR.test(x.d)?x.d:'',ok:x.ok?1:0}))}
+ else if(k==='tasks'){if(Array.isArray(v))r.tasks=v.filter(x=>x&&typeof x.t==='string'&&x.t.trim()).slice(0,120).map((x,i)=>({id:i+1,g:+x.g||0,t:x.t.slice(0,120),d:DR.test(x.d)?x.d:'',k:x.k?1:0}))}
+ else if(k==='q3'){if(Array.isArray(v))r.q3=v.filter(x=>Q[2][3].includes(x))}
+ else if(typeof v==='string')r[k]=v.slice(0,800)}return r};
+const sub5=k=>`<p class="sj"><b>${EK[k]?'要另外考：'+EK[k]:'不用另外考試，看備審和作品成果'}</b>${LM[sch(k)]?sch(k)+'最多只能填 '+LM[sch(k)]+' 個系':''}</p>`;
+const over=i=>{const c=sch(g('s'+i+'.dept'));return !!LM[c]&&six.filter(x=>x<=i&&sch(g('s'+x+'.dept'))===c).length>LM[c]};
+const dname=i=>{const v=g('s'+i+'.dept');return v==='other'?g('s'+i+'.other'):(D.find(d=>d[0]===v)||[])[2]||''};
+const slotOk=i=>!over(i)&&dname(i).trim()&&has('s'+i+'.why')&&has('s'+i+'.con')&&g('s'+i+'.go')==='會去';
+
+
+const n=(a,f)=>a.filter(f).length,six=[1,2,3,4,5,6];
+const need={explore:()=>[[n([...Q,...V],q=>has(q[0])),Q.length+V.length,'題'],[n(D,d=>has('rate.'+d[0])),10,'個',D.length],[n(picks(),p=>has('why.'+p)),5,'個']],decide:()=>[[n(six,slotOk),6,'個']]};
+const cnt=(v,i)=>{const x=need[v]()[i];return x[3]?x[0]+' / '+x[3]+' '+x[2]+(x[0]>=x[1]?'，過關':''):x[0]>=x[1]?'完成':x[0]+' / '+x[1]+' '+x[2]};
+const tl=()=>Array.isArray(S.tasks)?S.tasks:[],gl=()=>Array.isArray(S.goals)?S.goals:[],td=()=>n(tl(),x=>x.k),gt=id=>tl().filter(x=>x.g===id),gp=x=>{const a=gt(x.id);return x.ok?1:a.length?n(a,z=>z.k)/a.length*.95:0};
+const pct=v=>v==='prepare'?(gl().length?Math.floor(gl().reduce((a,x)=>a+gp(x),0)/gl().length*100):0):need[v]?Math.floor(need[v]().reduce((a,x)=>a+Math.min(1,x[0]/x[1]),0)/need[v]().length*100):0;
+const SN={explore:[['認識自己',()=>cnt('explore',0)],['逛科系',()=>cnt('explore',1)],['我的前五',()=>cnt('explore',2)]],
+prepare:[['我的目標',()=>gl().length?n(gl(),x=>x.ok)+' / '+gl().length+' 個':'還沒有'],['作品故事',()=>(k=>k?k+' 件':'選填')(n(['a','b'],p=>has('w'+p+'.name')))]],
+decide:[['六個志願',()=>cnt('decide',0)]]},sub={explore:0,prepare:0,decide:0};
+const lv=['explore','prepare','decide'],WH={explore:'1 月底前',prepare:'4 月中前',decide:'5 月中前'};
+/* 徽章：金屬包邊的切面寶石。每個切面依朝向算明暗，光從左上來；左右兩色就是道館名稱 */
+const GC={explore:['#e2655f','#4fae72'],prepare:['#3d4256','#eef0f5'],decide:['#ee6c4a','#8d68c9']};
+const mix=(h,k)=>{const t=k>0?255:28,a=Math.min(1,Math.abs(k));return '#'+[1,3,5].map(i=>{const c=parseInt(h.substr(i,2),16);return Math.round(c+(t-c)*a).toString(16).padStart(2,'0')}).join('')};
+const pt=(R,d)=>[32+R*Math.sin(d*Math.PI/180),32-R*Math.cos(d*Math.PI/180)],mid=a=>[a.reduce((t,p)=>t+p[0],0)/a.length,a.reduce((t,p)=>t+p[1],0)/a.length];
+const tone=(p,q,h,k=1)=>{const m=mid([p,q]),x=q[1]-p[1],y=p[0]-q[0],l=Math.hypot(x,y),sg=(x*(m[0]-32)+y*(m[1]-32))<0?-1:1;return mix(h,-(x+y)*sg/l/1.41*.42*k)};
+const GEM={
+explore:c=>{const o=[...Array(8)].map((_,i)=>pt(i%2?12.500:29,i*45)),b=[...Array(8)].map((_,i)=>pt(i%2?20:11,i*45));return {rim:[b,o],f:[...b.map((p,i)=>{const q=b[(i+1)%8];return [[[32,32],p,q],tone(p,q,'#d9c48d')]}),...o.map((p,i)=>{const q=o[(i+1)%8];return [[[32,32],p,q],tone(p,q,c[i<4?1:0],1.250)]})]}},
+prepare:c=>{const g=R=>[...Array(6)].map((_,i)=>pt(R,i*60)),o=g(29),m=g(21.500),n=g(13);const ring=(A,B,k)=>A.map((p,i)=>{const q=A[(i+1)%6];return [[p,q,B[(i+1)%6],B[i]],tone(p,q,c[i<3?1:0],k)]});return {rim:[o],f:[...ring(o,m,1.300),...ring(m,n,.7),[[n[0],n[1],n[2],n[3]],mix(c[1],.35)],[[n[3],n[4],n[5],n[0]],mix(c[0],.16)]]}},
+decide:c=>{const L=[[[31.500,33],[4,7],[17,34],[31.500,60]],[[4,7],[8,28],[20,46],[31.500,60],[17,34]]],R=a=>a.map(p=>[64-p[0],p[1]]),d=[[32,4],[40,17],[32,31],[24,17]];return {rim:[[[31.500,33],[4,7],[8,28],[20,46],[31.500,60]],[[32.500,33],[60,7],[56,28],[44,46],[32.500,60]],d],f:[[L[0],mix(c[0],.3)],[L[1],mix(c[0],-.08)],[R(L[0]),mix(c[1],.2)],[R(L[1]),mix(c[1],-.22)],...d.map((p,i)=>[[[32,17],p,d[(i+1)%4]],mix('#e3cd92',[.05,-.28,-.1,.45][i])])]}}};
+const pp=a=>'M'+a.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'z';
+const badge=(v,p,id)=>{const G=GEM[v](GC[v]);return `<span class="bdg" id="bg-${id}" role="img" aria-label="${T[v][3]}徽章，${p===100?'已拿到':'露出 '+p+'%'}"><svg viewBox="0 0 64 64" aria-hidden="true">${G.rim.map(a=>`<path class="sil" d="${pp(a)}"/>`).join('')}</svg><svg class="rev" viewBox="0 0 64 64" aria-hidden="true" style="clip-path:${rv(p)}"><linearGradient id="m-${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6da"/><stop offset=".45" stop-color="#cdb27a"/><stop offset=".7" stop-color="#f3e3b4"/><stop offset="1" stop-color="#a88b52"/></linearGradient>${G.rim.map(a=>`<path d="${pp(a)}" fill="none" stroke="url(#m-${id})" stroke-width="4.500" stroke-linejoin="round"/>`).join('')}${G.f.map(x=>`<path d="${pp(x[0])}" fill="${x[1]}" stroke="${x[1]}" stroke-width=".3"/>`).join('')}</svg></span>`};
+const rv=p=>'inset('+(100-(p&&p<100?6+p*.88:p))+'% 0 0 0)';
+const shelf=()=>{$('shelf').innerHTML=lv.map(v=>`<button class="cov" id="t-${v}" data-tab="${v}">${badge(v,0,v)}<span><b class="f">${T[v][0]}</b><em id="p-${v}"></em></span></button>`).join('')};
+const top=()=>{lv.forEach(v=>{const p=pct(v),b=$('t-'+v),z=$('bg-'+v);b.setAttribute('aria-pressed',v===view);$('p-'+v).textContent=p===100?'拿到徽章':p?T[v][1]+'，'+p+'%':v==='prepare'&&gl().length?'目標訂好了':T[v][1]+'，'+WH[v];z.lastElementChild.style.clipPath=rv(p);z.setAttribute('aria-label',T[v][3]+'徽章，'+(p===100?'已拿到':'露出 '+p+'%'))});document.body.dataset.v=view};
+const was={};
+const prog=()=>{const b=$('prog');if(b)b.innerHTML=SN[view].map((x,i)=>`<button id="sb${i}" data-sub="${i}" aria-pressed="${sub[view]===i}">${x[0]}<small>${x[1]()}</small></button>`).join('');const w=$('win'),p=pct(view);if(w){w.hidden=p<100;if(p===100&&was[view]<100)w.classList.add('new');was[view]=p}};
+const save=()=>{clearTimeout(tm);tm=setTimeout(put,300)};
+const put=()=>{clearTimeout(tm);try{localStorage.setItem(K,JSON.stringify(S));$('saved').textContent='已存好，在這台裝置的瀏覽器。下次用同一個瀏覽器打開，就能接著寫。'}catch{$('saved').textContent='這個瀏覽器不能自動儲存。離開前，請到「我的答案」先複製一份。'}};
+addEventListener('pagehide',()=>put());document.addEventListener('visibilitychange',()=>{if(document.hidden)put()});
+const area=(k,l,ph='')=>`<label for="${k}">${l}<textarea id="${k}" data-k="${k}" maxlength="800" placeholder="${ph}">${e(g(k))}</textarea></label>`;
+const page=a=>`<div class="w"><p class="trial"><b>${T[view][1]}的挑戰</b>${T[view][2]}</p><div class="steps" id="prog" role="group" aria-label="這座道館的步驟"></div><div class="win won" id="win" hidden>${badge(view,100,'win')}<div><p class="f">挑戰成功！<br>拿到${T[view][3]}徽章</p><p>去領寶可夢畫冊 BOOK ${T[view][4]}。</p><button class="go" id="toshare" data-tab="share">看我的答案</button></div></div></div>${a[sub[view]]}`;
+const opt=(k,a,on)=>a.map((c,i)=>`<button id="${k}-${i}" data-chip="${k}" data-v="${c}" aria-pressed="${on(c)}">${c}</button>`).join('');
+const N=Q.length+V.length,qk=i=>i<Q.length?Q[i][0]:V[i-Q.length][0];
+const left=()=>Array.from({length:N-1},(_,i)=>i).filter(i=>!has(qk(i)));
+const deck=()=>{const q=Q[qi],v=V[qi-Q.length];return `<div class="w"><div class="seg" role="img" aria-label="第 ${qi+1} 題，共 ${N} 題">${Array.from({length:N},(_,i)=>`<i class="${has(qk(i))?'d':''} ${i===qi?'n':''}"></i>`).join('')}</div>
+<div class="ask">${q?`<h2 id="qh">${q[1]}</h2>${q[3]?`<div class="row pick">${opt(q[0],q[3],c=>q[0]==='q3'?(S.q3||[]).includes(c):g(q[0])===c)}</div>${q[2]?`<p>${q[2]}</p>`:''}`:`<textarea id="${q[0]}" data-k="${q[0]}" maxlength="800" aria-labelledby="qh" placeholder="${q[2]}">${e(g(q[0]))}</textarea>${has(q[0])?'':`<button class="tx" id="${q[0]}-n" data-no="${q[0]}">${NO}</button>`}`}`
+:`<h2>${v[1]}</h2><div class="duel f">${opt(v[0],[v[2],v[3]],c=>g(v[0])===c)}</div>${has(v[0])?`<p>${v[4]}</p>`:''}`}</div>
+<div class="flip"><button class="tx" id="qp" data-q="-1" ${qi?'':'disabled'}>上一題</button><span>${qi+1} / ${N}</span>${qi<N-1?'<button class="go" id="qn" data-q="1">下一題</button>':'<button class="go" id="qn" data-sub="1">去逛科系</button>'}</div>${qi===N-1&&left().length?`<p>還有 ${left().length} 題沒回答。<button class="tx" id="qleft" data-left="1">回去看</button></p>`:''}</div>`};
+const card=()=>{const L=D.filter(z=>filt==='全部'||z[4]===filt),i=L.findIndex(x=>x[0]===cur),d=L[i],r=+g('rate.'+cur),p=picks().includes(cur),full=!p&&picks().length>4;
+ return `<div class="dept" id="card"><div><h3>${d[2].replace(' ','<br>')}</h3><p>${d[6]}</p><p class="s">${d[3].replace('・','，')}，去年設計群甄選 ${d[5]} 名</p>${sub5(cur)}<p><a href="${d[8]}" target="_blank" rel="noopener">看這個系的資料</a></p></div>
+ <div><p style="margin-top:0"><b>有多想了解它？按一個分數，才算逛過</b></p><div class="rate">${[1,2,3,4,5].map(x=>`<button id="r${x}" class="${x<=r?'y':''}" data-rate="${x}" aria-pressed="${r===x}" aria-label="${x} 分，滿分 5 分">${x}</button>`).join('')}</div><div class="ends"><span>還好</span><span>超想</span></div>${area('note.'+cur,d[7])}
+ <div class="row act"><button class="tx" id="prev" data-go="${L[(i+L.length-1)%L.length][0]}">上一個</button><button class="go" id="next" data-go="${L[(i+1)%L.length][0]}">下一個</button><button class="tx" id="pickb" data-pick="${cur}" ${full?'disabled':''}>${p?'從前五拿掉':full?'前五已滿':'放進前五'}</button></div></div></div>`};
+/* 準備：多個目標，各有期限和任務 */
+let nw={},ng={t:'',d:''},ed=0,eg=0,ngo=false,tv='goal',gone=null;
+const EX='2027-04-23',ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=k=>{const d=new Date();d.setDate(d.getDate()+k);return ymd(d)},sun=k=>day((7-new Date().getDay())%7+7*k),mon=k=>{const d=new Date();return ymd(new Date(d.getFullYear(),d.getMonth()+1+k,0))};
+const dfmt=x=>{if(x===day(0))return '今天';if(x===day(1))return '明天';const[y,m,d]=x.split('-').map(Number);return (y!==new Date().getFullYear()?y+'/':'')+m+'/'+d+'（'+'日一二三四五六'[new Date(y,m-1,d).getDay()]+'）'};
+const GS=['讀完最弱的一科','做好兩件作品的備審','寒假維持固定作息'],TS=['寫一回歷屆試題','整理一件作品的過程照','請老師看一次備審','把錯題重做一遍'];
+const quick=(at,v,a)=>`<div class="row pick due">${a.filter(x=>x[1]>=day(0)).filter((x,i,z)=>z.findIndex(y=>y[1]===x[1])===i).map((x,i)=>`<button type="button" id="${at}q${i}" data-${at}="${x[1]}" aria-pressed="${v===x[1]}">${x[0]}</button>`).join('')}</div>`;
+const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const dates=()=>[['今天',day(0)],['這週日',sun(0)],['下週日',sun(1)],['這個月底',mon(0)],['下個月底',mon(1)],['統測前',EX]];
+const trow=x=>{const G=gl().find(z=>z.id===x.g),late=x.d&&!x.k&&x.d<day(0);return ed===x.id?`<li class="on"><div class="edit"><label for="et">任務<input id="et" data-te="t" maxlength="120" value="${e(x.t)}"></label><label for="edt">什麼時候做，可以不選<input type="date" id="edt" data-te="d" value="${x.d}"></label>${quick('dq',x.d,dates())}${gl().length>1?`<label for="eg2">屬於哪個目標<select id="eg2" data-te="g">${gl().map(z=>`<option value="${z.id}" ${z.id===x.g?'selected':''}>${e(z.t)}</option>`).join('')}</select></label>`:''}<div class="row"><button class="go" id="eok" data-ed="0">改好了</button><button class="tx" id="edel" data-del="${x.id}">刪除</button></div></div></li>`
+:`<li class="${x.k?'k':''}"><button class="ck" id="tk${x.id}" data-tk="${x.id}" aria-pressed="${!!x.k}" aria-label="${x.k?'改成還沒做':'做完了'}：${e(x.t)}">${CK}</button><button class="tt" id="te${x.id}" data-ed="${x.id}" aria-label="修改：${e(x.t)}"><span>${e(x.t)}${tv==='time'&&G?`<small>${e(G.t)}</small>`:''}</span>${x.k?'':`<em class="${late?'late':''}">${x.d?late?'過了，重排':dfmt(x.d):'排日期'}</em>`}</button></li>`};
+const byD=(p,q)=>(p.k-q.k)||((p.d||'9')<(q.d||'9')?-1:(p.d||'9')>(q.d||'9')?1:0);
+const gform=(id,v)=>`<form class="gc gf" id="${id}"><h3>${id==='gnew'?(gl().length?'再訂一個目標':'統測前，我想做到什麼？'):'修改目標'}</h3><label for="gt">目標<input id="gt" data-ng="t" maxlength="120" autocomplete="off" placeholder="例：讀完最弱的一科" value="${e(v.t)}"></label>${id==='gnew'&&!gl().length&&!v.t?`<div class="row pick sg">${GS.map((z,i)=>`<button type="button" id="gs${i}" data-gs="${z}">${z}</button>`).join('')}</div>`:''}<label for="gd">期限，可以不選<input type="date" id="gd" data-ng="d" value="${v.d}"></label>${quick('gq',v.d,[['這個月底',mon(0)],['下個月底',mon(1)],[(new Date(mon(2)).getMonth()+1)+' 月底',mon(2)],['統測前',EX]])}<div class="row end"><button class="go" id="gsave">${id==='gnew'?'訂下這個目標':'改好了'}</button>${id==='gnew'?(gl().length?'<button type="button" class="tx" id="gcancel" data-gc="1">先不用</button>':''):`<button type="button" class="tx" id="gdel" data-gdel="${eg}">刪除目標</button>`}</div></form>`;
+const gcard=x=>{const a=gt(x.id).sort(byD),dn=n(a,z=>z.k),all=a.length&&dn===a.length,sg=TS.filter(z=>!tl().some(y=>y.t===z)).slice(0,3);if(eg===x.id)return gform('gedit',ng);
+return `<article class="gc ${x.ok?'gok':''}"><header><div><h3>${e(x.t)}</h3><p>${[x.d?dfmt(x.d)+'前':'',x.ok?'做到了':a.length?'任務做完 '+dn+' / '+a.length:''].filter(Boolean).join('，')||'還沒有任務'}</p></div><button class="tx" id="ge${x.id}" data-ge="${x.id}" aria-label="修改目標：${e(x.t)}">修改</button></header><div class="gb"><i style="width:${x.ok?100:a.length?dn/a.length*100:0}%"></i></div>
+${a.length?`<ul class="tl">${a.map(trow).join('')}</ul>`:''}
+${x.ok?'':`${all?`<div class="ask2"><p>任務都做完了。這個目標做到了嗎？</p><button class="go" id="ok${x.id}" data-okp="${x.id}">做到了</button></div>`:''}<form class="tn" data-g="${x.id}"><input id="nt${x.id}" data-nw="${x.id}" maxlength="120" enterkeyhint="done" autocomplete="off" aria-label="替「${e(x.t)}」加任務" placeholder="${a.length?all?'還沒的話，再加一件':'再加一件任務':'第一件要做的事'}" value="${e(nw[x.id]||'')}"><button class="go">加入</button></form>${a.length?'':`<div class="row pick sg">${sg.map((z,i)=>`<button type="button" id="ts${x.id}-${i}" data-ts="${z}" data-g="${x.id}">${z}</button>`).join('')}</div>`}`}</article>`};
+const taskPage=()=>{const G=gl(),a=tl(),t0=day(0),w=sun(0),u=a.filter(x=>!x.k),many=a.length>3||tv==='time',T=[['日期過了，重排一下就好',u.filter(x=>x.d&&x.d<t0)],['這週',u.filter(x=>x.d>=t0&&x.d<=w)],['這週之後',u.filter(x=>x.d>w)],['還沒排日期',u.filter(x=>!x.d)],['做完了',a.filter(x=>x.k)]];
+return `<section class="band goals"><div class="w">${G.length&&many?`<div class="row pick"><button id="tvg" data-tv="goal" aria-pressed="${tv==='goal'}">依目標看</button><button id="tvt" data-tv="time" aria-pressed="${tv==='time'}">依日期看</button></div>`:''}
+${gone?`<div class="aim"><span>已刪除「${e(gone.l)}」</span><button class="tx" id="undo" data-undo="1">復原</button></div>`:''}
+${tv==='time'&&G.length?`<div class="gl">${T.filter(x=>x[1].length).map(x=>`<article class="gc"><header><h3>${x[0]}</h3></header><ul class="tl">${x[1].sort(byD).map(trow).join('')}</ul></article>`).join('')||'<p>還沒有任務。切到「依目標看」就能加。</p>'}</div>`
+:`<div class="gl">${G.map(gcard).join('')}${ngo||!G.length?gform('gnew',ng):''}</div>${G.length&&G.length<12&&!ngo&&!eg?'<button class="addg" id="gadd" data-gadd="1">再訂一個目標</button>':''}`}</div></section>`};
+const nid=a=>Math.max(0,...a.map(x=>x.id))+1;
+const addT=(t,gid)=>{t=t.trim();if(!t||tl().length>119)return;gone=null;set('goals',gl().map(x=>x.id===gid?{...x,ok:0}:x));set('tasks',[...tl(),{id:nid(tl()),g:gid,t,d:'',k:0}])};
+const upT=(id,o)=>set('tasks',tl().map(x=>x.id===id?{...x,...o}:x));
+const pages={
+explore:()=>page([`<section class="band" id="deck">${deck()}</section>`,`<section class="w sec" id="depts"><div class="row pick filt">${['全部','動畫','遊戲','視覺','產品','工藝','空間'].map((f,i)=>`<button id="f${i}" data-f="${f}" aria-pressed="${f===filt}">${f}</button>`).join('')}</div>
+<details class="all"><summary>從清單挑，共 ${D.filter(d=>filt==='全部'||d[4]===filt).length} 個</summary><div class="idx">${D.filter(d=>filt==='全部'||d[4]===filt).map(d=>`<button id="m-${d[0]}" data-go="${d[0]}" aria-current="${d[0]===cur}">${d[1]}<small>${has('rate.'+d[0])?g('rate.'+d[0])+' 分':'還沒評分'}</small></button>`).join('')}</div></details><p class="s">${(k=>k<10?'每看一個系，就按 1 到 5 分。評滿 10 個過關，還差 '+(10-k)+' 個。':'已經過關，想看更多再繼續。')(need.explore()[1][0])}</p>${card()}</section>`,`<section class="w sec"><p style="margin:0 0 16px">統測五科都考，這些系就都能報。這裡只標二階要另外考的，百分比是占甄選總成績多少。</p>${picks().length?picks().map(p=>`<div class="top5"><h3>${D.find(d=>d[0]===p)[2].replace(' ','<br>')}</h3>${sub5(p)}${area('why.'+p,'為什麼想多了解它？一句話就好')}<button class="tx" id="x-${p}" data-pick="${p}">從前五拿掉</button></div>`).join(''):'<p>逛科系時按「放進前五」，就會收在這裡。</p><button class="go" id="godep" data-sub="1">去逛科系</button>'}</section>`]),
+prepare:()=>page([taskPage(),`<section class="w sec"><h2>替兩件作品留下故事</h2><p>這頁選填，不寫也能拿到徽章。先記下來，之後做備審會輕鬆很多。</p><div class="two" style="margin-top:16px">${['a','b'].map((p,i)=>`<div><h3>作品${i?'二':'一'}</h3>${Object.entries(P).map(([k,l])=>k==='name'?`<label for="w${p}.name">${l}<input id="w${p}.name" data-k="w${p}.name" maxlength="80" value="${e(g('w'+p+'.name'))}"></label>`:area('w'+p+'.'+k,l)).join('')}</div>`).join('')}</div></section>`]),
+decide:()=>page([`<section class="w sec"><p style="margin:0 0 16px">統測成績出來再認真排，現在先放幾個看看感覺。越上面越想去。有些學校限制能填幾個系，選好就會看到。</p>${six.map(i=>{const k='s'+i,o=op===i;return `<div class="wish"><div class="line"><span class="no f">${i}</span><button class="open" id="o${i}" data-open="${i}" aria-expanded="${o}">${e(dname(i))||'還沒決定'}<small>${over(i)?'超過這間學校能填的數量':slotOk(i)?'理由都寫好了':dname(i)?'點開繼續寫':'點開選一個'}${has(k+'.tier')?'，'+e(g(k+'.tier')):''}</small></button><div class="mv"><button id="u${i}" data-mv="${i},-1" ${i===1?'disabled':''} aria-label="第 ${i} 志願往上移">往上</button><button id="d${i}" data-mv="${i},1" ${i===6?'disabled':''} aria-label="第 ${i} 志願往下移">往下</button></div></div>
+${o?`<div class="body"><label for="${k}.dept">學校和科系<select id="${k}.dept" data-k="${k}.dept" data-re="1"><option value="">還沒決定</option>${[...D].sort((a,b)=>picks().includes(b[0])-picks().includes(a[0])).map(d=>`<option value="${d[0]}" ${g(k+'.dept')===d[0]?'selected':''}>${picks().includes(d[0])?'前五：':''}${d[2]}</option>`).join('')}<option value="other" ${g(k+'.dept')==='other'?'selected':''}>其他，我自己填</option></select></label>
+${g(k+'.dept')==='other'?`<label for="${k}.other">校系名稱<input id="${k}.other" data-k="${k}.other" maxlength="80" value="${e(g(k+'.other'))}"></label>`:''}
+${g(k+'.dept') in EK?sub5(g(k+'.dept'))+(over(i)?`<p class="sj"><b class="bad">${sch(g(k+'.dept'))}填太多個系了，這格要換一間學校</b></p>`:''):g(k+'.dept')==='other'?'<p class="sj">自己填的系，請到<a href="https://www.jctv.ntut.edu.tw/downloads/116/apply/ugcdrom/index.html" target="_blank" rel="noopener">官方簡章查詢系統</a>查要考什麼、最多能填幾個系。</p>':''}<div class="row pick" style="margin-top:18px">${opt(k+'.tier',['拚拚看','實力相當','比較穩'],c=>g(k+'.tier')===c)}</div><div class="two">${Object.entries(F).map(([x,l])=>area(k+'.'+x,l)).join('')}</div>
+<p style="margin-top:20px"><b>如果只上這一間，會去嗎？</b></p><div class="row pick">${opt(k+'.go',['會去','不會去'],c=>g(k+'.go')===c)}</div>${g(k+'.go')==='不會去'?'<p>那就把這格留給你真的願意去的地方。沒上甄選，後面還有聯合登記分發。</p>':''}</div>`:''}</div>`}).join('')}</section>`]),
+share:()=>{const t=report(S);return `<div class="w sec"><h2>我的答案</h2><div class="case">${lv.map(v=>`<div>${badge(v,pct(v),'s'+v)}<span>${T[v][3]}徽章</span></div>`).join('')}</div>${t?`<p>這是你到目前為止寫的。寫到一半也可以傳，不想分享的，回前面刪掉就好。</p><div id="out">${e(t)}</div><div class="send row"><button class="go" id="c1" data-copy="out">複製，再貼到 LINE</button><span class="s">你自己貼上傳出去，別人才看得到。</span></div>`:'<p>還沒有寫任何東西。先挑一題想回答的就好。</p><button class="go" id="tofirst" data-tab="explore">去紅綠道館</button>'}
+<details style="margin-top:40px"><summary>換手機，想接著寫？</summary><p>在舊手機複製這段備份碼，到新手機的同一頁貼上。平常用不到。</p><textarea class="code" id="code" readonly aria-label="我的備份碼">產生中</textarea><button class="tx" id="c2" data-copy="code">複製備份碼</button>
+<label for="incode">在新手機貼上備份碼<textarea class="code" id="incode"></textarea></label><button class="tx" id="read">讀取</button><p id="rmsg" role="status"></p><div id="seenbox" hidden><div id="seen"></div><p>載入後會蓋掉這支手機現有的答案。</p><button class="go" id="load">載入並接著寫</button></div></details></div>`}};
+const report=s=>{const o=S;S=s;const L=[],did=v=>pct(v)===100?'（已拿到徽章）':'',add=(l,k)=>{if(has(k))L.push('・'+l+'\n　'+(Array.isArray(S[k])?S[k].join('、'):S[k]))};
+ Q.forEach(q=>add(q[1],q[0]));V.forEach(v=>add(v[1],v[0]));
+ if(picks().length)L.push('\n我的前五');picks().forEach((p,i)=>L.push((i+1)+'. '+D.find(d=>d[0]===p)[2]+(EK[p]?'\n　要另外考：'+EK[p]:'')+'\n　原因：'+(g('why.'+p)||'還沒寫')));
+ const rd=D.filter(d=>has('rate.'+d[0])||has('note.'+d[0])).sort((a,b)=>g('rate.'+b[0])-g('rate.'+a[0]));if(rd.length)L.push('\n科系評分');rd.forEach(d=>L.push((g('rate.'+d[0])||'未評')+' 分｜'+d[1]+(has('note.'+d[0])?'\n　問：'+d[7]+'\n　答：'+g('note.'+d[0]):'')));
+ const A=L.splice(0);gl().forEach(G=>{L.push('・目標：'+G.t+(G.d?'（'+dfmt(G.d)+'前）':'')+(G.ok?' 做到了':''));gt(G.id).forEach(x=>L.push('　['+(x.k?'做到':'還沒')+'] '+x.t+(x.d?'（'+dfmt(x.d)+'）':'')))});['a','b'].forEach((p,i)=>Object.entries(P).forEach(([k,l])=>add('作品'+(i+1)+' '+l,'w'+p+'.'+k)));
+ const B=L.splice(0);six.forEach(i=>{if(dname(i))L.push(i+'. '+dname(i)+(has('s'+i+'.tier')?'（'+g('s'+i+'.tier')+'）':'')+'\n　想去：'+(g('s'+i+'.why')||'還沒寫')+'\n　缺點：'+(g('s'+i+'.con')||'還沒寫')+'\n　只上這間：'+(g('s'+i+'.go')||'還沒想'))});const R=[['explore',A],['prepare',B],['decide',L]].filter(x=>x[1].length).map(([v,x])=>'【'+T[v][0]+' '+T[v][1]+did(v)+'】\n'+x.join('\n').trim()).join('\n\n');S=o;return R};
+const pipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+const enc=async()=>{let b=new TextEncoder().encode(JSON.stringify(S)),t='A';if(self.CompressionStream){b=await pipe(b,new CompressionStream('gzip'));t='Z'}let r='';b.forEach(c=>r+=String.fromCharCode(c));return t+btoa(r)};
+const dec=async c=>{c=c.replace(/\s/g,'');let b=Uint8Array.from(atob(c.slice(1)),x=>x.charCodeAt(0));if(c[0]==='Z')b=await pipe(b,new DecompressionStream('gzip'));else if(c[0]!=='A')throw 0;return clean(JSON.parse(new TextDecoder().decode(b)))};
+
+
+const draw=()=>{const f=document.activeElement?.id;const al=document.querySelector('.all')?.open;top();$('main').innerHTML=pages[view]();prog();if(al&&document.querySelector('.all'))document.querySelector('.all').open=true;if(f)$(f)?.focus({preventScroll:true});if(view==='share')enc().then(c=>{if($('code'))$('code').value=c}).catch(()=>{if($('code'))$('code').value='這個瀏覽器無法產生備份碼，請改用上面的複製按鈕。'})};
+const set=(k,v)=>{if(v===''||v==null)delete S[k];else S[k]=v;save()};
+const route=()=>{const h=location.hash.slice(1);view=pages[h]?h:'explore';draw()};
+let seen=null;
+document.addEventListener('input',x=>{const z=x.target.dataset||{};if(z.nw){nw[z.nw]=x.target.value;return}if(z.ng){ng[z.ng]=x.target.value;return}if(z.te){if(z.te==='g')upT(ed,{g:+x.target.value});else if(z.te!=='t'||x.target.value.trim())upT(ed,{[z.te]:x.target.value});return}const k=x.target.dataset?.k;if(!k)return;set(k,x.target.value);if(x.target.dataset.re)draw();else{top();prog()}});
+document.addEventListener('submit',x=>{x.preventDefault();const f=x.target;
+ if(f.dataset.g){const i=+f.dataset.g,k='nt'+i;if(!(nw[i]||'').trim())return $(k).focus();addT(nw[i],i);nw[i]='';draw();$(k)?.focus({preventScroll:true});$(k)?.scrollIntoView({block:'nearest'})}
+ else{const t=ng.t.trim();if(!t)return $('gt').focus();gone=null;let i=0;if(f.id==='gnew'){i=nid(gl());set('goals',[...gl(),{id:i,t,d:ng.d,ok:0}]);ngo=false}else{set('goals',gl().map(z=>z.id===eg?{...z,t,d:ng.d}:z));eg=0}ng={t:'',d:''};draw();if(i)$('nt'+i)?.focus()}});
+document.addEventListener('click',async x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){view=d.tab;history.replaceState(null,'','#'+view);draw();scrollTo(0,0);return}
+ if(d.q){qi=Math.max(0,Math.min(N-1,qi+ +d.q));$('deck').innerHTML=deck();$(d.q>0?'qn':'qp')?.focus({preventScroll:true});$('deck').scrollIntoView({block:'nearest'})}
+ else if(d.left){qi=left()[0]??qi;draw();$('prog').scrollIntoView({block:'nearest'})}
+ else if(d.tk){const x=tl().find(z=>z.id===+d.tk);upT(x.id,{k:x.k?0:1});if(x.k)set('goals',gl().map(z=>z.id===x.g?{...z,ok:0}:z));draw()}
+ else if('ed' in d){ed=+d.ed;draw();if(ed)$('et').focus()}
+ else if(d.del||d.gdel){const x=d.del?tl().find(z=>z.id===+d.del):gl().find(z=>z.id===+d.gdel);gone={l:x.t,g:gl(),t:tl()};if(d.gdel){set('goals',gl().filter(z=>z!==x));set('tasks',tl().filter(z=>z.g!==x.id));eg=0;ng={t:'',d:''}}else{set('tasks',tl().filter(z=>z!==x));ed=0}draw();$('undo').focus({preventScroll:true});$('undo').scrollIntoView({block:'nearest'})}
+ else if(d.undo){set('goals',gone.g);set('tasks',gone.t);gone=null;draw()}
+ else if(d.dq){const x=tl().find(z=>z.id===ed);if(x)upT(ed,{d:x.d===d.dq?'':d.dq});draw()}
+ else if(d.gq){ng.d=ng.d===d.gq?'':d.gq;draw()}
+ else if(d.ts){addT(d.ts,+d.g);draw()}
+ else if(d.gs){ng.t=d.gs;draw();$('gt').focus({preventScroll:true})}
+ else if(d.tv){tv=d.tv;ed=eg=0;draw()}
+ else if(d.ge){const x=gl().find(z=>z.id===+d.ge);eg=x.id;ngo=false;ng={t:x.t,d:x.d};draw()}
+ else if(d.gadd){ngo=true;ng={t:'',d:''};draw();$('gt').focus()}
+ else if(d.gc){ngo=false;draw()}
+ else if(d.okp){set('goals',gl().map(z=>z.id===+d.okp?{...z,ok:1}:z));draw()}
+ else if(d.sub){sub[view]=+d.sub;draw();$('prog').scrollIntoView({block:'nearest'})}
+ else if(d.chip){const k=d.chip;if(k==='q3'){let a=S.q3||[];a=a.includes(d.v)?a.filter(v=>v!==d.v):d.v===NO?[NO]:[...a.filter(v=>v!==NO),d.v];set(k,a.length?a:'')}else set(k,g(k)===d.v?'':d.v);draw()}
+ else if(d.no){set(d.no,NO);draw()}
+ else if(d.rate){const k='rate.'+cur;set(k,g(k)===d.rate?'':d.rate);draw()}
+ else if(d.pick){const a=picks();set('pick',a.includes(d.pick)?a.filter(p=>p!==d.pick):[...a,d.pick].slice(0,5));draw()}
+ else if(d.f){filt=d.f;const l=D.filter(z=>filt==='全部'||z[4]===filt);if(!l.some(z=>z[0]===cur))cur=l[0][0];draw()}
+ else if(d.go){cur=d.go;if(filt!=='全部'&&D.find(z=>z[0]===cur)[4]!==filt)filt='全部';draw();if(!b.closest('.all'))$('card').scrollIntoView({block:'nearest'});else if($('card').getBoundingClientRect().top>innerHeight*.6)$('card').scrollIntoView({block:'start'})}
+ else if(d.week){set(d.week,g(d.week)==='1'?'':'1');draw()}
+ else if(d.open){op=op===+d.open?0:+d.open;draw()}
+ else if(d.mv){const[i,m]=d.mv.split(',').map(Number),j=i+m;['dept','other','tier','why','con','go'].forEach(k=>{const a=g('s'+i+'.'+k),c=g('s'+j+'.'+k);set('s'+i+'.'+k,c);set('s'+j+'.'+k,a)});if(op===i)op=j;else if(op===j)op=i;draw()}
+ else if(d.copy){const t=$(d.copy);try{await navigator.clipboard.writeText(t.value??t.textContent);b.textContent='已複製，去 LINE 貼上吧'}catch{t.select?t.select():getSelection().selectAllChildren(t);b.textContent='已選取，請長按複製'}}
+ else if(b.id==='read'){try{seen=await dec($('incode').value);$('seen').textContent=report(seen);$('seenbox').hidden=false;$('rmsg').textContent=''}catch{$('seenbox').hidden=true;$('rmsg').textContent='這段備份碼讀不出來。請確認從頭到尾都有複製到。'}}
+ else if(b.id==='load'&&seen){S=seen;fix();save();view='explore';history.replaceState(null,'','#explore');draw();scrollTo(0,0)}
+});
+const fix=()=>{if(!gl().length&&(has('aimprepare.do')||tl().length))S.goals=[{id:1,t:g('aimprepare.do')||'準備統測',d:'',ok:g('aimprepare.ok')==='1'?1:0}];['do','by','ok'].forEach(x=>delete S['aimprepare.'+x]);const ids=gl().map(x=>x.id);if(tl().length)S.tasks=tl().map(x=>ids.includes(x.g)?x:{...x,g:ids[0]})};
+const start=d=>{let l=null;try{l=JSON.parse(localStorage.getItem(K))}catch{}S=clean(d?.S||l||{});fix();if(D.some(z=>z[0]===d?.cur))cur=d.cur;if(d?.nw)for(const[k,v]of Object.entries(d.nw))if(typeof v==='string')nw[k]=v;if(d?.ng)ng={...ng,...d.ng};lv.forEach(v=>{const x=d?.sub?.[v];if(Number.isInteger(x)&&x>=0&&x<SN[v].length)sub[v]=x});const u=Array.from({length:N},(_,i)=>i).findIndex(i=>!has(qk(i)));qi=Number.isInteger(d?.qi)&&d.qi>=0&&d.qi<N?d.qi:Math.max(0,u);shelf();addEventListener('hashchange',route);route()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,cur,qi,sub,nw,ng}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>
