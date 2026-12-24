@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
-<title>志願道館</title>
+<title>命運收服大師</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="三座道館，一步一步選出想去的科大設計科系。">
 <meta name="robots" content="noindex">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eceef2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#22262f">
-<meta property="og:title" content="志願道館">
+<meta property="og:title" content="命運收服大師">
 <meta property="og:description" content="三座道館，一步一步選出想去的科大設計科系。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://design-school-quest.netlify.app/">
-<meta property="og:image" content="https://design-school-quest.netlify.app/og.png?v=3">
+<meta property="og:image" content="https://design-school-quest.netlify.app/og.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
 /* 設計系統
    主色 brand 是石墨灰：主要按鈕、選取、進度、連結。介面保持安靜，顏色只留給徽章和 3D 場景。
    按鈕：.go 主要（實心）／.alt 次要（外框）／.tx 文字／.tx.del 刪除。選項用膠囊形，選到變實心。
-   圓角：控制項 12，區塊 16，選項 99。高度：按鈕與輸入框 48。 */
+   平面版是像素風（見最後一段樣式），建模世界的介面用圓角：控制項 12，區塊 16。高度：按鈕與輸入框 48。 */
 :root{color-scheme:light dark;--brand:light-dark(#3d4654,#d6dbe4);--on:light-dark(#fff,#1b1f27);--press:light-dark(#2a313c,#f2f4f7);--tint:light-dark(#e4e7ec,#363d4a);--wash:light-dark(#f5f6f8,#22262f);--hero:light-dark(#eceef2,#22262f);
 --paper:light-dark(#fff,#191c22);--ink:light-dark(#2b3038,#e9ebef);--soft:light-dark(#616977,#a9b0bd);--line:light-dark(#d7dbe2,#3c4350);--bad:light-dark(#a83246,#ff9fb0);--r:12px;--R:16px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -54,7 +54,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="inline-app" id="inline-app" hidden><p>你現在是在 LINE 裡面打開。先換到手機的瀏覽器再開始寫，答案才不會找不到。</p><a class="go" id="ext" href="?openExternalBrowser=1">用瀏覽器打開</a></div>
 <style>.inline-app{background:var(--paper);padding:14px 18px;display:grid;gap:10px;justify-items:start}.inline-app p{margin:0}.inline-app a{color:var(--on);text-decoration:none}</style>
 <script>if(/\bLine\//i.test(navigator.userAgent)){document.getElementById('inline-app').hidden=false}</script>
-<header class="head"><div class="w hero"><h1>志願道館</h1><div class="acts"><button class="sw" id="w-on" role="switch" aria-checked="false"><i></i>建模世界</button><button class="alt" id="t-share" data-tab="share">我的答案</button></div><p>每拿到一枚徽章，領一本寶可夢畫冊。</p></div>
+<header class="head"><div class="w hero"><h1>命運收服大師</h1><div class="acts"><button class="sw" id="w-on" role="switch" aria-checked="false"><i></i>建模世界</button><button class="alt" id="t-share" data-tab="share">我的答案</button></div><p><span>集滿三枚徽章，就是命運收服大師。</span><span>每拿到一枚，領一本寶可夢畫冊。</span></p></div>
 <div class="w"><div class="shelf" id="shelf" role="group" aria-label="三座道館"></div><button class="alt back" id="w-back">騎車回到路上</button></div></header>
 <style>
 .steps{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:20px}.steps button{flex:1;padding:8px 2px 10px;line-height:1.35;border-bottom:3px solid transparent;margin-bottom:-1px}.steps button[aria-pressed=true]{border-color:var(--brand);color:var(--brand);font-weight:700}.steps button{font-size:15px}.steps small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
@@ -92,6 +92,32 @@ footer{border-top:1px solid var(--line);padding-block:10px 28px}
 .pick button[aria-pressed=true],.duel button[aria-pressed=true]{font-weight:700}@media(hover:hover){.pick button[aria-pressed=false]:hover,.duel button[aria-pressed=false]:hover,.rate button:not(.y):hover{border-color:var(--brand)}}
 </style>
 <style>
+/* 像素風：只套用在平面版。字用俐方體 11 號（12 的倍數最清楚），自己打的字和長文維持黑體。
+   框線由四道 3px 陰影組成，四角自然缺一格；--f 是框的顏色。 */
+@font-face{font-family:Cubic;src:url(cubic.woff2) format("woff2");font-display:swap}
+:is(.head,main,footer,.inline-app){--r:0px;--R:0px;--px:"Cubic","Noto Sans TC","PingFang TC",sans-serif}:is(.head,main,.inline-app) *{--bx:0 -3px var(--f),0 3px var(--f),-3px 0 var(--f),3px 0 var(--f)}
+:is(.head,main) :is(h1,h2,h3,.f),:is(.head,main,.inline-app) :is(button,.go),:is(.trial,.rate+.ends) b{font-family:var(--px);font-weight:400!important;font-synthesis:none}
+main h2{font-size:36px;line-height:1.35}main h3,main .dept h3{font-size:24px;line-height:1.4}main .gc h3,main .wish .open.open,main .tt.tt{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}main .tt.tt{font-size:16px}main .gc h3{font-size:20px;font-weight:700!important}main .gf h3{font-family:var(--px);font-size:24px;font-weight:400!important}
+:is(.head,main) button,.inline-app .go{font-size:18px;line-height:1.35}main .steps small,main .idx small,.cov em,main .wish small,main .tt small{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.hero h1{font-size:48px;line-height:1.2}
+/* 框 */
+:is(.head,main,.inline-app) :is(.go,.alt),main :is(.pick button,.duel button,.rate button,input,textarea,select,.gc),.cov{border:0;border-radius:0;--f:var(--line);box-shadow:var(--bx);margin:3px}
+:is(.head,main,.inline-app) :is(.go,.alt){--f:var(--brand)}:is(.head,main,.inline-app) .go{box-shadow:var(--bx),inset 0 -4px var(--press)}:is(main,.inline-app) .go:active{box-shadow:var(--bx),inset 0 4px var(--press)}main .go:hover:enabled{--f:var(--press)}
+main :is(input,textarea,select){width:calc(100% - 6px);margin-top:9px}main :is(input,textarea,select):focus{--f:var(--brand);outline:0}main .ask textarea{margin-top:3px}
+main :is(.pick button,.duel button)[aria-pressed=true],main .rate button.y{--f:var(--brand)}@media(hover:hover){main :is(.pick button,.duel button,.rate button):hover{--f:var(--brand)}}
+main .row,.acts{gap:14px}main .duel{gap:18px}main .rate{gap:12px}main .addg.addg,main .wide.wide{width:calc(100% - 6px);margin-top:22px}main .edit .row{margin-top:4px}main .filt{padding-block:3px 8px}main .gl{gap:22px}main .tn{gap:14px}main .tn input{margin-top:3px}main .gc{padding:18px}main .edit input,main .edit select,main .gf input{margin-top:9px}
+.cov{--f:transparent;margin:3px}.shelf{gap:14px}.cov[aria-pressed=true]{--f:var(--brand)}
+/* 方塊化的零件 */
+.head .sw i{border-radius:0;width:46px;height:24px;--f:light-dark(#b4bbc7,#566071);box-shadow:var(--bx);margin:3px}.head .sw i::after{border-radius:0;inset:3px auto 3px 3px;width:18px}.head .sw[aria-checked=true] i{--f:var(--brand)}.head .sw[aria-checked=true] i::after{transform:translateX(22px)}
+.seg i{border-radius:0;height:9px}.gb{border-radius:0;height:12px;-webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,#0000 9px 12px);mask:repeating-linear-gradient(90deg,#000 0 9px,#0000 9px 12px)}.gb i{border-radius:0;transition:width .5s steps(6)}
+main .ck svg{border-radius:0;border-width:3px;padding:0}.tt em,.win,.edit,.ask2,#out,#seen{border-radius:0}main .tt em{font-family:var(--px);font-size:15px}
+main .steps button{border-bottom-width:6px}
+/* 點陣徽章：尺寸用 20 的倍數，每一點都是整數像素 */
+.bdg svg{shape-rendering:crispEdges}.head .bdg{width:80px;height:80px}.sil{fill:var(--sl,var(--line));stroke:none}main .won .bdg{width:120px;height:120px}main .case .bdg{width:80px;height:80px}.rev{transition:clip-path .8s steps(8)}
+.cov b{font-size:24px}.hero p span,.cov em span,.go3 small span{display:inline-block}.cov em small{display:block;font-size:13px;color:var(--soft)}
+@media(max-width:640px){main h2{font-size:24px}.hero{grid-template-columns:minmax(0,1fr)}.head .hero h1{font-size:36px!important}.hero .acts{grid-row:3;justify-content:space-between;margin-top:8px}.head .bdg{width:60px;height:60px}.shelf{gap:8px}.cov b{font-size:18px}.cov em{margin-top:2px}.cov em span{display:block}main .won .bdg{width:80px;height:80px}main .duel{gap:14px}main .steps button{font-size:18px}main .rate{gap:10px}}
+</style>
+<style>
 #world{position:fixed;inset:0;z-index:20;background:#a9d2ff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#view{outline:none;position:absolute;inset:0;width:100%;height:100%;display:block}body[data-ride=road]{overflow:hidden}
 .hud{position:absolute;inset:0 0 auto;padding:10px clamp(12px,3vw,28px) 0;display:grid;gap:10px}.hud .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:color-mix(in srgb,var(--paper) 88%,transparent);border-radius:var(--R);padding:4px 10px 4px 16px}.hud .bar b{font-size:21px;font-weight:400}
 .go3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:620px}.go3 button{background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink);border-radius:var(--r);padding:7px 6px;line-height:1.3;font-size:15px;font-weight:700}.go3 small{display:block;font-weight:400;font-size:13px;color:var(--soft)}.go3 button[aria-pressed=true]{background:var(--brand);color:var(--on)}.go3 button[aria-pressed=true] small{color:inherit}
@@ -102,7 +128,7 @@ footer{border-top:1px solid var(--line);padding-block:10px 28px}
 @media(max-width:640px){.stick{left:18px;width:112px;height:112px}.near .stick{bottom:138px}.tip{left:146px;bottom:44px}.sw{font-size:15px}.hero h1{font-size:28px!important}.hero .alt{padding-inline:12px}}@media(min-width:900px){.stop{left:auto;right:28px;transform:none}}
 </style>
 <section id="world" hidden aria-label="建模世界"><canvas id="view" tabindex="-1" aria-label="騎腳踏車前往三座道館。也可以用上方的按鈕自動騎過去。"></canvas>
-<div class="hud"><div class="bar"><b class="f">志願道館</b><button class="sw" id="w-off" role="switch" aria-checked="true"><i></i>建模世界</button></div><div class="go3" id="w-go" role="group" aria-label="自動騎到道館"></div></div>
+<div class="hud"><div class="bar"><b class="f">命運收服大師</b><button class="sw" id="w-off" role="switch" aria-checked="true"><i></i>建模世界</button></div><div class="go3" id="w-go" role="group" aria-label="自動騎到道館"></div></div>
 <p class="tip" id="w-tip"></p><div class="stick" id="w-stick" aria-hidden="true"><i></i></div>
 <div class="stop" id="w-stop" role="status" hidden></div><div class="load" id="w-load"><p id="w-msg">正在鋪路…</p><button class="alt" id="w-flat" hidden>回到平面版</button></div></section>
 <main id="main"></main>
@@ -182,7 +208,7 @@ const pct=v=>v==='prepare'?(gl().length?Math.floor(gl().reduce((a,x)=>a+gp(x),0)
 const SN={explore:[['認識自己',()=>cnt('explore',0)],['逛科系',()=>cnt('explore',1)],['我的前五',()=>cnt('explore',2)]],
 prepare:[['我的目標',()=>gl().length?n(gl(),x=>x.ok)+' / '+gl().length+' 個':'還沒有'],['作品故事',()=>(k=>k?k+' 件':'選填')(n(['a','b'],p=>has('w'+p+'.name')))]],
 decide:[['六個志願',()=>cnt('decide',0)]]},sub={explore:0,prepare:0,decide:0};
-const lv=['explore','prepare','decide'],WH={explore:'1 月底前',prepare:'4 月中前',decide:'5 月中前'};
+const lv=['explore','prepare','decide'],WH={explore:'1 月底前',prepare:'4 月中前',decide:'5 月中前'},due=v=>`<span>${WH[v]}</span><span>挑戰成功</span>`;
 /* 徽章：金屬包邊的切面寶石。每個切面依朝向算明暗，光從左上來；左右兩色就是道館名稱 */
 const GC={explore:['#e2655f','#4fae72'],prepare:['#3d4256','#eef0f5'],decide:['#ee6c4a','#8d68c9']};
 const mix=(h,k)=>{const t=k>0?255:28,a=Math.min(1,Math.abs(k));return '#'+[1,3,5].map(i=>{const c=parseInt(h.substr(i,2),16);return Math.round(c+(t-c)*a).toString(16).padStart(2,'0')}).join('')};
@@ -192,11 +218,17 @@ const GEM={
 explore:c=>{const o=[...Array(8)].map((_,i)=>pt(i%2?12.500:29,i*45)),b=[...Array(8)].map((_,i)=>pt(i%2?20:11,i*45));return {rim:[b,o],f:[...b.map((p,i)=>{const q=b[(i+1)%8];return [[[32,32],p,q],tone(p,q,'#d9c48d')]}),...o.map((p,i)=>{const q=o[(i+1)%8];return [[[32,32],p,q],tone(p,q,c[i<4?1:0],1.250)]})]}},
 prepare:c=>{const g=R=>[...Array(6)].map((_,i)=>pt(R,i*60)),o=g(29),m=g(21.500),n=g(13);const ring=(A,B,k)=>A.map((p,i)=>{const q=A[(i+1)%6];return [[p,q,B[(i+1)%6],B[i]],tone(p,q,c[i<3?1:0],k)]});return {rim:[o],f:[...ring(o,m,1.300),...ring(m,n,.7),[[n[0],n[1],n[2],n[3]],mix(c[1],.35)],[[n[3],n[4],n[5],n[0]],mix(c[0],.16)]]}},
 decide:c=>{const L=[[[31.500,33],[4,7],[17,34],[31.500,60]],[[4,7],[8,28],[20,46],[31.500,60],[17,34]]],R=a=>a.map(p=>[64-p[0],p[1]]),d=[[32,4],[40,17],[32,31],[24,17]];return {rim:[[[31.500,33],[4,7],[8,28],[20,46],[31.500,60]],[[32.500,33],[60,7],[56,28],[44,46],[32.500,60]],d],f:[[L[0],mix(c[0],.3)],[L[1],mix(c[0],-.08)],[R(L[0]),mix(c[1],.2)],[R(L[1]),mix(c[1],-.22)],...d.map((p,i)=>[[[32,17],p,d[(i+1)%4]],mix('#e3cd92',[.05,-.28,-.1,.45][i])])]}}};
-const pp=a=>'M'+a.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'z';
-const badge=(v,p,id)=>{const G=GEM[v](GC[v]);return `<span class="bdg" id="bg-${id}" role="img" aria-label="${T[v][3]}徽章，${p===100?'已拿到':'露出 '+p+'%'}"><svg viewBox="0 0 64 64" aria-hidden="true">${G.rim.map(a=>`<path class="sil" d="${pp(a)}"/>`).join('')}</svg><svg class="rev" viewBox="0 0 64 64" aria-hidden="true" style="clip-path:${rv(p)}"><linearGradient id="m-${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6da"/><stop offset=".45" stop-color="#cdb27a"/><stop offset=".7" stop-color="#f3e3b4"/><stop offset="1" stop-color="#a88b52"/></linearGradient>${G.rim.map(a=>`<path d="${pp(a)}" fill="none" stroke="url(#m-${id})" stroke-width="4.500" stroke-linejoin="round"/>`).join('')}${G.f.map(x=>`<path d="${pp(x[0])}" fill="${x[1]}" stroke="${x[1]}" stroke-width=".3"/>`).join('')}</svg></span>`};
-const rv=p=>'inset('+(100-(p&&p<100?6+p*.88:p))+'% 0 0 0)';
+/* 平面版的徽章：把同一組切面取樣成 20×20 的點陣圖，外圈一格金邊。3D 用的是原本的切面 */
+const PN=20,PX={},hit=(a,x,y)=>{let c=false;for(let i=0,j=a.length-1;i<a.length;j=i++){const[p,q]=a[i],[u,w]=a[j];if((q>y)!==(w>y)&&x<(u-p)*(y-q)/(w-q)+p)c=!c}return c};
+/* 輪廓另外訂，星形和六角形在小格子裡才認得出來 */
+const PM={explore:(x,y)=>y+1.75*x<=10.4||x+1.75*y<=10.4,prepare:(x,y)=>x<9&&y+x/2<=10,decide:(x,y,Y)=>x+Math.abs(Y+5.5)<=4||(Y<=9.5-x*.55&&Y>=1.2-x*1.05&&x<9)};
+const pix=v=>PX[v]??=(()=>{const F=GEM[v](GC[v]).f,col=(x,y)=>{for(const k of PM[v]?[3.2,2.9,2.5,2,1.2]:[3.3]){const z=F.findLast(z=>hit(z[0],32+x*k+.01,32+y*k+.01));if(z)return z[1]}},c0=i=>i+.5-PN/2,G=[...Array(PN)].map((_,y)=>[...Array(PN)].map((_,x)=>!PM[v]||PM[v](Math.abs(c0(x)),Math.abs(c0(y)),c0(y))?col(c0(x),c0(y)):0)),at=(x,y)=>G[y]?.[x],o=[];
+for(let y=0;y<PN;y++)for(let x=0;x<PN;x++)if(at(x,y))o.push([x,y,at(x-1,y)&&at(x+1,y)&&at(x,y-1)&&at(x,y+1)?at(x,y):x+y<PN-1?'#e0c88e':'#a98d56']);return o})();
+const dots=(v,c)=>pix(v).map(z=>`<path d="M${z[0]} ${z[1]}h1v1h-1z"${c?'':` fill="${z[2]}"`}/>`).join('');
+const badge=(v,p,id)=>`<span class="bdg" id="bg-${id}" role="img" aria-label="${T[v][3]}徽章，${p===100?'已拿到':'露出 '+p+'%'}"><svg class="sil" viewBox="0 0 20 20" aria-hidden="true">${dots(v,1)}</svg><svg class="rev" viewBox="0 0 20 20" aria-hidden="true" style="clip-path:${rv(p)}">${dots(v)}</svg></span>`;
+const rv=p=>'inset('+(p&&p<100?95-Math.round(p*.18)*5:100-p)+'% 0 0 0)';
 const shelf=()=>{$('shelf').innerHTML=lv.map(v=>`<button class="cov" id="t-${v}" data-tab="${v}">${badge(v,0,v)}<span><b class="f">${T[v][0]}</b><em id="p-${v}"></em></span></button>`).join('')};
-const top=()=>{lv.forEach(v=>{const p=pct(v),b=$('t-'+v),z=$('bg-'+v);b.setAttribute('aria-pressed',v===view);$('p-'+v).textContent=p===100?'拿到徽章':p?T[v][1]+'，'+p+'%':v==='prepare'&&gl().length?'目標訂好了':T[v][1]+'，'+WH[v];z.lastElementChild.style.clipPath=rv(p);z.setAttribute('aria-label',T[v][3]+'徽章，'+(p===100?'已拿到':'露出 '+p+'%'))});$('t-share').setAttribute('aria-pressed',view==='share');document.body.dataset.v=view};
+const top=()=>{lv.forEach(v=>{const p=pct(v),b=$('t-'+v),z=$('bg-'+v);b.setAttribute('aria-pressed',v===view);$('p-'+v).innerHTML=p===100?'拿到徽章':due(v)+(p?`<small>目前 ${p}%</small>`:'');z.lastElementChild.style.clipPath=rv(p);z.setAttribute('aria-label',T[v][3]+'徽章，'+(p===100?'已拿到':'露出 '+p+'%'))});$('t-share').setAttribute('aria-pressed',view==='share');document.body.dataset.v=view};
 const was={};
 const prog=()=>{const b=$('prog');if(b)b.innerHTML=SN[view].map((x,i)=>`<button id="sb${i}" data-sub="${i}" aria-pressed="${sub[view]===i}">${x[0]}<small>${x[1]()}</small></button>`).join('');const w=$('win'),p=pct(view);if(w){w.hidden=p<100;if(p===100&&was[view]<100)w.classList.add('new');was[view]=p}};
 const save=()=>{clearTimeout(tm);tm=setTimeout(put,300)};
@@ -222,7 +254,7 @@ const day=k=>{const d=new Date();d.setDate(d.getDate()+k);return ymd(d)},sun=k=>
 const dfmt=x=>{if(x===day(0))return '今天';if(x===day(1))return '明天';const[y,m,d]=x.split('-').map(Number);return (y!==new Date().getFullYear()?y+'/':'')+m+'/'+d+'（'+'日一二三四五六'[new Date(y,m-1,d).getDay()]+'）'};
 const GS=['讀完最弱的一科','做好兩件作品的備審','寒假維持固定作息'],TS=['寫一回歷屆試題','整理一件作品的過程照','請老師看一次備審','把錯題重做一遍'];
 const quick=(at,v,a)=>`<div class="row pick due">${a.filter(x=>x[1]>=day(0)).filter((x,i,z)=>z.findIndex(y=>y[1]===x[1])===i).map((x,i)=>`<button type="button" id="${at}q${i}" data-${at}="${x[1]}" aria-pressed="${v===x[1]}">${x[0]}</button>`).join('')}</div>`;
-const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4v4h4v-4h4V8h4v4h-4v4h-4v4H8v-4H4z" fill="currentColor"/></svg>';
 const dates=()=>[['今天',day(0)],['這週日',sun(0)],['下週日',sun(1)],['這個月底',mon(0)],['下個月底',mon(1)],['統測前',EX]];
 const trow=x=>{const G=gl().find(z=>z.id===x.g),late=x.d&&!x.k&&x.d<day(0);return ed===x.id?`<li class="on"><div class="edit"><label for="et">任務<input id="et" data-te="t" maxlength="120" value="${e(x.t)}"></label><label for="edt">什麼時候做，可以不選<input type="date" id="edt" data-te="d" value="${x.d}"></label>${quick('dq',x.d,dates())}${gl().length>1?`<label for="eg2">屬於哪個目標<select id="eg2" data-te="g">${gl().map(z=>`<option value="${z.id}" ${z.id===x.g?'selected':''}>${e(z.t)}</option>`).join('')}</select></label>`:''}<div class="row"><button class="go" id="eok" data-ed="0">改好了</button><button class="tx del" id="edel" data-del="${x.id}">刪除</button></div></div></li>`
 :`<li class="${x.k?'k':''}"><button class="ck" id="tk${x.id}" data-tk="${x.id}" aria-pressed="${!!x.k}" aria-label="${x.k?'改成還沒做':'做完了'}：${e(x.t)}">${CK}</button><button class="tt" id="te${x.id}" data-ed="${x.id}" aria-label="修改：${e(x.t)}"><span>${e(x.t)}${tv==='time'&&G?`<small>${e(G.t)}</small>`:''}</span>${x.k?'':`<em class="${late?'late':''}">${x.d?late?'過了，重排':dfmt(x.d):'排日期'}</em>`}</button></li>`};
@@ -307,14 +339,14 @@ const start=d=>{let l=null;try{l=JSON.parse(localStorage.getItem(K))}catch{}S=cl
 /* 3D 騎車：打開開關才載入 world.js 和 three.js。題目和答案共用同一份，道館裡面就是原本的頁面 */
 let W=null,ride='',busy=false;const RK='wish-3d';
 const setRide=m=>{ride=m;document.body.dataset.ride=m;$('world').hidden=m!=='road';$('w-on').setAttribute('aria-checked',!!m);for(const x of document.querySelectorAll('.head,main,footer'))x.inert=m==='road';try{localStorage.setItem(RK,m?'1':'')}catch{}};
-const st3=v=>{const p=pct(v);return p===100?'拿到徽章':p?p+'%':WH[v]};
+const st3=v=>{const p=pct(v);return p===100?'拿到徽章':due(v)};
 let to3=null;const hud=()=>{$('w-go').innerHTML=lv.map(v=>`<button id="wg-${v}" data-w="${v}" aria-pressed="${to3===v}">${T[v][0]}<small>${to3===v?'騎過去中…':st3(v)}</small></button>`).join('')};
 const near3=v=>{const b=$('w-stop'),had=!b.hidden;$('world').classList.toggle('near',!!v);b.hidden=!v;$('w-tip').hidden=!!v||!!to3||tipped;if(v){const p=pct(v);b.innerHTML=`<div><b class="f">${T[v][0]}</b><p>${p===100?'你已經拿到'+T[v][3]+'徽章':T[v][2]}</p></div><button class="go" id="w-in" data-in="${v}">${p===100?'再進去看':p?'繼續挑戰':'進去挑戰'}</button>`}};
 let tipped=false;
 const road=async()=>{if(busy)return;setRide('road');hud();$('w-msg').textContent='正在鋪路…';$('w-flat').hidden=true;$('w-tip').textContent=matchMedia('(pointer:coarse)').matches?'推搖桿往前騎，或點上面的道館自動騎過去。':'按方向鍵或 WASD 騎車，或點上面的道館自動騎過去。';
  if(!W){busy=true;$('w-load').hidden=false;try{const[{createWorld}]=await Promise.all([import('./world.js'),document.fonts?.load?.('40px Huninn','紅綠黑白朱紫道館').catch(()=>{})]);await new Promise(z=>setTimeout(z,30));
   W=createWorld({canvas:$('view'),dark:getComputedStyle(document.documentElement).getPropertyValue('color-scheme').includes('dark')&&!getComputedStyle(document.documentElement).getPropertyValue('color-scheme').includes('light')||document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches,data:Object.fromEntries(lv.map(v=>{const z=GEM[v](GC[v]);return[v,{name:T[v][0],colors:GC[v],gem:{rim:z.rim,facets:z.f}}]})),onNear:near3,onAuto:v=>{to3=v;if(v)tipped=true;hud();$('w-tip').hidden=true}});window.__world=W}
-  catch(x){console.error(x);busy=false;$('w-msg').textContent='這台裝置開不了 建模世界，平面版的內容完全一樣。';$('w-flat').hidden=false;return}busy=false}
+  catch(x){console.error(x);busy=false;$('w-msg').textContent='這台裝置開不了建模世界，平面版的內容完全一樣。';$('w-flat').hidden=false;return}busy=false}
  if(ride!=='road')return;$('w-load').hidden=true;lv.forEach(v=>W.setProgress(v,pct(v)));hud();W.start();$('view').focus({preventScroll:true})};
 const leave=m=>{W?.stop();setRide(m);scrollTo(0,0)};
 {const go=v=>{leave('in');view=v;history.replaceState(null,'','#'+v);draw();$('w-back').focus({preventScroll:true})};
