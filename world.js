@@ -10,10 +10,10 @@ const LAKE={x:8,z:-8,r:15};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 const angle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 
-export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},font='Huninn, sans-serif'}){
+export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},fest='',festival=null,font='Cubic, CubicAll, "Noto Sans TC", sans-serif'}){
   let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-  const C=dark?{sky:'#2c3a63',fog:'#3b4a74',ground:'#3f7365',ground2:'#4b836a',road:'#535b70',edge:'#cfd5e4',hill:'#3b5878',leaf:['#2f6b5b','#3b7d62','#4b8a6a'],water:'#4c74b8',cloud:'#7683ad',sun:2.1,hemi:2.5}
-    :{sky:'#a9d2ff',fog:'#c6e0ff',ground:'#8fd08a',ground2:'#a8dc92',road:'#747b88',edge:'#ffffff',hill:'#7cb6b4',leaf:['#3fa36b','#57b574','#7cc77a'],water:'#5aa5f2',cloud:'#ffffff',sun:2.6,hemi:1.7};
+  const C=dark?{sky:'#2c3a63',fog:'#3b4a74',ground:fest==='xmas'?'#8fa3bd':'#3f7365',ground2:fest==='xmas'?'#a5b6cc':'#4b836a',road:'#535b70',edge:'#cfd5e4',hill:'#3b5878',leaf:['#2f6b5b','#3b7d62','#4b8a6a'],water:'#4c74b8',cloud:'#7683ad',sun:2.1,hemi:2.5}
+    :{sky:'#a9d2ff',fog:'#c6e0ff',ground:fest==='xmas'?'#e3efec':'#8fd08a',ground2:fest==='xmas'?'#f4f8f6':'#a8dc92',road:'#747b88',edge:'#ffffff',hill:'#7cb6b4',leaf:['#3fa36b','#57b574','#7cc77a'],water:'#5aa5f2',cloud:'#ffffff',sun:2.6,hemi:1.7};
   const renderer=new WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
   renderer.outputColorSpace=SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=PCFSoftShadowMap;renderer.localClippingEnabled=true;
   const scene=new Scene();scene.background=new Color(C.sky);scene.fog=new Fog(C.fog,55,170);
@@ -78,13 +78,15 @@ export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},
     const[f,top]=shapes[v](g,data[v].colors);
     for(let i=0;i<2;i++)add(g,new BoxGeometry(4.6-i*.5,.25,1.2),stone,0,.55+i*.2,f+1.5-i*.5,false);
     add(g,new BoxGeometry(4,3.5,1.2),gold,0,2.35,f-.1);add(g,new BoxGeometry(3,2.9,.3),glass,0,2.05,f+.45,false);add(g,new BoxGeometry(.1,2.9,.34),gold,0,2.05,f+.47,false);
-    add(g,new BoxGeometry(6.4,1.7,.4),gold,0,4.9,f+.55);const l=add(g,new PlaneGeometry(6,1.4),label(data[v].name,dark?'#3a4150':'#fffdf7',dark?'#f3efe2':'#3d4654',600,140,92),0,4.9,f+.77,false);l.receiveShadow=false;
+    add(g,new BoxGeometry(6.4,1.7,.4),gold,0,4.9,f+1.05);const l=add(g,new PlaneGeometry(6,1.4),label(data[v].name,dark?'#3a4150':'#fffdf7',dark?'#f3efe2':'#3d4654',600,140,92),0,4.9,f+1.27,false);l.receiveShadow=false;
     makeBadge(v,s.x,top+1.6,s.z);
     for(const k of[-1,1]){const X=k*6.4,Z=f+1.6,p=new Group();p.position.set(X,0,Z);g.add(p);add(p,new CylinderGeometry(.08,.08,4.2,6),stone,0,2.3,0);const b=new Shape();b.moveTo(0,0);b.lineTo(k*1.5,-.45);b.lineTo(0,-.95);b.closePath();const flag=add(p,new ShapeGeometry(b),mat(data[v].colors[k<0?0:1],{side:DoubleSide}),k*.08,4.3,0);flag.name='flag'}}
 
+  /* 節慶用的位置：路燈和聖誕樹 */
+  const party={lamps:[]};{const i=17,t=TAN[i],x=S[i].x-t.z*9.4,z=S[i].z+t.x*9.4;party.tree={x,y:height(x,z),z}}
   /* 樹、花、石頭：避開道路、道館、湖 */
-  const solids=ORDER.map(v=>({x:gyms[v].x,z:gyms[v].z,r:8.2})),houses=[];
-  const free=(x,z,road,gym=13)=>nearest(x,z)[1]>road&&ORDER.every(v=>Math.hypot(x-gyms[v].x,z-gyms[v].z)>gym&&Math.hypot(x-lerp(gyms[v].road.x,gyms[v].x,.45),z-lerp(gyms[v].road.z,gyms[v].z,.45))>7)&&ORDER.every(v=>{const g=gyms[v],a=x-g.road.x,b=z-g.road.z,d=-(a*g.nx+b*g.nz),e=Math.abs(a*g.nz-b*g.nx);return!(d>-2&&d<27&&e<11)})&&Math.hypot(x-LAKE.x,z-LAKE.z)>LAKE.r+2;
+  const solids=ORDER.map(v=>({x:gyms[v].x,z:gyms[v].z,r:8.2})),houses=[];if(fest==='xmas')solids.push({x:party.tree.x,z:party.tree.z,r:2.6});
+  const free=(x,z,road,gym=13)=>(fest!=='xmas'||Math.hypot(x-party.tree.x,z-party.tree.z)>7)&&nearest(x,z)[1]>road&&ORDER.every(v=>Math.hypot(x-gyms[v].x,z-gyms[v].z)>gym&&Math.hypot(x-lerp(gyms[v].road.x,gyms[v].x,.45),z-lerp(gyms[v].road.z,gyms[v].z,.45))>7)&&ORDER.every(v=>{const g=gyms[v],a=x-g.road.x,b=z-g.road.z,d=-(a*g.nx+b*g.nz),e=Math.abs(a*g.nz-b*g.nx);return!(d>-2&&d<27&&e<11)})&&Math.hypot(x-LAKE.x,z-LAKE.z)>LAKE.r+2;
   const roofs=['#6f93bd','#e2655f','#f0a04b','#4fae72','#8d68c9'];
   for(let k=0;k<200&&houses.length<13;k++){const i=Math.floor(rnd()*N),s=rnd()<.5?-1:1,t=TAN[i],d=11+rnd()*5,x=S[i].x-t.z*s*d,z=S[i].z+t.x*s*d;if(!free(x,z,9.5,18)||houses.some(h=>Math.hypot(h.x-x,h.z-z)<11))continue;
     const g=new Group(),w=4+rnd()*1.4,h=2.6+rnd()*1.2;g.position.set(x,height(x,z),z);g.rotation.y=Math.atan2(t.z*s,-t.x*s);scene.add(g);add(g,new BoxGeometry(w,h+1,4),mat(dark?'#a7aed6':['#fff8ec','#f3f6ff','#fdeee8'][houses.length%3]),0,h/2-.5,0);
@@ -99,7 +101,7 @@ export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},
   inst(new CylinderGeometry(.2,.3,1.6,6),mat(dark?'#5d5470':'#9a7458'),trunk);inst(new IcosahedronGeometry(1.55,1),mat('#ffffff'),round);inst(new ConeGeometry(1.45,2.3,7),mat('#ffffff'),pine);
   inst(new IcosahedronGeometry(.17,0),mat('#ffffff'),flower,false);inst(new IcosahedronGeometry(1,0),mat(dark?'#5a6396':'#c3c9da'),rock);
   /* 路燈 */
-  {const post=[],lamp=[];for(let i=14;i<N-8;i+=26){const s=(i/26|0)%2?1:-1,t=TAN[i],x=S[i].x-t.z*s*4.7,z=S[i].z+t.x*s*4.7;if(ORDER.some(v=>Math.abs(gyms[v].i-i)<9))continue;const y=height(x,z);post.push({x,y:y+1.9,z,s:1});lamp.push({x,y:y+3.95,z,s:1})}
+  {const post=[],lamp=[];for(let i=14;i<N-8;i+=26){const s=(i/26|0)%2?1:-1,t=TAN[i],x=S[i].x-t.z*s*4.7,z=S[i].z+t.x*s*4.7;if(ORDER.some(v=>Math.abs(gyms[v].i-i)<9))continue;const y=height(x,z);post.push({x,y:y+1.9,z,s:1});party.lamps.push({x,y:y+3.7,z,tx:t.x,tz:t.z});lamp.push({x,y:y+3.95,z,s:1})}
     inst(new CylinderGeometry(.07,.1,3.8,6),mat('#4a5263'),post);inst(new SphereGeometry(.3,10,8),mat('#fff3c9',{emissive:'#ffd97a',emissiveIntensity:dark?1.8:.35}),lamp,false)}
   /* 指路牌 */
   for(const v of ORDER){const i=Math.max(6,gyms[v].i-34),t=TAN[i],s=gyms[v].nx*-t.z+gyms[v].nz*t.x>0?1:-1,x=S[i].x-t.z*s*5,z=S[i].z+t.x*s*5,g=new Group();g.position.set(x,height(x,z),z);g.rotation.y=Math.atan2(-t.x,-t.z);scene.add(g);
@@ -124,6 +126,8 @@ export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},
   for(const s of[-1,1]){const E=V(s*.33,1.42,.16);bar(shirt,.07).set(V(s*.19,1.66,-.06),E);bar(skin,.05).set(E,V(s*.27,1.3,.42))}
   const pose=a=>{for(const L of limbs){const t=a+(L.s>0?0:Math.PI),P=V(L.s*.14,BB.y-Math.cos(t)*.18,BB.z+Math.sin(t)*.18),A=V(L.s*.15,P.y+.1,P.z-.03),H=V(L.s*.11,1.14,-.3),d=A.clone().sub(H),l=Math.min(d.length(),.879),h=Math.sqrt(Math.max(0,.44*.44-l*l/4)),n=V(0,-d.z,d.y).normalize();if(n.z<0)n.negate();const K=H.clone().addScaledVector(d,.5).addScaledVector(n,h);
       L.thigh.set(H,K);L.shin.set(K,A);L.foot.position.set(P.x,P.y+.07,P.z+.04);L.pedal.position.copy(P);L.crank.set(V(L.s*.07,BB.y,BB.z),V(L.s*.07,P.y,P.z))}};
+
+  const fs=fest&&festival?festival(fest,{scene,add,mat,posts:party,spot:height,still:()=>still}):null;
 
   /* 移動 */
   const me={x:S[5].x,z:S[5].z,a:Math.atan2(TAN[5].x,TAN[5].z),v:0,roll:0,ped:0},joy={x:0,y:0},keys=new Set();let auto=null,near=null,raf=0,last=0,cam=null,time=0,still=false;
@@ -150,7 +154,7 @@ export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},
     const cx=me.x-Math.sin(ca)*B,cz=me.z-Math.cos(ca)*B,want=[cx,Math.max(y+U,height(cx,cz)+1.6),cz,tx+Math.sin(ca)*(near?0:5),ty,tz+Math.cos(ca)*(near?0:5)];
     if(!cam||snap)cam=want;else{const k=1-Math.exp(-dt*3);cam=cam.map((c,i)=>lerp(c,want[i],k))}camera.position.set(cam[0],cam[1],cam[2]);camera.lookAt(cam[3],cam[4],cam[5]);
     sun.position.set(me.x+22,40,me.z+16);sun.target.position.set(me.x,0,me.z)};
-  const deco=dt=>{time+=dt;for(const v of ORDER){const b=badges[v];b.show=lerp(b.show,b.p,1-Math.exp(-dt*2));const y=b.y+(still?0:Math.sin(time*1.4+b.y)*.18);b.g.position.y=y;if(near===v||still){const e=angle(gyms[v].rot+(still?0:Math.sin(time*.9)*.35)-b.g.rotation.y);b.g.rotation.y+=e*Math.min(1,dt*4)}else b.g.rotation.y+=dt*(b.p>=100?1.1:.45);const c=y-2.5+5*(b.p>=100&&b.show>99.5?1.2:b.show/100);b.up.constant=c;b.down.constant=-c}
+  const deco=dt=>{time+=dt;fs?.tick(dt,me,camera);for(const v of ORDER){const b=badges[v];b.show=lerp(b.show,b.p,1-Math.exp(-dt*2));const y=b.y+(still?0:Math.sin(time*1.4+b.y)*.18);b.g.position.y=y;if(near===v||still){const e=angle(gyms[v].rot+(still?0:Math.sin(time*.9)*.35)-b.g.rotation.y);b.g.rotation.y+=e*Math.min(1,dt*4)}else b.g.rotation.y+=dt*(b.p>=100?1.1:.45);const c=y-2.5+5*(b.p>=100&&b.show>99.5?1.2:b.show/100);b.up.constant=c;b.down.constant=-c}
     if(!still)for(const c of clouds){c.position.x+=dt*.7;if(c.position.x>150)c.position.x=-100}};
   const size=()=>{const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?66:52;camera.updateProjectionMatrix()};
   const frame=t=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||.016);last=t;step(dt);deco(dt);place(dt);renderer.render(scene,camera)};
@@ -158,7 +162,7 @@ export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},
   return{
     start(){if(on)return;on=true;still=matchMedia('(prefers-reduced-motion:reduce)').matches;size();addEventListener('resize',size);addEventListener('keydown',kd);addEventListener('keyup',ku);addEventListener('blur',blur);document.addEventListener('visibilitychange',vis);place(0,true);last=performance.now();raf=requestAnimationFrame(frame);onNear(near)},
     stop(){on=false;cancelAnimationFrame(raf);raf=0;keys.clear();joy.x=joy.y=0;me.v=0;if(auto)setAuto(null);removeEventListener('resize',size);removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('blur',blur);document.removeEventListener('visibilitychange',vis)},
-    input(x,y){joy.x=x;joy.y=y},goTo(v){setAuto(v)},setProgress(v,p){badges[v].p=p},get near(){return near},renderer,dark,
+    input(x,y){joy.x=x;joy.y=y},goTo(v){setAuto(v)},setProgress(v,p){badges[v].p=p},get near(){return near},poke(){fs?.poke()},renderer,dark,
     /* 測試用：直接跳到某一格畫面 */
     debug:{me,gyms,run(sec,snap){for(let k=0;k<sec*30;k++){step(1/30);deco(1/30);place(1/30)}if(snap)place(0,true);renderer.render(scene,camera)},info:()=>renderer.info.render}
   };
