@@ -158,7 +158,7 @@ export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},
   return{
     start(){if(on)return;on=true;still=matchMedia('(prefers-reduced-motion:reduce)').matches;size();addEventListener('resize',size);addEventListener('keydown',kd);addEventListener('keyup',ku);addEventListener('blur',blur);document.addEventListener('visibilitychange',vis);place(0,true);last=performance.now();raf=requestAnimationFrame(frame);onNear(near)},
     stop(){on=false;cancelAnimationFrame(raf);raf=0;keys.clear();joy.x=joy.y=0;me.v=0;if(auto)setAuto(null);removeEventListener('resize',size);removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('blur',blur);document.removeEventListener('visibilitychange',vis)},
-    input(x,y){joy.x=x;joy.y=y},goTo(v){setAuto(v)},setProgress(v,p){badges[v].p=p},get near(){return near},renderer,
+    input(x,y){joy.x=x;joy.y=y},goTo(v){setAuto(v)},setProgress(v,p){badges[v].p=p},get near(){return near},renderer,dark,
     /* 測試用：直接跳到某一格畫面 */
     debug:{me,gyms,run(sec,snap){for(let k=0;k<sec*30;k++){step(1/30);deco(1/30);place(1/30)}if(snap)place(0,true);renderer.render(scene,camera)},info:()=>renderer.info.render}
   };
