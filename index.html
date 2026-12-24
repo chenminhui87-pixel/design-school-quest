@@ -54,7 +54,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="inline-app" id="inline-app" hidden><p>你現在是在 LINE 裡面打開。先換到手機的瀏覽器再開始寫，答案才不會找不到。</p><a class="go" id="ext" href="?openExternalBrowser=1">用瀏覽器打開</a></div>
 <style>.inline-app{background:var(--paper);padding:14px 18px;display:grid;gap:10px;justify-items:start}.inline-app p{margin:0}.inline-app a{color:var(--on);text-decoration:none}</style>
 <script>if(/\bLine\//i.test(navigator.userAgent)){document.getElementById('inline-app').hidden=false}</script>
-<header class="head"><div class="w hero"><h1>志願道館</h1><div class="acts"><button class="sw" id="w-on" role="switch" aria-checked="false"><i></i>3D 騎車</button><button class="alt" id="t-share" data-tab="share">我的答案</button></div><p>每拿到一枚徽章，領一本寶可夢畫冊。</p></div>
+<header class="head"><div class="w hero"><h1>志願道館</h1><div class="acts"><button class="sw" id="w-on" role="switch" aria-checked="false"><i></i>建模世界</button><button class="alt" id="t-share" data-tab="share">我的答案</button></div><p>每拿到一枚徽章，領一本寶可夢畫冊。</p></div>
 <div class="w"><div class="shelf" id="shelf" role="group" aria-label="三座道館"></div><button class="alt back" id="w-back">騎車回到路上</button></div></header>
 <style>
 .steps{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:20px}.steps button{flex:1;padding:8px 2px 10px;line-height:1.35;border-bottom:3px solid transparent;margin-bottom:-1px}.steps button[aria-pressed=true]{border-color:var(--brand);color:var(--brand);font-weight:700}.steps button{font-size:15px}.steps small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
@@ -101,8 +101,8 @@ footer{border-top:1px solid var(--line);padding-block:10px 28px}
 .load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--hero);font-size:20px;text-align:center;padding:24px}
 @media(max-width:640px){.stick{left:18px;width:112px;height:112px}.near .stick{bottom:138px}.tip{left:146px;bottom:44px}.sw{font-size:15px}.hero h1{font-size:28px!important}.hero .alt{padding-inline:12px}}@media(min-width:900px){.stop{left:auto;right:28px;transform:none}}
 </style>
-<section id="world" hidden aria-label="3D 小鎮"><canvas id="view" tabindex="-1" aria-label="騎腳踏車前往三座道館。也可以用上方的按鈕自動騎過去。"></canvas>
-<div class="hud"><div class="bar"><b class="f">志願道館</b><button class="sw" id="w-off" role="switch" aria-checked="true"><i></i>3D 騎車</button></div><div class="go3" id="w-go" role="group" aria-label="自動騎到道館"></div></div>
+<section id="world" hidden aria-label="建模世界"><canvas id="view" tabindex="-1" aria-label="騎腳踏車前往三座道館。也可以用上方的按鈕自動騎過去。"></canvas>
+<div class="hud"><div class="bar"><b class="f">志願道館</b><button class="sw" id="w-off" role="switch" aria-checked="true"><i></i>建模世界</button></div><div class="go3" id="w-go" role="group" aria-label="自動騎到道館"></div></div>
 <p class="tip" id="w-tip"></p><div class="stick" id="w-stick" aria-hidden="true"><i></i></div>
 <div class="stop" id="w-stop" role="status" hidden></div><div class="load" id="w-load"><p id="w-msg">正在鋪路…</p><button class="alt" id="w-flat" hidden>回到平面版</button></div></section>
 <main id="main"></main>
@@ -314,7 +314,7 @@ let tipped=false;
 const road=async()=>{if(busy)return;setRide('road');hud();$('w-msg').textContent='正在鋪路…';$('w-flat').hidden=true;$('w-tip').textContent=matchMedia('(pointer:coarse)').matches?'推搖桿往前騎，或點上面的道館自動騎過去。':'按方向鍵或 WASD 騎車，或點上面的道館自動騎過去。';
  if(!W){busy=true;$('w-load').hidden=false;try{const[{createWorld}]=await Promise.all([import('./world.js'),document.fonts?.load?.('40px Huninn','紅綠黑白朱紫道館').catch(()=>{})]);await new Promise(z=>setTimeout(z,30));
   W=createWorld({canvas:$('view'),dark:getComputedStyle(document.documentElement).getPropertyValue('color-scheme').includes('dark')&&!getComputedStyle(document.documentElement).getPropertyValue('color-scheme').includes('light')||document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches,data:Object.fromEntries(lv.map(v=>{const z=GEM[v](GC[v]);return[v,{name:T[v][0],colors:GC[v],gem:{rim:z.rim,facets:z.f}}]})),onNear:near3,onAuto:v=>{to3=v;if(v)tipped=true;hud();$('w-tip').hidden=true}});window.__world=W}
-  catch(x){console.error(x);busy=false;$('w-msg').textContent='這台裝置開不了 3D 小鎮，平面版的內容完全一樣。';$('w-flat').hidden=false;return}busy=false}
+  catch(x){console.error(x);busy=false;$('w-msg').textContent='這台裝置開不了 建模世界，平面版的內容完全一樣。';$('w-flat').hidden=false;return}busy=false}
  if(ride!=='road')return;$('w-load').hidden=true;lv.forEach(v=>W.setProgress(v,pct(v)));hud();W.start();$('view').focus({preventScroll:true})};
 const leave=m=>{W?.stop();setRide(m);scrollTo(0,0)};
 {const go=v=>{leave('in');view=v;history.replaceState(null,'','#'+v);draw();$('w-back').focus({preventScroll:true})};
