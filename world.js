@@ -10,7 +10,7 @@ const LAKE={x:8,z:-8,r:15};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 const angle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 
-export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},fest='',festival=null,font='Cubic, CubicAll, "Noto Sans TC", sans-serif'}){
+export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},fest='',festival=null,items={},onFind=()=>{},isDay=()=>true,font='Cubic, CubicAll, "Noto Sans TC", sans-serif'}){
   let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
   const C=dark?{sky:'#2c3a63',fog:'#3b4a74',ground:fest==='xmas'?'#8fa3bd':'#3f7365',ground2:fest==='xmas'?'#a5b6cc':'#4b836a',road:'#535b70',edge:'#cfd5e4',hill:'#3b5878',leaf:['#2f6b5b','#3b7d62','#4b8a6a'],water:'#4c74b8',cloud:'#7683ad',sun:2.1,hemi:2.5}
     :{sky:'#a9d2ff',fog:'#c6e0ff',ground:fest==='xmas'?'#e3efec':'#8fd08a',ground2:fest==='xmas'?'#f4f8f6':'#a8dc92',road:'#747b88',edge:'#ffffff',hill:'#7cb6b4',leaf:['#3fa36b','#57b574','#7cc77a'],water:'#5aa5f2',cloud:'#ffffff',sun:2.6,hemi:1.7};
@@ -127,7 +127,18 @@ export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},
   const pose=a=>{for(const L of limbs){const t=a+(L.s>0?0:Math.PI),P=V(L.s*.14,BB.y-Math.cos(t)*.18,BB.z+Math.sin(t)*.18),A=V(L.s*.15,P.y+.1,P.z-.03),H=V(L.s*.11,1.14,-.3),d=A.clone().sub(H),l=Math.min(d.length(),.879),h=Math.sqrt(Math.max(0,.44*.44-l*l/4)),n=V(0,-d.z,d.y).normalize();if(n.z<0)n.negate();const K=H.clone().addScaledVector(d,.5).addScaledVector(n,h);
       L.thigh.set(H,K);L.shin.set(K,A);L.foot.position.set(P.x,P.y+.07,P.z+.04);L.pedal.position.copy(P);L.crank.set(V(L.s*.07,BB.y,BB.z),V(L.s*.07,P.y,P.z))}};
 
-  const fs=fest&&festival?festival(fest,{scene,add,mat,posts:party,spot:height,still:()=>still}):null;
+  const fs=fest&&festival?festival(fest,{scene,add,mat,posts:party,spot:height,still:()=>still,onGift:(x,y,z)=>{const hit=items.bag&&Math.random()<.45;if(hit)sparkle(x,y,z,'bag');onFind(hit?'bag':'')}}):null;
+
+  /* 道具：用跟平面版同一張點陣圖疊成立體的小羽毛，漂在草地上，騎過去就撿到 */
+  const voxel=id=>{const{px,pal}=items[id],g=new Group(),L=[];px.forEach((q,j)=>[...q].forEach((c,i)=>pal[c]&&L.push([i-px[0].length/2+.5,px.length/2-j-.5,pal[c]])));const a=new InstancedMesh(new BoxGeometry(.13,.13,.13),new MeshStandardMaterial({color:'#ffffff',roughness:.5,emissive:'#ffffff',emissiveIntensity:.08}),L.length),o=new Object3D(),c=new Color();L.forEach(([x,y,k],i)=>{o.position.set(x*.13,y*.13,0);o.updateMatrix();a.setMatrixAt(i,o.matrix);a.setColorAt(i,c.set(k))});a.castShadow=true;g.add(a);return g};
+  const drops=[],fx=[];let wait=10;
+  const sparkle=(x,y,z,id)=>{const g=voxel(id);g.position.set(x,y+.6,z);scene.add(g);fx.push({g,t:0,y:y+.6})};
+  /* 只挑大自然的陸地：離馬路、房子、道館、湖、樹都有距離 */
+  const wild=()=>{for(let k=0;k<80;k++){const a=me.a+(Math.random()-.5)*2.4,d=11+Math.random()*15,x=me.x+Math.sin(a)*d,z=me.z+Math.cos(a)*d,off=nearest(x,z)[1];if(off>6&&off<17&&Math.hypot(x-30,z-10)<108&&free(x,z,6,12)&&solids.every(s=>Math.hypot(s.x-x,s.z-z)>s.r+1.6))return[x,z]}return null};
+  const drop=id=>{const p=wild();if(!p)return false;const g=voxel(id),y=height(p[0],p[1])+1.15;add(g,new TorusGeometry(.85,.05,6,28).rotateX(Math.PI/2),mat('#ffd35c',{emissive:'#ffc22e',emissiveIntensity:.8}),0,-1,0,false);g.position.set(p[0],y,p[1]);scene.add(g);drops.push({id,g,x:p[0],z:p[1],y,t:0});return true};
+  const loot=dt=>{if((wait-=dt)<0){wait=35+Math.random()*25;if(items.hooh&&isDay()&&!drops.length&&Math.random()<.4)drop('hooh')}
+    for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.t+=dt;d.g.rotation.y+=dt*1.6;d.g.position.y=d.y+(still?0:Math.sin(time*2.2)*.16);if(Math.hypot(d.x-me.x,d.z-me.z)<2.4){scene.remove(d.g);drops.splice(i,1);sparkle(d.x,d.y,d.z,d.id);onFind(d.id)}else if(d.t>120){scene.remove(d.g);drops.splice(i,1)}}
+    for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.t+=dt;f.g.position.y=f.y+f.t*1.8;f.g.rotation.y+=dt*9;f.g.scale.setScalar(Math.max(.01,1-f.t/1.3));if(f.t>1.3){scene.remove(f.g);fx.splice(i,1)}}};
 
   /* 移動 */
   const me={x:S[5].x,z:S[5].z,a:Math.atan2(TAN[5].x,TAN[5].z),v:0,roll:0,ped:0},joy={x:0,y:0},keys=new Set();let auto=null,near=null,raf=0,last=0,cam=null,time=0,still=false;
@@ -148,13 +159,17 @@ export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},
     me.roll=lerp(me.roll,-turn*grip*.24,1-Math.exp(-dt*7));me.ped+=me.v*dt*1.15;rear.rotation.x+=me.v*dt/.5;front.rotation.x+=me.v*dt/.5;
     let n=null;for(const v of ORDER){const g=gyms[v];if(Math.min(Math.hypot(me.x-g.road.x,me.z-g.road.z),Math.hypot(me.x-g.x-g.nx*-9,me.z-g.z-g.nz*-9))<8)n=v}if(n!==near){near=n;onNear(n)}
   };
-  const place=(dt,snap)=>{const y=height(me.x,me.z)+(nearest(me.x,me.z)[1]<4.2?.13:.02),f=height(me.x+Math.sin(me.a),me.z+Math.cos(me.a));rider.position.set(me.x,y,me.z);rider.rotation.y=me.a;lean.rotation.z=me.roll;lean.rotation.x=clamp(-(f-height(me.x,me.z))*.9,-.3,.3);pose(me.ped);
+  /* 拖曳畫面看四周；騎起來之後會慢慢轉回前方 */
+  const look={y:0,p:0,hold:false,t:0};
+  const place=(dt,snap)=>{if(!look.hold&&(look.t+=dt)>1.2&&Math.abs(me.v)>1){const k=1-Math.exp(-dt*2);look.y=lerp(look.y,0,k);look.p=lerp(look.p,0,k)}
+    const y=height(me.x,me.z)+(nearest(me.x,me.z)[1]<4.2?.13:.02),f=height(me.x+Math.sin(me.a),me.z+Math.cos(me.a));rider.position.set(me.x,y,me.z);rider.rotation.y=me.a;lean.rotation.z=me.roll;lean.rotation.x=clamp(-(f-height(me.x,me.z))*.9,-.3,.3);pose(me.ped);
     const wide=camera.aspect>1,back=wide?8.2:9.6,up=wide?4:5.4;let ca=me.a,tx=me.x,tz=me.z,ty=y+1.9,B=back,U=up;
     if(near&&!auto&&Math.abs(me.v)<2){const g=gyms[near],a=Math.atan2(g.x-me.x,g.z-me.z);ca=me.a+angle(a-me.a);tx=lerp(me.x,g.x,.55);tz=lerp(me.z,g.z,.55);ty=5.4;B=wide?11:17;U=wide?5:7.5}
+    if(look.y||look.p){ca+=look.y;ty+=look.p*16;U=Math.max(1.2,U-look.p*4);if(near&&!auto){tx=lerp(tx,me.x,Math.min(1,Math.abs(look.y)));tz=lerp(tz,me.z,Math.min(1,Math.abs(look.y)))}}
     const cx=me.x-Math.sin(ca)*B,cz=me.z-Math.cos(ca)*B,want=[cx,Math.max(y+U,height(cx,cz)+1.6),cz,tx+Math.sin(ca)*(near?0:5),ty,tz+Math.cos(ca)*(near?0:5)];
-    if(!cam||snap)cam=want;else{const k=1-Math.exp(-dt*3);cam=cam.map((c,i)=>lerp(c,want[i],k))}camera.position.set(cam[0],cam[1],cam[2]);camera.lookAt(cam[3],cam[4],cam[5]);
+    if(!cam||snap)cam=want;else{const k=1-Math.exp(-dt*(look.hold?14:3));cam=cam.map((c,i)=>lerp(c,want[i],k))}camera.position.set(cam[0],cam[1],cam[2]);camera.lookAt(cam[3],cam[4],cam[5]);
     sun.position.set(me.x+22,40,me.z+16);sun.target.position.set(me.x,0,me.z)};
-  const deco=dt=>{time+=dt;fs?.tick(dt,me,camera);for(const v of ORDER){const b=badges[v];b.show=lerp(b.show,b.p,1-Math.exp(-dt*2));const y=b.y+(still?0:Math.sin(time*1.4+b.y)*.18);b.g.position.y=y;if(near===v||still){const e=angle(gyms[v].rot+(still?0:Math.sin(time*.9)*.35)-b.g.rotation.y);b.g.rotation.y+=e*Math.min(1,dt*4)}else b.g.rotation.y+=dt*(b.p>=100?1.1:.45);const c=y-2.5+5*(b.p>=100&&b.show>99.5?1.2:b.show/100);b.up.constant=c;b.down.constant=-c}
+  const deco=dt=>{time+=dt;fs?.tick(dt,me,camera);loot(dt);for(const v of ORDER){const b=badges[v];b.show=lerp(b.show,b.p,1-Math.exp(-dt*2));const y=b.y+(still?0:Math.sin(time*1.4+b.y)*.18);b.g.position.y=y;if(near===v||still){const e=angle(gyms[v].rot+(still?0:Math.sin(time*.9)*.35)-b.g.rotation.y);b.g.rotation.y+=e*Math.min(1,dt*4)}else b.g.rotation.y+=dt*(b.p>=100?1.1:.45);const c=y-2.5+5*(b.p>=100&&b.show>99.5?1.2:b.show/100);b.up.constant=c;b.down.constant=-c}
     if(!still)for(const c of clouds){c.position.x+=dt*.7;if(c.position.x>150)c.position.x=-100}};
   const size=()=>{const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?66:52;camera.updateProjectionMatrix()};
   const frame=t=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||.016);last=t;step(dt);deco(dt);place(dt);renderer.render(scene,camera)};
@@ -162,8 +177,8 @@ export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},
   return{
     start(){if(on)return;on=true;still=matchMedia('(prefers-reduced-motion:reduce)').matches;size();addEventListener('resize',size);addEventListener('keydown',kd);addEventListener('keyup',ku);addEventListener('blur',blur);document.addEventListener('visibilitychange',vis);place(0,true);last=performance.now();raf=requestAnimationFrame(frame);onNear(near)},
     stop(){on=false;cancelAnimationFrame(raf);raf=0;keys.clear();joy.x=joy.y=0;me.v=0;if(auto)setAuto(null);removeEventListener('resize',size);removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('blur',blur);document.removeEventListener('visibilitychange',vis)},
-    input(x,y){joy.x=x;joy.y=y},goTo(v){setAuto(v)},setProgress(v,p){badges[v].p=p},get near(){return near},poke(){fs?.poke()},renderer,dark,
+    input(x,y){joy.x=x;joy.y=y},goTo(v){setAuto(v)},setProgress(v,p){badges[v].p=p},get near(){return near},poke(){fs?.poke()},look(dx,dy){look.hold=true;look.t=0;look.y=angle(look.y-dx);look.p=clamp(look.p+dy,-.25,1)},lookEnd(){look.hold=false;look.t=0},renderer,dark,
     /* 測試用：直接跳到某一格畫面 */
-    debug:{me,gyms,run(sec,snap){for(let k=0;k<sec*30;k++){step(1/30);deco(1/30);place(1/30)}if(snap)place(0,true);renderer.render(scene,camera)},info:()=>renderer.info.render}
+    debug:{me,gyms,drops,drop,gift:(x,z)=>fs?.gift?.(x,z),off:(x,z)=>nearest(x,z)[1],run(sec,snap){for(let k=0;k<sec*30;k++){step(1/30);deco(1/30);place(1/30)}if(snap)place(0,true);renderer.render(scene,camera)},info:()=>renderer.info.render}
   };
 }

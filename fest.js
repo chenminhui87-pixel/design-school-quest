@@ -1,8 +1,8 @@
 /* 節慶彩蛋（建模世界）。kind：xmas 聖誕、ny 跨年、lny 春節、yuan 元宵。用不到的日子不會載入這個檔案。
    回傳 {tick(dt,me,camera), poke()}；poke 是玩家點天空時的額外驚喜。 */
 import {Group,Mesh,InstancedMesh,Object3D,Color,Vector3,BoxGeometry,SphereGeometry,ConeGeometry,CylinderGeometry,MeshBasicMaterial} from './three.js';
-export function festival(kind,{scene,add,mat,posts,spot,still}){
-  const R=(a,b)=>a+Math.random()*(b-a),o=new Object3D(),dir=new Vector3(),side=new Vector3(),up=new Vector3(0,1,0),box=new BoxGeometry(1,1,1);let time=0,next=2.5,C=null,M=null;
+export function festival(kind,{scene,add,mat,posts,spot,still,onGift=()=>{}}){
+  const R=(a,b)=>a+Math.random()*(b-a),o=new Object3D(),dir=new Vector3(),side=new Vector3(),up=new Vector3(0,1,0),box=new BoxGeometry(1,1,1);let time=0,poked=-9,next=2.5,C=null,M=null;
   const cloud=(n,geo,m)=>{const a=new InstancedMesh(geo,m,n);a.frustumCulled=false;scene.add(a);return a};
   const put=(a,i,x,y,z,s,r=0)=>{o.position.set(x,y,z);o.rotation.set(r,r*.7,0);o.scale.setScalar(s);o.updateMatrix();a.setMatrixAt(i,o.matrix)};
   const ahead=(d,s,y)=>{C.getWorldDirection(dir);dir.y=0;dir.normalize();side.crossVectors(dir,up);return new Vector3(M.x+dir.x*d+side.x*s,y,M.z+dir.z*d+side.z*s)};
@@ -19,8 +19,8 @@ export function festival(kind,{scene,add,mat,posts,spot,still}){
     q(g,.9,1,.9,red,-.1,1.4,0);q(g,.95,.18,.95,wh,-.1,1.05,0);q(g,.55,.5,.55,sk,-.05,2.15,0);q(g,.35,.42,.6,wh,.18,1.95,0);q(g,.65,.16,.65,wh,-.05,2.45,0);q(g,.5,.4,.5,red,-.1,2.7,0);q(g,.24,.24,.24,wh,-.35,2.95,0);q(g,.9,.8,1,mat('#4fae72'),-.8,1.5,0);
     const legs=[];for(const[i,x]of[[0,3.6],[1,6]]){q(g,1.5,.7,.6,br,x,1,0);q(g,.35,.9,.35,br,x+.7,1.5,0);q(g,.8,.45,.42,br,x+1,2,0);q(g,.2,.2,.2,i?mat('#ff3b30',{emissive:'#ff3b30',emissiveIntensity:.9}):dk,x+1.45,2.02,0);for(const k of[-.16,.16]){q(g,.1,.7,.1,dk,x+.8,2.5,k*1.6);q(g,.4,.1,.1,dk,x+.95,2.7,k*1.6)}for(const[a,b]of[[-.55,-.2],[-.55,.2],[.5,-.2],[.5,.2]])legs.push([q(g,.16,.8,.16,dk,x+a,.4,b),a*3+b*6+i])}
     for(const k of[-.3,.3])q(g,5.2,.05,.05,go,3.6,1.1,k);g.scale.setScalar(1.15);scene.add(g);let t=0,drop=0;
-    const job=dt=>{t+=dt;const s=-26+t*5.2,p=ahead(30,s,8.6+Math.sin(t*1.6)*.6);g.position.copy(p);g.rotation.y=Math.atan2(-side.z,side.x);g.rotation.z=Math.sin(t*1.6+1.2)*.07;for(const[l,f]of legs)l.rotation.z=Math.sin(t*9+f)*.5;if((drop-=dt)<0&&Math.abs(s)<13){drop=1.1;gift(p.x,p.y-.4,p.z)}if(s>26){scene.remove(g);return true}};job.sl=true;jobs.push(job)};
-  const gift=(x,y,z)=>{const g=new Group(),c=['#d8433b','#4fae72','#5a8fd8','#e2bd6b'][Math.random()*4|0];add(g,new BoxGeometry(.8,.8,.8),mat(c),0,0,0,false);add(g,new BoxGeometry(.84,.84,.18),mat('#fffaf2'),0,0,0,false);add(g,new BoxGeometry(.18,.84,.84),mat('#fffaf2'),0,0,0,false);scene.add(g);let t=0,vy=0;const f=spot(x,z)+.4;jobs.push(dt=>{t+=dt;vy-=7*dt;y+=vy*dt;if(y<f){y=f;vy=Math.abs(vy)>1?-vy*.35:0}g.position.set(x,y,z);g.rotation.y+=dt*(y>f?3:0);if(t>14){scene.remove(g);return true}})};
+    const job=dt=>{t+=dt;const s=-24+t*4,p=ahead(30,s,6.6+Math.sin(t*1.6)*.5);g.position.copy(p);g.rotation.y=Math.atan2(-side.z,side.x);g.rotation.z=Math.sin(t*1.6+1.2)*.07;for(const[l,f]of legs)l.rotation.z=Math.sin(t*9+f)*.5;if((drop-=dt)<0&&Math.abs(s)<13){drop=1.1;gift(p.x,p.y-.4,p.z)}if(s>24){scene.remove(g);return true}};job.sl=true;jobs.push(job)};
+  const gift=(x,y,z)=>{const g=new Group(),c=['#d8433b','#4fae72','#5a8fd8','#e2bd6b'][Math.random()*4|0];add(g,new BoxGeometry(.8,.8,.8),mat(c),0,0,0,false);add(g,new BoxGeometry(.84,.84,.18),mat('#fffaf2'),0,0,0,false);add(g,new BoxGeometry(.18,.84,.84),mat('#fffaf2'),0,0,0,false);scene.add(g);let t=0,vy=0;const f=spot(x,z)+.4;jobs.push(dt=>{t+=dt;vy-=7*dt;y+=vy*dt;if(y<f){y=f;vy=Math.abs(vy)>1?-vy*.35:0}g.position.set(x,y,z);g.rotation.y+=dt*(y>f?3:0);if(M&&t>.6&&Math.hypot(x-M.x,z-M.z)<2.3){scene.remove(g);onGift(x,y,z);return true}if(t>60){scene.remove(g);return true}})};
 
   let flakes=null,lamps=null;
   if(kind==='xmas'){
@@ -39,5 +39,6 @@ export function festival(kind,{scene,add,mat,posts,spot,still}){
       if(lamps){lamps.p.forEach((q,i)=>{if(!still())q[1]+=dt*q[3];if(q[1]>20)q[1]=0;put(lamps.a,i,wrap(q[0]+Math.sin(time*.4+q[4]),me.x,34),1.5+q[1],wrap(q[2],me.z,34),q[3])});lamps.a.instanceMatrix.needsUpdate=true}
       if(!still()&&(next-=dt)<0){if(kind==='xmas'){sleigh();next=38}else if(kind==='yuan')next=1e9;else{fire();next=kind==='ny'?R(.7,1.7):R(2.5,5)}}
       for(let i=jobs.length-1;i>=0;i--)if(jobs[i](dt))jobs.splice(i,1)},
-    poke(){if(!C)return;if(kind==='xmas'){if(jobs.some(j=>j.sl)){const p=ahead(R(9,14),R(-3,3),9);gift(p.x,p.y,p.z)}else sleigh()}else{fire();setTimeout(fire,220);setTimeout(fire,480)}}};
+    gift(x,z){gift(x,spot(x,z)+.4,z)},
+    poke(){if(!C)return;if(kind==='xmas'){if(jobs.some(j=>j.sl)){if(time-poked<4)return;poked=time;const p=ahead(R(9,14),R(-3,3),9);gift(p.x,p.y,p.z)}else sleigh()}else{fire();setTimeout(fire,220);setTimeout(fire,480)}}};
 }
