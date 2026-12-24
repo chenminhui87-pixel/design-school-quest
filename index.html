@@ -120,7 +120,7 @@ main .ck svg{border-radius:0;border-width:3px;padding:0}.tt em,.win,.edit,.ask2,
 /* 點陣徽章：尺寸用 20 的倍數，每一點都是整數像素 */
 .bdg svg{shape-rendering:crispEdges}.head .bdg{width:80px;height:80px}.sil{fill:var(--sl,var(--line));stroke:none}main .won .bdg{width:120px;height:120px}main .case .bdg{width:80px;height:80px}.rev{transition:clip-path .8s steps(8)}
 .cov b{font-size:18px}.cov em span,.go3 small span{display:inline-block}.cov em{font-size:12px}.cov em small{display:block;font-size:12px;color:var(--soft)}
-@media(max-width:640px){main h2{font-size:18px}.head .hero h1{font-size:24px!important}.hero p{font-size:14px!important}.head .bdg{width:60px;height:60px}.shelf{gap:8px}.head .cov{padding-inline:0}.cov b{font-size:15px}.cov em{margin-top:2px}main .won .bdg{width:80px;height:80px}main .duel{gap:14px}main .rate{gap:10px}.ask{min-height:0}main .ask h2{font-size:20px;margin-bottom:12px}main .duel button{font-size:17px}main .dept h3{font-size:20px}.dept h3+p{font-size:15px}main .flip button{padding-inline:12px;font-size:15px}main .flip #qn{flex:0 1 180px}main .ask textarea{min-height:clamp(140px,28dvh,300px)}.head .cov{padding-block:6px}.head .bdg{width:40px;height:40px}.hero{padding-block:8px}.head{padding-bottom:10px}main .band{padding-top:14px}}
+@media(max-width:640px){main h2{font-size:18px}.head .hero h1{font-size:24px!important}.hero p{font-size:14px!important}.head .bdg{width:60px;height:60px}.shelf{gap:8px}.cov em>span{display:block}.cov b{font-size:15px}.cov em{margin-top:2px}main .won .bdg{width:80px;height:80px}main .duel{gap:14px}main .rate{gap:10px}.ask{min-height:0}main .ask h2{font-size:20px;margin-bottom:12px}main .duel button{font-size:17px}main .dept h3{font-size:20px}.dept h3+p{font-size:15px}main .flip button{padding-inline:12px;font-size:15px}main .flip #qn{flex:0 1 180px}main .ask textarea{min-height:clamp(140px,28dvh,300px)}.head .cov{padding:12px 10px}.head .bdg{width:40px;height:40px}.hero{padding-block:8px}.head{padding-bottom:10px}main .band{padding-top:14px}}
 </style>
 <style>
 #world{position:fixed;inset:0;z-index:20;background:#a9d2ff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#view{outline:none;position:absolute;inset:0;width:100%;height:100%;display:block}body[data-ride=road],body[data-ride=gym]{overflow:hidden}
@@ -140,7 +140,7 @@ body[data-ride=gym] :is(.stick,.tip,.stop){display:none}.hud .steps{margin:0;bac
 .gym .won3{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--tint);border-radius:var(--r);padding:10px 14px;margin-bottom:12px}.gym .won3 p{margin:0;font-size:14px;line-height:1.45}.gym .won3 button{flex:none}
 .vh:not(:focus-within){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vh:focus-within{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 @media(max-width:640px){.gym h2{font-size:16px}}@media(min-width:900px){.gym{bottom:max(18px,var(--kb,0px));border-radius:20px}}
-.gym h2.f{font-size:20px}
+.gym h2.f{font-size:20px}.go3 button{padding:9px 12px}@media(max-width:640px){.go3 button{padding-inline:8px}.go3 small>span{display:block}}
 </style>
 <section id="world" hidden aria-label="建模世界"><canvas id="view" tabindex="-1" aria-label="騎腳踏車前往三座道館。也可以用上方的按鈕自動騎過去。"></canvas>
 <div class="hud"><div class="bar"><b class="f" id="w-name">命運收服大師</b><button class="alt" id="w-out" hidden>離開道館</button><button class="sw" id="w-off" role="switch" aria-checked="true"><i></i>建模世界</button></div><div class="go3" id="w-go" role="group" aria-label="自動騎到道館"></div></div>
