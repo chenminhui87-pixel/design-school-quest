@@ -455,7 +455,7 @@ const APP='app'in document.documentElement.dataset;
 const put=()=>{clearTimeout(tm);try{const js=JSON.stringify(S);localStorage.setItem(K,js);if(C.code&&js!==synced){C.dirty=true;keepC();later()}$('saved').textContent=APP?'存好了。下次從主畫面打開，就能接著寫。':'存好了。下次用同一個瀏覽器打開，就能接著寫。'}catch{$('saved').textContent='這個瀏覽器不能自動儲存。離開前，請按上面的「查看背包」，到「答案」先複製一份。'}};
 addEventListener('pagehide',()=>put());document.addEventListener('visibilitychange',()=>{if(document.hidden){put();clearTimeout(ctm);push(true)}else if(C.code&&!C.dirty&&!cbusy)pull()});addEventListener('online',()=>C.dirty&&push());
 const area=(k,l,ph='')=>`<label for="${k}">${l}<textarea id="${k}" data-k="${k}" maxlength="800" placeholder="${ph}">${e(g(k))}</textarea></label>`;
-const rew=v=>`截圖傳給分享網頁的人，換畫冊 BOOK\u00a0${T[v][4]}`;
+const rew=v=>`截圖傳給分享網頁的人，換${T[v][3]}畫冊`;
 const page=a=>`<div class="w"><p class="trial" id="trial">${T[view][2]}</p><div class="wn" id="win" hidden>${badge(view,100,'win')}<div><h2>拿到${T[view][3]}徽章！</h2><p>${rew(view)}</p></div><div class="wa">${C.code?'':'<button class="go" id="wsave" data-tab="share" data-mt="4">存到雲端</button>'}<button class="alt" id="toshare" data-tab="share" data-mt="1">看徽章盒</button></div></div>${view==='prepare'?`<div class="xam"><b>${xam()}</b><span>4/24（六）和 4/25（日）考試，5/13（四）公布成績。<a href="https://www.tcte.edu.tw/index.php?mod=TVETest%2Finfo4y" target="_blank" rel="noopener">官方日程</a></span></div>`:''}<div class="steps" id="prog" ${SN[view].length>1?'':'hidden'} role="group" aria-label="這座道館的步驟"></div></div>${a[sub[view]]}`;
 const opt=(k,a,on)=>a.map((c,i)=>`<button id="${k}-${i}" data-chip="${k}" data-v="${c}" aria-pressed="${on(c)}">${c}</button>`).join('');
 const N=Q.length+V.length,qk=i=>i<Q.length?Q[i][0]:V[i-Q.length][0];
