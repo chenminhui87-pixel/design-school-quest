@@ -38,7 +38,10 @@ input,textarea,select{width:100%;min-height:48px;padding:12px 14px;border:1.5px 
 textarea{min-height:104px;resize:vertical;display:block}label{display:block;margin-top:18px;font-weight:700}label>*{font-weight:400;margin-top:6px}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--brand);outline-offset:3px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.s{color:var(--soft);font-size:12px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body data-v="explore">
+
+/* 從主畫面打開時沒有網址列，iOS 頂端的玻璃漸層會往下多蓋一小段，所以標題列多讓一點 */
+html[data-app] .head{padding-top:calc(env(safe-area-inset-top) + 22px)}html[data-app] .hud{padding-top:calc(env(safe-area-inset-top) + 26px)}
+</style><script>if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)document.documentElement.dataset.app=1</script></head><body data-v="explore">
 <style>
 .head{background:var(--hero);padding-bottom:20px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding-block:clamp(14px,3vw,30px) 18px}.hero h1{font-size:36px}.hero p{grid-column:1;font-size:14px;margin:0}
@@ -105,6 +108,12 @@ footer{border-top:1px solid var(--line);padding-block:10px 28px}
 .tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:var(--tint);padding:14px;margin-top:12px;max-width:640px}.tray>div{background:var(--paper);display:grid;justify-items:center;align-content:start;text-align:center;padding:16px 6px 12px;gap:2px}.tray .bdg{width:80px;height:80px;margin-bottom:6px}.tray b{font-size:14px}.tray small{font-size:12px;color:var(--soft);line-height:1.4}.tray .no b{color:var(--soft)}.tray .q{display:grid;place-items:center;height:100%;font-size:36px;color:var(--line)}
 .two2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tray .bdg>svg{width:100%;height:100%}.dim svg{filter:grayscale(1) brightness(1.15);opacity:.28}
 main .wish .mv .alt{min-height:44px;padding:8px 16px;font-size:15px;background:var(--paper)}
+/* 分數、排行、說明小按鈕 */
+.sc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:12px 0;padding:10px 14px;background:var(--tint)}.sc p{margin:0;flex:1 1 200px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}.sc b{font-size:24px;line-height:1.3}.sc span{font-size:12px;color:var(--soft)}
+.inf{display:block;flex:none}.inf[open]{flex:1 1 100%}.inf summary{list-style:none;padding:0;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:var(--deep);font-family:Cubic,sans-serif}.inf summary::-webkit-details-marker{display:none}.inf summary::before{content:"i";grid-area:1/1;width:22px;height:22px;display:grid;place-items:center;border:2px solid var(--press);border-radius:50%;font-size:14px;line-height:1}.inf summary{font-size:0}.inf p{margin:0 0 6px;font-size:13px;line-height:1.7}.sc .inf summary{margin:-8px -10px -8px 0;margin-left:auto}
+.wy{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}.wy>p{margin:0;flex:0 1 auto}.wy .inf[open]{flex-basis:100%}
+.nw{font-style:normal;display:inline-block;font-size:12px;line-height:1.5;padding:1px 8px;background:var(--brand);color:var(--on)}.rk .nw{margin-left:8px}
+.rk{display:grid;margin-top:8px;max-height:62vh;overflow-y:auto;border-top:3px solid var(--line)}main .rk button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);min-height:52px}main .rk button[aria-current=true]{background:var(--tint)}.rk em{font-style:normal;font-size:12px;color:var(--soft);text-align:center}.rk small{display:block;font-size:12px;color:var(--soft)}.rk b{font-size:16px}
 /* 統測倒數 */
 .xam{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:10px 0 14px}.xam b{font-size:20px}.xam span{font-size:12px;color:var(--soft)}
 /* 雲端存檔 */
@@ -180,7 +189,7 @@ main .dt .dv{border:0;margin:3px;--f:var(--line);box-shadow:var(--bx)}.dt:focus-
 <div class="toast" id="w-toast" role="status" hidden></div><div class="gym" id="g-ui" hidden></div><div class="stop" id="w-stop" role="status" hidden></div><div class="load" id="w-load"><p id="w-msg">正在整理小徑…</p><button class="alt" id="w-flat" hidden>回到平面版</button></div></section>
 <div class="w clash" id="clash" role="alert" hidden><p>另一台裝置也寫了東西，兩份不一樣。要留哪一份？</p><div class="row"><button class="go" id="cl1" data-cl="theirs">用雲端那份</button><button class="alt" id="cl2" data-cl="mine">留這台的</button></div></div>
 <main id="main"></main>
-<footer><div class="w s"><p id="saved" role="status">寫的東西會自動存在這台裝置裡。</p><details id="src" hidden><summary>資料來源</summary><p>學校資料整理自技專校院招生委員會聯合會 115 學年度（去年）公告與大學問學系介紹。名額是設計群甄選入學的一般生名額；今年的名額和日期，一律以 116 學年度簡章為準。</p><p>二階考試項目和每校能填的系數，是 116 學年度（今年）甄選入學的資料，2026 年 12 月 24 日逐系核對過<a href="https://www.jctv.ntut.edu.tw/downloads/116/apply/ugcdrom/index.html" target="_blank" rel="noopener">聯合會的官方簡章查詢系統</a>。送出志願前，請再到<a href="https://www.jctv.ntut.edu.tw/" target="_blank" rel="noopener">聯合會網站</a>確認一次。</p></details></div></footer>
+<footer><div class="w s"><p id="saved" role="status">寫的東西會自動存在這台裝置裡。</p><details id="src" hidden><summary>資料來源</summary><p>分數取自<a href="https://www.jctv.ntut.edu.tw/downloads/115/union42/115_up01.pdf" target="_blank" rel="noopener">115 學年度聯合登記分發錄取總成績統計表</a>的設計群一般生。官方只公布最低錄取的加權總分，每科平均是用總分除以加權倍數換算的。新系取自<a href="https://stats.moe.gov.tw/bcode/" target="_blank" rel="noopener">教育部</a> 113 到 115 學年度的系所異動名單。</p><p>學校資料整理自技專校院招生委員會聯合會 115 學年度（去年）公告與大學問學系介紹。名額是設計群甄選入學的一般生名額；今年的名額和日期，一律以 116 學年度簡章為準。</p><p>二階考試項目和每校能填的系數，是 116 學年度（今年）甄選入學的資料，2026 年 12 月 24 日逐系核對過<a href="https://www.jctv.ntut.edu.tw/downloads/116/apply/ugcdrom/index.html" target="_blank" rel="noopener">聯合會的官方簡章查詢系統</a>。送出志願前，請再到<a href="https://www.jctv.ntut.edu.tw/" target="_blank" rel="noopener">聯合會網站</a>確認一次。</p></details></div></footer>
 <script>
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)document.querySelector('meta[name=viewport]').content+=',maximum-scale=1';
 {
@@ -210,6 +219,119 @@ const D=[
 ['nf','北科大 家具與室內','國立臺北科技大學 工業設計系 家具與室內設計組','國立・臺北','空間',12,'在工業設計系裡學做家具和室內設計，小到一張椅子，大到一整個房間。','你最喜歡待在哪個空間？是哪個細節讓你想待著？',U+'23/3527'],
 ['tr','臺中科大 室內設計','國立臺中科技大學 室內設計系','國立・臺中','空間',23,'從規劃、設計到施工都會學，也會做老屋改造、無障礙環境和智慧空間。','如果能重新設計你的教室，你第一個會改哪裡？',U+'45/1045']];
 /* 116 學年度甄選入學第二階段：統測以外要另外考的項目與占總成績比率；空字串是只看備審 */
+/* 全台設計群的其他系：[代號, 學校, 簡稱, 系名|類別]。跟 SCO 一樣取自 115 學年度聯合登記分發錄取總成績統計表的 07 設計群 */
+const SCH={"臺科大":["國立臺灣科技大學","國立・臺北"],"雲科大":["國立雲林科技大學","國立・雲林斗六"],"屏科大":["國立屏東科技大學","國立・屏東內埔"],"北科大":["國立臺北科技大學","國立・臺北"],"高科大":["國立高雄科技大學","國立・高雄"],"勤益":["國立勤益科技大學","國立・臺中太平"],"臺中科大":["國立臺中科技大學","國立・臺中"],"北商大":["國立臺北商業大學","國立・桃園校區"],"臺師大":["國立臺灣師範大學","國立・臺北"],"朝陽":["朝陽科技大學","私立・臺中霧峰"],"南臺":["南臺科技大學","私立・臺南"],"崑山":["崑山科技大學","私立・臺南永康"],"嘉南":["嘉南藥理大學","私立・臺南仁德"],"樹德":["樹德科技大學","私立・高雄"],"龍華":["龍華科技大學","私立・桃園龜山"],"明新":["明新科技大學","私立・新竹新豐"],"弘光":["弘光科技大學","私立・臺中沙鹿"],"健行":["健行科技大學","私立・桃園中壢"],"正修":["正修科技大學","私立・高雄鳥松"],"萬能":["萬能科技大學","私立・桃園中壢"],"建國":["建國科技大學","私立・彰化"],"明志":["明志科技大學","私立・新北泰山"],"台鋼":["台鋼科技大學","私立・高雄路竹"],"聖約翰":["聖約翰科技大學","私立・新北淡水"],"嶺東":["嶺東科技大學","私立・臺中"],"中國科大":["中國科技大學","私立・臺北"],"中國新竹":["中國科技大學 新竹校區","私立・新竹湖口"],"台南應用":["台南應用科技大學","私立・臺南永康"],"景文":["景文科技大學","私立・新北新店"],"東南":["東南科技大學","私立・新北深坑"],"德明":["德明財經科技大學","私立・臺北內湖"],"中華":["中華科技大學","私立・臺北南港"],"僑光":["僑光科技大學","私立・臺中西屯"],"吳鳳":["吳鳳科技大學","私立・嘉義民雄"],"臺北城市":["臺北城市科技大學","私立・臺北北投"],"醒吾":["醒吾科技大學","私立・新北林口"],"文藻":["文藻外語大學","私立・高雄三民"],"致理":["致理科技大學","私立・新北板橋"],"宏國德霖":["宏國德霖科技大學","私立・新北土城"],"崇右":["崇右影藝科技大學","私立・基隆"],"台北海洋":["台北海洋科技大學","私立・新北淡水"],"亞東":["亞東科技大學","私立・新北板橋"],"南亞":["南亞技術學院","私立・桃園中壢"],"黎明":["黎明技術學院","私立・新北泰山"]};
+const ASK={動畫:'找一部他們學生的作品來看。哪個地方讓你想學？',遊戲:'找一款他們學生做的遊戲。你想負責哪個部分？',視覺:'找一件他們學生的作品。你喜歡或不喜歡哪裡？',產品:'找一件他們學生設計的產品。你會想用嗎？',工藝:'他們會用到哪些材料或工具？你最想先試哪一種？',空間:'找一個他們學生做的空間或模型。你會想待在裡面嗎？'};
+const LISTU='https://www.techadmi.edu.tw/edutype_list_detail.php?type=1&type2=comc01&insc=7&insc_notes=07%E8%A8%AD%E8%A8%88%E7%BE%A4';
+[['xaad','臺科大','建築','建築系|空間'],
+['xaag','雲科大','建築組','建築與室內設計系 建築組|空間'],
+['xaah','雲科大','室內組','建築與室內設計系 室內組|空間'],
+['xaba','雲科大','文化資產維護','文化資產維護系|工藝'],
+['xabb','雲科大','跨域整合設計','跨域整合設計學士學位學程|產品'],
+['xabc','屏科大','木材設計','木材科學與設計系|工藝'],
+['xabd','屏科大','時尚設計','時尚設計與管理系|工藝'],
+['xabe','北科大','建築','建築系|空間'],
+['xabi','北科大','文化事業','文化事業發展系|工藝'],
+['xacb','高科大','文化創意','文化創意產業系|工藝'],
+['xach','勤益','景觀','景觀系|空間'],
+['xaci','勤益','文化創意','文化創意事業系|工藝'],
+['xadb','臺中科大','商業設計','商業設計系|視覺'],
+['xadd','北商大','創意科技產品','創意科技與產品設計系|產品'],
+['xade','北商大','商業設計','商業設計管理系|視覺'],
+['xadg','朝陽','建築','建築系 建築組|空間'],
+['xadh','朝陽','室內設計','建築系 室內設計組|空間'],
+['xadi','朝陽','工業設計','工業設計系|產品'],
+['xaea','朝陽','景觀都市','景觀及都市設計系|空間'],
+['xaeb','朝陽','傳播藝術','傳播藝術系|動畫'],
+['xaec','朝陽','資管多媒體','資訊管理系 數位多媒體組|動畫'],
+['xaee','南臺','資訊傳播','資訊傳播系|動畫'],
+['xaef','南臺','視傳商設組','視覺傳達設計系 商業設計組|視覺'],
+['xaeh','南臺','視傳創意生活','視覺傳達設計系 創意生活設計組|工藝'],
+['xaej','南臺','創新產品','創新產品設計系|產品'],
+['xafg','崑山','視覺傳達','視覺傳達設計系|視覺'],
+['xafh','崑山','空間設計','空間設計系|空間'],
+['xafi','崑山','公關廣告','公共關係暨廣告系|視覺'],
+['xafj','崑山','視訊傳播','視訊傳播設計系|動畫'],
+['xaga','崑山','互動媒體娛樂','互動媒體與數位娛樂系|遊戲'],
+['xagb','嘉南','多媒體與遊戲','多媒體與遊戲發展系|遊戲'],
+['xagf','樹德','電競與娛樂','電子競技與電腦娛樂科學系|遊戲'],
+['xagh','樹德','流行設計','流行設計系|工藝'],
+['xagi','樹德','視覺傳達','視覺傳達設計系|視覺'],
+['xagj','樹德','室內設計','室內設計系|空間'],
+['xahe','龍華','多媒體與遊戲','多媒體與遊戲發展科學系|遊戲'],
+['xahf','龍華','文創數位媒體','文化創意與數位媒體設計系|動畫'],
+['xaic','明新','多媒體與遊戲','多媒體與遊戲發展系|遊戲'],
+['xaid','弘光','文化設計','文化設計與行銷系|工藝'],
+['xaie','弘光','多媒體遊戲','多媒體遊戲發展與應用系|遊戲'],
+['xaig','健行','數位多媒體','數位多媒體設計系|動畫'],
+['xaii','健行','室內設計','室內設計與管理系|空間'],
+['xajc','正修','建築設計','建築與室內設計系 建築設計組|空間'],
+['xajd','正修','室內設計','建築與室內設計系 室內設計組|空間'],
+['xajf','正修','視覺傳達','視覺傳達設計系|視覺'],
+['xajg','正修','數位多媒體','數位多媒體設計系|動畫'],
+['xajh','萬能','室內設計','室內設計與營建科技系 室內設計與管理組|空間'],
+['xajj','萬能','商業設計','商業設計系|視覺'],
+['xbac','建國','商品與遊戲','商品與遊戲設計系|遊戲'],
+['xbae','明志','工業設計','工業設計系|產品'],
+['xbaf','明志','視覺傳達','視覺傳達設計系|視覺'],
+['xbag','明志','數位行銷設計','數位行銷設計學士學位學程|視覺'],
+['xbah','台鋼','建築','建築系|空間'],
+['xbai','聖約翰','多媒體','多媒體設計系|動畫'],
+['xbaj','嶺東','視覺傳達','視覺傳達設計系|視覺'],
+['xbbc','嶺東','服飾設計','服飾設計系|工藝'],
+['xbbe','嶺東','流行設計','流行設計系|工藝'],
+['xbbf','嶺東','動漫遊戲美術','動漫遊戲美術應用學士學位學程|遊戲'],
+['xbbj','中國科大','建築','建築系|空間'],
+['xbcb','中國科大','室內設計','室內設計系|空間'],
+['xbcc','中國科大','視覺傳達','視覺傳達設計系|視覺'],
+['xbcd','中國科大','數位多媒體','數位多媒體設計系|動畫'],
+['xbce','中國科大','影視設計','影視設計系|動畫'],
+['xbci','中國新竹','視覺傳達','視覺傳達設計系|視覺'],
+['xbcj','中國新竹','數位多媒體','數位多媒體設計系|動畫'],
+['xbde','台南應用','服飾設計','服飾設計管理系|工藝'],
+['xbdg','台南應用','室內設計','室內設計系|空間'],
+['xbdh','台南應用','視覺傳達','視覺傳達設計系|視覺'],
+['xbdi','台南應用','商品設計','商品設計系|產品'],
+['xbdj','台南應用','多媒體動畫','多媒體動畫系|動畫'],
+['xbea','台南應用','美術','美術系|視覺'],
+['xbeb','台南應用','漫畫','漫畫系|動畫'],
+['xbec','景文','視傳視覺組','視覺傳達設計系 視覺設計組|視覺'],
+['xbed','景文','視傳時尚工藝','視覺傳達設計系 時尚工藝組|工藝'],
+['xbef','東南','數位媒體','數位媒體設計系|動畫'],
+['xbeg','東南','室內設計','室內設計系|空間'],
+['xbeh','德明','多媒體','多媒體設計系|動畫'],
+['xbfa','中華','建築','建築系|空間'],
+['xbfc','僑光','生活創意','生活創意設計系|工藝'],
+['xbfd','僑光','多媒體與遊戲','多媒體與遊戲設計系|遊戲'],
+['xbfh','吳鳳','數位科技媒體','數位科技與媒體設計系|動畫'],
+['xbfj','臺北城市','數位多媒體','數位多媒體設計系|動畫'],
+['xbga','醒吾','商業設計','商業設計系|視覺'],
+['xbgc','醒吾','數位設計','數位設計系|動畫'],
+['xbge','醒吾','新媒體傳播','新媒體傳播系|動畫'],
+['xbgh','文藻','數位內容','數位內容應用與管理系|動畫'],
+['xbgi','文藻','傳播藝術','傳播藝術系|動畫'],
+['xbhb','宏國德霖','室內設計','室內設計系|空間'],
+['xbhc','崇右','影視傳播','影視傳播系|動畫'],
+['xbhd','台北海洋','電競與動畫','電競數位遊戲與動畫設計系|遊戲'],
+['xbhe','台北海洋','新媒體互動','新媒體互動科技應用學士學位學程|遊戲'],
+['xbhf','亞東','織品服裝','材料織品服裝系 織品服裝設計組|工藝'],
+['xbhh','亞東','工商業設計','工商業設計系|視覺'],
+['xbhj','南亞','室內設計','室內設計系|空間'],
+['xbia','黎明','數位多媒體','數位多媒體系|動畫'],
+['xbic','黎明','影視傳播','影視傳播系|動畫'],
+['xbih','臺師大','圖文傳播','圖文傳播學系|視覺'],
+['xbii','臺師大','設計','設計學系|視覺']].forEach(([k,s,a,b])=>{const[n,c]=b.split('|');D.push([k,s+' '+a,SCH[s][0]+' '+n,SCH[s][1],c,0,'',ASK[c],LISTU])});
+/* 去年分發：[最低錄取的每科平均, 名額, 錄取人數, 加權總分, 權重加總]。各系加權不同，除以權重加總才能互相比 */
+const SCO={yt:[77.6,7,7,543.5,7],hw:[66.5,12,12,532,8],tc:[72.8,5,5,655,9],tb:[65.9,14,14,461.5,7],kh:[67.4,2,2,607,9],st:[33.9,44,44,237,7],sd:[28.9,22,11,289.5,10],sa:[26.2,62,23,288,11],lt:[19.6,58,58,215.5,11],cl:[56.5,33,33,551.19,9.75],tt:[80.7,14,14,726,9],yv:[72.9,19,19,510,7],bt:[79.9,6,6,718.88,9],cy:[55.8,26,26,502.5,9],yi:[72.8,11,11,509.5,7],ni:[76.9,9,9,653.5,8.5],tg:[79.1,16,16,712,9],ki:[67.6,10,10,473.5,7],ln:[14.4,34,25,144,10],sp:[29.2,23,6,292,10],yc:[72.7,5,5,509,7],nf:[74.5,10,10,633,8.5],tr:[66.9,13,13,468,7],xaad:[77.1,9,9,848,11],xaag:[69.9,11,11,489,7],xaah:[70.8,8,8,495.26,7],xaba:[69.6,10,10,487,7],xabb:[75.3,1,1,527,7],xabc:[57.3,16,16,401,7],xabd:[57.7,7,7,404,7],xabe:[74.8,8,8,748.5,10],xabi:[73.5,9,9,661.25,9],xacb:[64.2,13,13,706,11],xach:[60.7,11,11,425,7],xaci:[62.9,10,10,440,7],xadb:[65.6,25,25,606.5,9.25],xadd:[63.4,14,14,444,7],xade:[65.4,13,13,556.25,8.5],xadg:[58.2,8,8,582.5,10],xadh:[54.4,18,18,544.25,10],xadi:[52.3,30,30,366,7],xaea:[46.4,38,38,418,9],xaeb:[48.3,34,34,338,7],xaec:[52.8,15,15,369.5,7],xaee:[23.5,38,22,235,10],xaef:[27.5,47,42,302,11],xaeh:[27,43,19,297,11],xaej:[33.1,45,33,364.4,11],xafg:[33.4,16,5,234,7],xafh:[29.7,14,3,223,7.5],xafi:[25.1,7,4,226,9],xafj:[24.2,9,8,242,10],xaga:[27.5,9,4,275,10],xagb:[31.1,12,1,342.25,11],xagf:[35.4,6,3,353.5,10],xagh:[29.6,7,7,295.5,10],xagi:[18,22,14,180,10],xagj:[23.2,22,14,232.5,10],xahe:[21.1,25,24,232,11],xahf:[31,22,22,341,11],xaic:[36.7,7,4,330,9],xaid:[32.8,25,25,295,9],xaie:[41,10,10,287,7],xaig:[41.3,10,10,413,10],xaii:[22,16,16,154,7],xajc:[26,7,7,234,9],xajd:[36.7,12,12,330,9],xajf:[22.8,12,12,227.5,10],xajg:[35.4,14,14,319,9],xajh:[34.2,15,1,308,9],xajj:[21.1,9,6,189.5,9],xbac:[45.3,11,1,317,7],xbae:[57,10,10,570,10],xbaf:[58.9,11,11,589,10],xbag:[57.1,7,7,571.5,10],xbah:[55.7,14,1,390,7],xbai:[55.3,5,1,608,11],xbaj:[26.1,57,41,260.5,10],xbbc:[27.8,10,7,250.4,9],xbbe:[38.5,11,11,346.5,9],xbbf:[31.9,31,11,319.5,10],xbbj:[35.7,12,12,392.5,11],xbcb:[49,11,11,539,11],xbcc:[19.1,54,36,210,11],xbcd:[21.5,38,38,237,11],xbce:[21.8,16,14,229,10.5],xbci:[30.2,9,4,332.5,11],xbcj:[36.9,10,3,405.97,11],xbde:[44,7,7,308,7],xbdg:[21.1,37,34,147.5,7],xbdh:[27,34,15,270,10],xbdi:[34.1,10,10,307,9],xbdj:[25,53,27,200,8],xbea:[29.1,10,5,204,7],xbeb:[33.1,44,18,331.5,10],xbec:[19.6,15,11,137.5,7],xbed:[24.5,10,5,171.5,7],xbef:[23.7,22,17,166,7],xbeg:[20.6,19,17,144,7],xbeh:[42.2,6,6,380,9],xbfa:[39.1,12,1,274,7],xbfc:[20.6,24,12,206,10],xbfd:[22,16,14,242,11],xbfh:[36.2,4,2,362.5,10],xbfj:[20.4,59,24,184,9],xbga:[26.6,14,4,186,7],xbgc:[20,14,7,140,7],xbge:[20.9,21,5,146,7],xbgh:[30.6,14,7,245,8],xbgi:[31.1,12,10,217.9,7],xbhb:[25.6,8,1,282,11],xbhc:[40,1,1,280,7],xbhd:[21.3,12,10,149,7],xbhe:[37.3,12,1,261,7],xbhf:[25.6,7,5,179.5,7],xbhh:[26,41,34,182,7],xbhj:[31.6,7,3,221,7],xbia:[29.4,5,3,206,7],xbic:[26.6,7,4,186,7],xbih:[76.7,9,9,537,7],xbii:[80.7,2,2,725.9,9]};
+/* 近三年新設或改組，來源：教育部 113 到 115 學年度技專校院所系科增設、調整一覽表 */
+const NEWD={kh:'115 新設',xbbf:'114 新設',xaga:'115 改組',xbac:'114 改組',xbfh:'113 改名'};
+const fullq=k=>SCO[k][2]>=SCO[k][1],RANK=D.map(d=>d[0]).filter(fullq).sort((a,b)=>SCO[b][0]-SCO[a][0]);
+D.sort((a,b)=>fullq(b[0])-fullq(a[0])||SCO[b[0]][0]-SCO[a[0]][0]);
+const inF=d=>filt==='全部'||(filt==='新系'?d[0]in NEWD:d[4]===filt);
+const info=(t,l)=>`<details class="inf"><summary aria-label="${l}">i</summary><p>${t}</p></details>`;
+const tag=k=>NEWD[k]?`<i class="nw">${NEWD[k]}</i>`:'';
+const score=k=>{const x=SCO[k],q=fullq(k);return `<div class="sc"><p><b>${q?x[0].toFixed(1)+' 分':'沒招滿'}</b><span>${q?`每科平均，去年分發第 ${RANK.indexOf(k)+1} 高，共 ${RANK.length} 系`:`去年分發 ${x[1]} 個名額，收了 ${x[2]} 人`}</span></p>${info(q?`這是去年登記分發最後一位錄取的人，加權總分 ${x[3]}，除以加權倍數 ${x[4]}，換算成每科平均。今年的加權和難度會變，當參考就好。`:`名額沒收滿，所以分數沒有門檻的意義。去年最後一位錄取的每科平均是 ${x[0].toFixed(1)} 分。`,'分數怎麼算的')}</div>`};
+const WAY=()=>info('考完統測有兩條路。甄選入學：先看統測成績，再考面試、實作或看備審，最多填 6 個系。登記分發：只看統測成績，不用面試。清單裡的系都收設計群，考設計群就能報。','甄選和分發差在哪');
 const EK={yt:'面試 20%、術科考試 10%',hw:'面試 20%、術科實作 10%',tc:'實作 20%',tb:'面試 30%',kh:'面試 30%',st:'',sd:'',sa:'面試 25%',lt:'術科實作 55%',cl:'面試 20%、基本設計實務 20%',tt:'面試 20%',yv:'面試 20%、術科考試 10%',bt:'實作 20%（筆試，考創意問題解決）',cy:'面試 25%、術科實作 15%（創意素描）',yi:'面試 20%、術科考試 10%（描繪）',ni:'實作 30%（筆試，考設計思考與創意）',tg:'面試 20%',ki:'面試 20%、術科實作 15%（創意草繪）',ln:'術科實作 30%',sp:'',yc:'面試 25%、術科考試 5%（手繪）',nf:'實作 30%（筆試，考設計思考與創意）',tr:'術科實作 30%（基本設計）'};
 /* 每間學校最多能填幾個系；臺科大和樹德是 6，等於志願總數，不用提醒 */
 const LM={雲科大:2,虎尾科大:1,臺中科大:1,北商大:3,高科大:3,南臺:2,嶺東:2,致理:1,北科大:2,朝陽:1};
@@ -240,7 +362,7 @@ const TG={'畫角色或場景':'動畫 遊戲','做動畫':'動畫','剪接配�
 const CATS=['動畫','遊戲','視覺','產品','工藝','空間'];
 /* 每類的選項數不同，所以用「選中的比例」比較；答滿三題有指向的才給建議 */
 const lean=()=>{const all={},hit={};let n=0;for(const[k,o]of[...Q.filter(q=>q[3]).map(q=>[q[0],q[3]]),...V.map(v=>[v[0],[v[2],v[3]]])]){let any=false;for(const x of o)for(const c of(TG[x]||'').split(' ').filter(Boolean)){all[c]=(all[c]||0)+1;if(isM(k)?(S[k]||[]).includes(x):S[k]===x){hit[c]=(hit[c]||0)+1;any=true}}if(any)n++}return n<3?[]:CATS.filter(c=>hit[c]).sort((a,b)=>hit[b]/all[b]-hit[a]/all[a]).slice(0,2)};
-const fchips=()=>{const L=lean();return ['全部',...L,...CATS.filter(c=>!L.includes(c))].map((f,i)=>`<button id="f${i}" data-f="${f}" aria-pressed="${f===filt}">${f}</button>`).join('')};
+const fchips=()=>{const L=lean();return ['全部',...L,'新系',...CATS.filter(c=>!L.includes(c))].map((f,i)=>`<button id="f${i}" data-f="${f}" aria-pressed="${f===filt}">${f}</button>`).join('')};
 
 const T={explore:['紅綠道館','探索','先想想自己喜歡什麼，再挑出五個最想去的系。','紅綠','1'],prepare:['黑白道館','準備','幫自己訂幾個目標，做完一件就打勾一件。','黑白','2'],decide:['朱紫道館','決定','排出六個你真的想去的系。','朱紫','3'],share:['背包','']};
 const DR=/^\d{4}-\d\d-\d\d$/,K='wish-quest-v1',$=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -254,14 +376,14 @@ const clean=o=>{const r={};if(o&&typeof o==='object')for(const[k,v]of Object.ent
  else if(isM(k)){if(Array.isArray(v))r[k]=v.filter(x=>Q.find(q=>q[0]===k)[3].includes(x))}
  else if(k==='me.like'||k==='me.hate'){if(Array.isArray(v))r[k]=v.filter(x=>typeof x==='string').slice(0,12).map(x=>x.slice(0,10))}
  else if(typeof v==='string')r[k]=v.slice(0,800)}return r};
-const sub5=k=>`<p class="sj"><b>${EK[k]?'甄選二階要考：'+EK[k]:'甄選二階不用考試，看備審和作品'}</b>${LM[sch(k)]?sch(k)+'甄選最多填 '+LM[sch(k)]+' 個系':''}</p>`;
+const sub5=k=>`<p class="sj"><b>${!(k in EK)?'甄選要考什麼還沒整理，先看簡章':EK[k]?'甄選二階要考：'+EK[k]:'甄選二階不用考試，看備審和作品'}</b>${LM[sch(k)]?sch(k)+'甄選最多填 '+LM[sch(k)]+' 個系':''}</p>`;
 const over=i=>{const c=sch(g('s'+i+'.dept'));return !!LM[c]&&six.filter(x=>x<=i&&sch(g('s'+x+'.dept'))===c).length>LM[c]};
 const dname=i=>{const v=g('s'+i+'.dept');return v==='other'?g('s'+i+'.other'):(D.find(d=>d[0]===v)||[])[2]||''};
 const slotOk=i=>!over(i)&&dname(i).trim()&&has('s'+i+'.why')&&has('s'+i+'.con')&&g('s'+i+'.go')==='會去';
 
 
 const n=(a,f)=>a.filter(f).length,six=[1,2,3,4,5,6];
-const need={explore:()=>[[n([...Q,...V],q=>has(q[0])),Q.length+V.length,'題'],[n(D,d=>has('rate.'+d[0])),10,'個',D.length],[n(picks(),p=>has('why.'+p)),5,'個']],decide:()=>[[n(six,slotOk),6,'個']]};
+const need={explore:()=>[[n([...Q,...V],q=>has(q[0])),Q.length+V.length,'題'],[n(D,d=>has('rate.'+d[0])),10,'個'],[n(picks(),p=>has('why.'+p)),5,'個']],decide:()=>[[n(six,slotOk),6,'個']]};
 const cnt=(v,i)=>{const x=need[v]()[i];return x[3]?x[0]+' / '+x[3]+' '+x[2]+(x[0]>=x[1]?'，過關':''):x[0]>=x[1]?'完成':x[0]+' / '+x[1]+' '+x[2]};
 const tl=()=>Array.isArray(S.tasks)?S.tasks:[],gl=()=>Array.isArray(S.goals)?S.goals:[],td=()=>n(tl(),x=>x.k),gt=id=>tl().filter(x=>x.g===id),gp=x=>{const a=gt(x.id);return x.ok?1:a.length?n(a,z=>z.k)/a.length*.95:0};
 const pct=v=>v==='prepare'?(gl().length?Math.floor(gl().reduce((a,x)=>a+gp(x),0)/gl().length*100):0):need[v]?Math.floor(need[v]().reduce((a,x)=>a+Math.min(1,x[0]/x[1]),0)/need[v]().length*100):0;
@@ -307,8 +429,8 @@ const deck=()=>{const q=Q[qi],v=V[qi-Q.length];return `<div class="w"><div class
 /* 先看完資訊再評分：評分放在最後，還沒評分時主按鈕會帶你過去 */
 const rateBox=r=>`<div class="rt" id="rt"><b>看完之後，你有多想了解它？</b><div class="rate" role="group" aria-label="有多想了解它">${[1,2,3,4,5].map(x=>`<button id="r${x}" class="${x<=r?'y':''}" data-rate="${x}" aria-pressed="${r===x}" aria-label="${x} 分，滿分 5 分">${x}</button>`).join('')}</div><div class="ends"><span>還好</span><span>超想</span></div></div>`;
 const pickBtn=(r,p,full,a,b)=>r||p?`<button class="${p?'alt':'go'}" id="pickb" data-pick="${cur}" aria-pressed="${p}" ${full?'disabled':''}>${p?a:full?'前五已經滿了':b+'（'+picks().length+'/5）'}</button>`:'<button class="go" id="torate" data-torate="1">看完了，打個分數</button>';
-const card=()=>{const L=D.filter(z=>filt==='全部'||z[4]===filt),i=L.findIndex(x=>x[0]===cur),d=L[i],r=+g('rate.'+cur),p=picks().includes(cur),full=!p&&picks().length>4;
- return `<div class="dept" id="card"><div><p class="s">${i+1} / ${L.length}</p><h3>${d[2]}</h3><p>${d[6]}</p><p class="s">${d[3].replace('・','，')}，去年設計群甄選 ${d[5]} 名</p>${sub5(cur)}<p><a href="${d[8]}" target="_blank" rel="noopener">看這個系的資料</a></p></div>
+const card=()=>{const L=D.filter(inF),i=L.findIndex(x=>x[0]===cur),d=L[i],r=+g('rate.'+cur),p=picks().includes(cur),full=!p&&picks().length>4;
+ return `<div class="dept" id="card"><div><p class="s">${i+1} / ${L.length}</p><h3>${d[2]}</h3>${tag(cur)}${score(cur)}${d[6]?`<p>${d[6]}</p>`:''}<p class="s">${d[3].replace('・','，')}${d[5]?`，去年設計群甄選 ${d[5]} 名`:''}</p>${sub5(cur)}<p><a href="${d[8]}" target="_blank" rel="noopener">${d[6]?'看這個系的資料':'查官方招生資訊'}</a></p></div>
  <div>${area('note.'+cur,d[7])}${rateBox(r)}<p class="s" role="status">${(k=>(r?'':'打個分數就算逛過了。')+(k<10?'再逛 '+(10-k)+' 個就過關':'這關已經過了，想逛再逛'))(need.explore()[1][0])}</p>
  </div><div class="flip"><button class="alt" id="prev" data-go="${L[(i+L.length-1)%L.length][0]}">上一個</button>${pickBtn(r,p,full,'拿出前五','放進前五')}<button class="alt" id="next" data-go="${L[(i+1)%L.length][0]}">下一個</button></div></div>`};
 /* 準備：多個目標，各有期限和任務 */
@@ -342,11 +464,11 @@ const addT=(t,gid)=>{t=t.trim();if(!t||tl().length>119)return;gone=null;set('goa
 const upT=(id,o)=>set('tasks',tl().map(x=>x.id===id?{...x,...o}:x));
 const wbody=i=>{const k='s'+i;return `<div class="body"><label for="${k}.dept">學校和科系<select id="${k}.dept" data-k="${k}.dept" data-re="1"><option value="">還沒決定</option>${[...D].sort((a,b)=>picks().includes(b[0])-picks().includes(a[0])).map(d=>`<option value="${d[0]}" ${g(k+'.dept')===d[0]?'selected':''}>${picks().includes(d[0])?'前五：':''}${d[2]}</option>`).join('')}<option value="other" ${g(k+'.dept')==='other'?'selected':''}>其他，我自己填</option></select></label>
 ${g(k+'.dept')==='other'?`<label for="${k}.other">校系名稱<input id="${k}.other" data-k="${k}.other" maxlength="80" value="${e(g(k+'.other'))}"></label>`:''}
-${g(k+'.dept') in EK?sub5(g(k+'.dept'))+(over(i)?`<p class="sj"><b class="bad">${sch(g(k+'.dept'))}填太多個了，這格換一間學校吧</b></p>`:''):g(k+'.dept')==='other'?'<p class="sj">自己填的系，請到<a href="https://www.jctv.ntut.edu.tw/downloads/116/apply/ugcdrom/index.html" target="_blank" rel="noopener">官方簡章查詢系統</a>查要考什麼、最多能填幾個系。</p>':''}<p style="margin-top:18px"><b>你覺得上的機會？</b></p><div class="row pick">${opt(k+'.tier',['拚拚看','實力相當','比較穩'],c=>g(k+'.tier')===c)}</div><div class="two">${Object.entries(F).map(([x,l])=>area(k+'.'+x,l)).join('')}</div>
+${D.some(d=>d[0]===g(k+'.dept'))?sub5(g(k+'.dept'))+(over(i)?`<p class="sj"><b class="bad">${sch(g(k+'.dept'))}填太多個了，這格換一間學校吧</b></p>`:''):g(k+'.dept')==='other'?'<p class="sj">自己填的系，請到<a href="https://www.jctv.ntut.edu.tw/downloads/116/apply/ugcdrom/index.html" target="_blank" rel="noopener">官方簡章查詢系統</a>查要考什麼、最多能填幾個系。</p>':''}<p style="margin-top:18px"><b>你覺得上的機會？</b></p><div class="row pick">${opt(k+'.tier',['拚拚看','實力相當','比較穩'],c=>g(k+'.tier')===c)}</div><div class="two">${Object.entries(F).map(([x,l])=>area(k+'.'+x,l)).join('')}</div>
 <p style="margin-top:20px"><b>如果只上這一間，會去嗎？</b></p><div class="row pick">${opt(k+'.go',['會去','不會去'],c=>g(k+'.go')===c)}</div>${g(k+'.go')==='不會去'?'<p>那就把這格留給你真的願意去的地方。沒上甄選，後面還有聯合登記分發。</p>':''}</div>`};
 const pages={
 explore:()=>page([`<section class="band" id="deck">${deck()}</section>`,`<section class="w sec" id="depts"><div class="row pick filt">${fchips()}</div>
-<details class="all"><summary>從清單挑，共 ${D.filter(d=>filt==='全部'||d[4]===filt).length} 個</summary><div class="idx">${D.filter(d=>filt==='全部'||d[4]===filt).map(d=>`<button id="m-${d[0]}" data-go="${d[0]}" aria-current="${d[0]===cur}">${d[1]}<small>${has('rate.'+d[0])?g('rate.'+d[0])+' 分':'還沒評分'}</small></button>`).join('')}</div></details><p class="s">${(k=>k<10?'一個一個看，打個分數就好，逛滿 10 個過關。面試、實作是甄選入學才要考，走登記分發只看統測成績。':'已經過關了，想多看幾個也可以。面試、實作是甄選入學才要考，走登記分發只看統測成績。')(need.explore()[1][0])}</p>${lean().length?`<p>照你的答案，可以先從${lean().map(c=>'「'+c+'」').join('和')}類逛起。</p>`:''}${card()}</section>`,`<section class="w sec"><p style="margin:0 0 16px">考完統測有兩條路。甄選入學先看統測成績，再考面試或實作，下面寫的就是這條。登記分發只看統測成績，不用面試。</p>${picks().length?picks().map(p=>`<div class="top5"><h3>${D.find(d=>d[0]===p)[2]}</h3>${sub5(p)}${area('why.'+p,'為什麼想多了解它？一句話就好')}<button class="tx" id="x-${p}" data-pick="${p}">從前五拿掉</button></div>`).join('')+(picks().length<5?`<button class="go" id="more" data-sub="1">再去挑 ${5-picks().length} 個</button>`:''):'<p>逛科系時按「放進前五」，就會收在這裡。</p><button class="go" id="godep" data-sub="1">去逛科系</button>'}</section>`]),
+<details class="all"><summary>看全台分數排行，共 ${D.filter(inF).length} 個系</summary><div class="rk">${D.filter(inF).map(d=>{const k=d[0],q=fullq(k);return `<button id="m-${k}" data-go="${k}" aria-current="${k===cur}"><em>${q?RANK.indexOf(k)+1:'－'}</em><span>${d[1]}${tag(k)}<small>${d[3].replace('・','，')}${has('rate.'+k)?'，你給 '+g('rate.'+k)+' 分':''}</small></span><b>${q?SCO[k][0].toFixed(1):'沒招滿'}</b></button>`}).join('')}</div></details><div class="wy"><p class="s">${(k=>k<10?'挑有興趣的看，評滿 10 個就過關。':'已經過關了，想多看幾個也可以。')(need.explore()[1][0])}</p>${WAY()}</div>${lean().length?`<p>照你的答案，可以先從${lean().map(c=>'「'+c+'」').join('和')}類逛起。</p>`:''}${card()}</section>`,`<section class="w sec">${WAY()}${picks().length?picks().map(p=>`<div class="top5"><h3>${D.find(d=>d[0]===p)[2]}</h3>${score(p)}${sub5(p)}${area('why.'+p,'為什麼想多了解它？一句話就好')}<button class="tx" id="x-${p}" data-pick="${p}">從前五拿掉</button></div>`).join('')+(picks().length<5?`<button class="go" id="more" data-sub="1">再去挑 ${5-picks().length} 個</button>`:''):'<p>逛科系時按「放進前五」，就會收在這裡。</p><button class="go" id="godep" data-sub="1">去逛科系</button>'}</section>`]),
 prepare:()=>page([taskPage(),`<section class="w sec"><h2>替兩件作品留下故事</h2><p>不寫也能拿到徽章。不過先記下來，之後做備審會輕鬆很多。</p><div class="two" style="margin-top:16px">${['a','b'].map((p,i)=>`<div><h3>作品${i?'二':'一'}</h3>${Object.entries(P).map(([k,l])=>k==='name'?`<label for="w${p}.name">${l}<input id="w${p}.name" data-k="w${p}.name" maxlength="80" value="${e(g('w'+p+'.name'))}"></label>`:area('w'+p+'.'+k,l)).join('')}</div>`).join('')}</div></section>`]),
 decide:()=>page([`<section class="w sec"><p style="margin:0 0 16px">這裡先排甄選入學的六個志願，最想去的放最上面，成績出來再調整。沒上的話，後面還有只看統測成績的登記分發。</p>${six.map(i=>{const k='s'+i,o=op===i;return `<div class="wish"><div class="line"><span class="no f">${i}</span><button class="open" id="o${i}" data-open="${i}" aria-expanded="${o}">${e(dname(i))||'還沒決定'}<small>${over(i)?'這間學校填太多個了':slotOk(i)?'寫好了':dname(i)?'點開繼續寫':'點開選一個'}${has(k+'.tier')?'，'+e(g(k+'.tier')):''}</small></button><div class="mv" ${dname(i)?'':'hidden'}><button class="alt" id="u${i}" data-mv="${i},-1" ${i===1?'disabled':''} aria-label="第 ${i} 志願往上移">▲ 往上</button><button class="alt" id="d${i}" data-mv="${i},1" ${i===6?'disabled':''} aria-label="第 ${i} 志願往下移">▼ 往下</button></div></div>
 ${o?`${wbody(i)}`:''}</div>`}).join('')}</section>`]),
@@ -440,8 +562,8 @@ document.addEventListener('click',async x=>{const b=x.target.closest('button');i
  else if(d.rate){const k='rate.'+cur;set(k,g(k)===d.rate?'':d.rate);draw()}
  else if(d.torate){const t=$('rt');t.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('r1').focus({preventScroll:true})}
  else if(d.pick){const a=picks();set('pick',a.includes(d.pick)?a.filter(p=>p!==d.pick):[...a,d.pick].slice(0,5));draw()}
- else if(d.f){filt=d.f;const l=D.filter(z=>filt==='全部'||z[4]===filt);if(!l.some(z=>z[0]===cur))cur=l[0][0];draw()}
- else if(d.go){cur=d.go;if(filt!=='全部'&&D.find(z=>z[0]===cur)[4]!==filt)filt='全部';draw();if(ride==='gym')return;if(!b.closest('.all'))$('card').scrollIntoView({block:'nearest'});else if($('card').getBoundingClientRect().top>innerHeight*.6)$('card').scrollIntoView({block:'start'})}
+ else if(d.f){filt=d.f;const l=D.filter(inF);if(!l.some(z=>z[0]===cur))cur=l[0][0];draw()}
+ else if(d.go){cur=d.go;if(!inF(D.find(z=>z[0]===cur)))filt='全部';draw();if(ride==='gym')return;if(!b.closest('.all'))$('card').scrollIntoView({block:'nearest'});else if($('card').getBoundingClientRect().top>innerHeight*.6)$('card').scrollIntoView({block:'start'})}
  else if(d.week){set(d.week,g(d.week)==='1'?'':'1');draw()}
  else if(d.open){op=op===+d.open?0:+d.open;draw()}
  else if(d.mv){const[i,m]=d.mv.split(',').map(Number),j=i+m;['dept','other','tier','why','con','go'].forEach(k=>{const a=g('s'+i+'.'+k),c=g('s'+j+'.'+k);set('s'+i+'.'+k,c);set('s'+j+'.'+k,a)});if(op===i)op=j;else if(op===j)op=i;draw()}
@@ -482,9 +604,11 @@ const road=async()=>{if(busy)return;setRide('road');scrollTo(0,0);hud();$('w-msg
 /* 道館內部：gym.js 負責場景，下面把題目資料翻成場景描述，點到的東西都走原本的按鈕 */
 let fabo=false,G=null,wk=0,pk=0,gg=0,cheer={};
 const cat=k=>(D.find(d=>d[0]===k)||[])[4]||'',shortn=k=>(D.find(d=>d[0]===k)||[])[1]||'',goal=()=>gl().find(x=>x.id===gg)||gl()[0];
+/* 展示台一圈最多 18 個，超過就分批 */
+const RN=18;
 const desc=()=>{const s=sub[view];
  if(view==='explore'&&s===0){const q=Q[qi],v=V[qi-Q.length],k=qk(qi),o=v?[v[2],v[3]]:q[3]||[];return{kind:'path',n:N,i:qi,key:k,type:v?'duel':q[3]?'wall':'text',opts:o,on:o.map(c=>isM(k)?(S[k]||[]).includes(c):g(k)===c),fill:String(g(k)).length,done:Array.from({length:N},(_,i)=>has(qk(i)))}}
- if(view==='explore'&&s===1)return{kind:'ring',cur,items:D.filter(d=>filt==='全部'||d[4]===filt).map(d=>({k:d[0],cat:d[4],name:d[1],rate:+g('rate.'+d[0]),got:picks().includes(d[0])}))};
+ if(view==='explore'&&s===1)return{kind:'ring',cur,loop:D.filter(inF).length<=RN,items:(L=>{const i=Math.max(0,L.findIndex(d=>d[0]===cur)),a=Math.floor(i/RN)*RN;return L.slice(a,a+RN)})(D.filter(inF)).map(d=>({k:d[0],cat:d[4],name:d[1],rate:+g('rate.'+d[0]),got:picks().includes(d[0])}))};
  if(view==='explore')return{kind:'shelf',cur:pk,items:Array.from({length:5},(_,i)=>{const p=picks()[i];return{k:p||'e'+i,cat:p?cat(p):'',name:p?shortn(p):'',ok:!!p&&has('why.'+p)}})};
  if(view==='prepare'&&s===1)return{kind:'shelf',cur:wk,items:['a','b'].map((p,i)=>({k:p,cat:'視覺',name:'作品'+(i?'二':'一'),ok:has('w'+p+'.name')}))};
  if(view==='prepare')return{kind:'cairn',cur:ngo?0:goal()?.id||0,goals:[...gl().map(x=>({id:x.id,t:x.t,n:n(gt(x.id),z=>z.k),ok:!!x.ok})),{id:0,t:'',n:0}]};
@@ -494,9 +618,9 @@ const iz={},gsync=()=>{if(!G||ride!=='gym')return;const p=pct(view),a=$('g-ui'),
 const flip3=(a,m,b)=>`<div class="flip">${a}<span>${m}</span>${b}</div>`;
 const gpan={
  path(){const q=Q[qi],v=V[qi-Q.length],k=qk(qi),o=v?[v[2],v[3]]:q[3];return `<h2 class="f">${(v||q)[1]}</h2>${o?`<p class="say">${v?'選一扇門走過去':isM(k)?'點方塊翻面，可以選好幾個':'點一個方塊翻面'}</p><div class="vh">${opt(k,o,c=>isM(k)?(S[k]||[]).includes(c):g(k)===c)}</div>`:`<textarea id="${k}" data-k="${k}" maxlength="800" placeholder="${q[2]}">${e(g(k))}</textarea>${has(k)?'':`<button class="tx" id="${k}-n" data-no="${k}">${NO}</button>`}`}${v&&has(k)?`<p class="note">${v[4]}</p>`:''}${flip3(`<button class="alt" id="qp" data-q="-1" ${qi?'':'disabled'}>上一題</button>`,(qi+1)+' / '+N,qi<N-1?`<button class="${has(k)?'go':'alt'}" id="qn" data-q="1">${has(k)?'下一題':'先跳過'}</button>`:'<button class="go" id="qn" data-sub="1">去逛科系</button>')}${qi===N-1&&left().length?`<p class="note">還有 ${left().length} 題沒回答。<button class="tx" id="qleft" data-left="1">回去看</button></p>`:''}`},
- ring(){const L=D.filter(z=>filt==='全部'||z[4]===filt),i=L.findIndex(x=>x[0]===cur),d=L[i],r=+g('rate.'+cur),p=picks().includes(cur),full=!p&&picks().length>4;return `<div class="row pick filt">${fchips()}</div>
+ ring(){const L=D.filter(inF),i=L.findIndex(x=>x[0]===cur),d=L[i],r=+g('rate.'+cur),p=picks().includes(cur),full=!p&&picks().length>4;return `<div class="row pick filt">${fchips()}</div>
 <div class="hd"><button class="alt" id="prev" data-go="${L[(i+L.length-1)%L.length][0]}" aria-label="上一個系">◀</button><div><h2 class="f">${d[1]}</h2><p class="say">${i+1} / ${L.length}，左右滑也能轉</p></div><button class="alt" id="next" data-go="${L[(i+1)%L.length][0]}" aria-label="下一個系">▶</button></div>
-<div class="lst">${sub5(cur)}<p class="note">${d[6]}</p><p class="s">面試、實作是甄選入學才要考，走登記分發只看統測成績。</p><p class="s">${d[2]}，${d[3].replace('・','，')}，去年設計群甄選 ${d[5]} 名。<a href="${d[8]}" target="_blank" rel="noopener">看這個系的資料</a></p>${area('note.'+cur,d[7])}${rateBox(r)}</div>
+<div class="lst">${tag(cur)}${score(cur)}${sub5(cur)}${d[6]?`<p class="note">${d[6]}</p>`:''}<p class="s">${d[2]}，${d[3].replace('・','，')}${d[5]?`，去年設計群甄選 ${d[5]} 名`:''}。<a href="${d[8]}" target="_blank" rel="noopener">${d[6]?'看這個系的資料':'查官方招生資訊'}</a></p>${area('note.'+cur,d[7])}${rateBox(r)}${WAY()}</div>
 <div class="foot">${pickBtn(r,p,full,'收服了，按一下放走','收服進前五')}</div>`},
  five(){const p=picks()[pk];return p?`<h2 class="f">${shortn(p)}</h2>${sub5(p)}${area('why.'+p,'為什麼想多了解它？一句話就好')}<div class="row" style="margin-top:12px"><button class="tx" id="x-${p}" data-pick="${p}">放走它</button>${picks().length<5?`<button class="alt" id="more" data-sub="1">再去收服 ${5-picks().length} 個</button>`:''}</div>`:`<h2 class="f">這個位子還空著</h2><p class="say">去逛科系，把喜歡的收服回來。</p><button class="go" id="godep" data-sub="1" style="margin-top:12px">去逛科系</button>`},
  work(){const p=wk?'b':'a';return `<h2 class="f">作品${wk?'二':'一'}的故事</h2><p class="say">選填，不寫也能拿到徽章。點展示台換另一件。</p>${Object.entries(P).map(([k,l])=>k==='name'?`<label for="w${p}.name">${l}<input id="w${p}.name" data-k="w${p}.name" maxlength="80" value="${e(g('w'+p+'.name'))}"></label>`:area('w'+p+'.'+k,l)).join('')}`},
@@ -508,7 +632,7 @@ ${x.ok||ed?'':`${all?`<div class="ask2"><p>都做完了，這個目標算做到�
 const gui=()=>{const s=sub[view],k=view==='explore'?['path','ring','five'][s]:view==='prepare'?['cairn','work'][s]:'steps',a=$('g-ui'),y=a.querySelector('.scr')?.scrollTop||0,p=pct(view);if(view==='decide'&&!op)op=1;pk=Math.min(pk,4);const ls=a.querySelector('.lst'),ly=ls?.scrollTop||0,ln=ls?.querySelectorAll('.tl>li').length||0,sj=k+[qi,cur,pk,wk,op,gg,ngo][['path','ring','five','work','steps','cairn'].indexOf(k)]+(k==='cairn'?ngo:''),same=a.dataset.s===sj;a.dataset.s=sj;
  $('w-name').textContent=T[view][0];$('w-out').hidden=false;$('w-me').hidden=true;const w=$('w-go'),fo=document.activeElement?.id==='fab';w.className='fab';w.setAttribute('aria-label','這座道館的步驟');w.innerHTML=SN[view].length>1?`<button id="fab" aria-expanded="${fabo}" aria-label="現在是${SN[view][s][0]}，換一個步驟">${SN[view][s][0].replace(/^(逛|..)/,'$1<br>')}</button><div class="fabm" ${fabo?'':'hidden'}>${SN[view].map((x,i)=>`<button id="sb${i}" data-sub="${i}" aria-pressed="${s===i}"><span>${x[0]}</span><small>${x[1]()}</small></button>`).join('')}</div>`:'';if(fo)$('fab')?.focus({preventScroll:true});
  a.innerHTML=(p===100?`<div class="won3"><p><b>拿到${T[view][3]}徽章！</b><br>去領寶可夢畫冊 BOOK\u00a0${T[view][4]}。</p><button class="alt" id="toshare" data-tab="share" data-mt="1">看徽章盒</button></div>`:'')+(k==='ring'||k==='cairn'?gpan[k]():`<div class="scr">${gpan[k]()}</div>`);a.dataset.k=k;const sc=a.querySelector('.scr');if(sc)sc.scrollTop=same?y:0;const l2=a.querySelector('.lst');if(l2){const m=l2.querySelectorAll('.tl>li').length;l2.scrollTop=ln&&m===ln+1?l2.scrollHeight:same?ly:0}gsync()};
-const pick3=(t,x)=>{const c=i=>$(i)?.click();if(t==='opt'){const b=$(qk(qi)+'-'+x);if(b&&(isM(qk(qi))||b.getAttribute('aria-pressed')!=='true'))b.click()}else if(t==='item')x===cur?0:(cur=x,draw());else if(t==='goal'){gg=x;ngo=false;eg=ed=0;draw()}else if(t==='shelf'){if(view==='explore')pk=x;else wk=x;draw()}else if(t==='step'){op=x;draw()}else if(t==='swap'){const[i,j]=x;['dept','other','tier','why','con','go'].forEach(k=>{const a=g('s'+i+'.'+k),c=g('s'+j+'.'+k);set('s'+i+'.'+k,c);set('s'+j+'.'+k,a)});op=j;draw()}else if(t==='focus')$('g-ui').querySelector('textarea')?.focus()};
+const pick3=(t,x)=>{const c=i=>$(i)?.click();if(t==='turn')c(x>0?'next':'prev');else if(t==='opt'){const b=$(qk(qi)+'-'+x);if(b&&(isM(qk(qi))||b.getAttribute('aria-pressed')!=='true'))b.click()}else if(t==='item')x===cur?0:(cur=x,draw());else if(t==='goal'){gg=x;ngo=false;eg=ed=0;draw()}else if(t==='shelf'){if(view==='explore')pk=x;else wk=x;draw()}else if(t==='step'){op=x;draw()}else if(t==='swap'){const[i,j]=x;['dept','other','tier','why','con','go'].forEach(k=>{const a=g('s'+i+'.'+k),c=g('s'+j+'.'+k);set('s'+i+'.'+k,c);set('s'+j+'.'+k,a)});op=j;draw()}else if(t==='focus')$('g-ui').querySelector('textarea')?.focus()};
 const enter=async v=>{W.stop();const{createGym}=await import('./gym.js');if(ride!=='road')return;G??=createGym({renderer:W.renderer,canvas:$('view'),dark:W.dark,data:Object.fromEntries(lv.map(v=>{const z=GEM[v](GC[v]);return[v,{name:T[v][0],colors:GC[v],gem:{rim:z.rim,facets:z.f}}]})),onPick:pick3});window.__gym=G;view=v;history.replaceState(null,'','#'+v);cheer={};fabo=false;setRide('gym');scrollTo(0,0);G.open(v);draw();$('view').focus({preventScroll:true})};
 const shut=m=>{put();G?.close();setRide(m);$('main').innerHTML='';if(m!=='road')draw()};
 new ResizeObserver(()=>gsync()).observe($('g-ui'));
