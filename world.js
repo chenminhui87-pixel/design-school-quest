@@ -41,13 +41,15 @@ export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},
     g.setAttribute('color',new Float32BufferAttribute(c,3));g.computeVertexNormals();add(scene,g,new MeshLambertMaterial({vertexColors:true}),0,0,0,false)}
   const water=add(scene,new CircleGeometry(LAKE.r+.5,40).rotateX(-Math.PI/2),new MeshStandardMaterial({color:C.water,roughness:.25,metalness:.1}),LAKE.x,-.75,LAKE.z,false);
 
-  /* 沿著一串點鋪出帶狀路面 */
-  const ribbon=(pts,tan,w0,w1,lift,color,keep=()=>true)=>{const pos=[],idx=[];pts.forEach((p,i)=>{const t=tan[i];for(const w of[w0,w1]){const x=p.x-t.z*w,z=p.z+t.x*w;pos.push(x,height(x,z)+lift,z)}if(i&&keep(i)){const a=i*2;idx.push(a-2,a-1,a,a-1,a+1,a)}});
+  /* 沿著一串點鋪出帶狀路面；寬度可以是數字，也可以隨位置變化 */
+  const ribbon=(pts,tan,w0,w1,lift,color,keep=()=>true)=>{const pos=[],idx=[];pts.forEach((p,i)=>{const t=tan[i];for(const q of[w0,w1]){const w=typeof q==='function'?q(i):q;const x=p.x-t.z*w,z=p.z+t.x*w;pos.push(x,height(x,z)+lift,z)}if(i&&keep(i)){const a=i*2;idx.push(a-2,a-1,a,a-1,a+1,a)}});
     const g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return add(scene,g,new MeshLambertMaterial({color,side:DoubleSide}),0,0,0,false)};
-  ribbon(S,TAN,-4.1,4.1,.07,dark?'#7d869b':'#e6e8ec');ribbon(S,TAN,-3.3,3.3,.12,C.road);
-  ribbon(S,TAN,-3,-2.82,.16,C.edge);ribbon(S,TAN,2.82,3,.16,C.edge);ribbon(S,TAN,-.12,.12,.16,dark?'#ffd98a':'#ffe27a',i=>i%5<3);
-  for(const v of ORDER){const g=gyms[v],p=[],t=[];for(let k=0;k<=8;k++){const d=2.6+k*.85;p.push({x:g.road.x+g.nx*d,z:g.road.z+g.nz*d});t.push({x:g.nx,z:g.nz})}ribbon(p,t,-2.3,2.3,.1,dark?'#8a86a8':'#f3e4c0')}
-  {const p=S[N];add(scene,new CylinderGeometry(6,6,.3,32),mat(dark?'#7d869b':'#e6e8ec'),p.x,height(p.x,p.z)+.02,p.z,false);const q=S[0];add(scene,new CylinderGeometry(6,6,.3,32),mat(dark?'#7d869b':'#e6e8ec'),q.x,height(q.x,q.z)+.02,q.z,false)}
+  /* 自然小徑：邊緣不整齊的泥土路，中間被踩得比較淺，路邊有碎石和草叢 */
+  const snow=fest==='xmas',SOIL=dark?['#6b6472','#7d7480','#8a808a']:snow?['#dccdb4','#cdb896','#dac8a8']:['#bccf95','#c7b08a','#d9c7a4'];
+  const edge=(b,s)=>i=>s*(b+Math.sin(i*.31+s)*.32+Math.sin(i*.83+s*2)*.2);
+  ribbon(S,TAN,edge(4,-1),edge(4,1),.06,SOIL[0]);ribbon(S,TAN,edge(3.3,-1),edge(3.3,1),.1,SOIL[1]);ribbon(S,TAN,i=>-1.5+Math.sin(i*.17)*.35,i=>1.5+Math.sin(i*.17)*.35,.14,SOIL[2]);
+  for(const v of ORDER){const g=gyms[v],p=[],t=[];for(let k=0;k<=8;k++){const d=2.6+k*.85;p.push({x:g.road.x+g.nx*d,z:g.road.z+g.nz*d});t.push({x:g.nx,z:g.nz})}ribbon(p,t,-2.1,2.1,.12,SOIL[2])}
+  {const p=S[N];add(scene,new CylinderGeometry(6,6,.3,14),mat(SOIL[1]),p.x,height(p.x,p.z)+.02,p.z,false);const q=S[0];add(scene,new CylinderGeometry(6,6,.3,14),mat(SOIL[1]),q.x,height(q.x,q.z)+.02,q.z,false)}
 
   /* 文字招牌 */
   const label=(text,bg,fg,w=512,h=128,size=74)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;x.font=`${size}px ${font}`;x.textAlign='center';x.textBaseline='middle';x.fillText(text,w/2,h/2+4);const t=new CanvasTexture(c);t.colorSpace=SRGBColorSpace;t.anisotropy=4;return new MeshBasicMaterial({map:t})};
@@ -100,12 +102,16 @@ export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},
   for(let k=0;k<300&&rock.length<40;k++){const x=-60+rnd()*180,z=-75+rnd()*170;if(free(x,z,6))rock.push({x,y:height(x,z)+.1,z,s:.4+rnd()*.7,r:rnd()*6,h:.7})}
   inst(new CylinderGeometry(.2,.3,1.6,6),mat(dark?'#5d5470':'#9a7458'),trunk);inst(new IcosahedronGeometry(1.55,1),mat('#ffffff'),round);inst(new ConeGeometry(1.45,2.3,7),mat('#ffffff'),pine);
   inst(new IcosahedronGeometry(.17,0),mat('#ffffff'),flower,false);inst(new IcosahedronGeometry(1,0),mat(dark?'#5a6396':'#c3c9da'),rock);
-  /* 路燈 */
+  /* 小徑邊的碎石和草叢 */
+  {const peb=[],tuft=[];for(let i=2;i<N-1;i++)for(const s of[-1,1]){const t=TAN[i],y0=k=>{const x=S[i].x-t.z*s*k,z=S[i].z+t.x*s*k;return{x,z,y:height(x,z)}};if(ORDER.some(v=>Math.hypot(S[i].x-gyms[v].road.x,S[i].z-gyms[v].road.z)<4))continue;
+      if(rnd()<.34)peb.push({...y0(3.3+rnd()*.9),s:.14+rnd()*.24,h:.6,r:rnd()*6});if(rnd()<.06)peb.push({...y0(rnd()*2.6),s:.08+rnd()*.08,h:.4,r:rnd()*6});if(rnd()<.5){const p=y0(3.9+rnd()*1.1);tuft.push({...p,y:p.y+.2,s:.7+rnd()*.6,r:rnd()*6,c:snow&&!dark?['#a9c7b0','#c9dccf'][i%2]:C.leaf[i%3]})}}
+    inst(new IcosahedronGeometry(1,0),mat(dark?'#767086':'#b9b2a4'),peb);inst(new ConeGeometry(.16,.5,4),mat('#ffffff'),tuft,false)}
+  /* 小徑燈：木樁掛燈 */
   {const post=[],lamp=[];for(let i=14;i<N-8;i+=26){const s=(i/26|0)%2?1:-1,t=TAN[i],x=S[i].x-t.z*s*4.7,z=S[i].z+t.x*s*4.7;if(ORDER.some(v=>Math.abs(gyms[v].i-i)<9))continue;const y=height(x,z);post.push({x,y:y+1.9,z,s:1});party.lamps.push({x,y:y+3.7,z,tx:t.x,tz:t.z});lamp.push({x,y:y+3.95,z,s:1})}
-    inst(new CylinderGeometry(.07,.1,3.8,6),mat('#4a5263'),post);inst(new SphereGeometry(.3,10,8),mat('#fff3c9',{emissive:'#ffd97a',emissiveIntensity:dark?1.8:.35}),lamp,false)}
+    inst(new CylinderGeometry(.11,.15,3.8,6),mat(dark?'#6d5648':'#9a7458'),post);inst(new BoxGeometry(.46,.56,.46),mat('#fff3c9',{emissive:'#ffd97a',emissiveIntensity:dark?1.8:.35}),lamp,false)}
   /* 指路牌 */
   for(const v of ORDER){const i=Math.max(6,gyms[v].i-34),t=TAN[i],s=gyms[v].nx*-t.z+gyms[v].nz*t.x>0?1:-1,x=S[i].x-t.z*s*5,z=S[i].z+t.x*s*5,g=new Group();g.position.set(x,height(x,z),z);g.rotation.y=Math.atan2(-t.x,-t.z);scene.add(g);
-    for(const k of[-1.2,1.2])add(g,new CylinderGeometry(.09,.09,2.6,6),stone,k,1.3,0);add(g,new BoxGeometry(3.7,1.15,.16),mat('#ffffff'),0,2.4,0);add(g,new PlaneGeometry(3.5,.95),label(s>0?data[v].name+' →':'← '+data[v].name,dark?'#3a4150':'#fffdf7',dark?'#f3efe2':'#3d4654',560,152,84),0,2.4,.09,false)}
+    for(const k of[-1.2,1.2])add(g,new CylinderGeometry(.11,.13,2.6,6),mat(dark?'#6d5648':'#9a7458'),k,1.3,0);add(g,new BoxGeometry(3.7,1.15,.16),mat('#ffffff'),0,2.4,0);add(g,new PlaneGeometry(3.5,.95),label(s>0?data[v].name+' →':'← '+data[v].name,dark?'#3a4150':'#fffdf7',dark?'#f3efe2':'#3d4654',560,152,84),0,2.4,.09,false)}
   /* 遠山和雲 */
   for(let i=0;i<20;i++){const a=i/20*Math.PI*2+rnd()*.2,d=130+rnd()*25,r=22+rnd()*20,h=16+rnd()*24;add(scene,new ConeGeometry(r,h,6),new MeshLambertMaterial({color:C.hill,flatShading:true}),30+Math.cos(a)*d,h/2-3,10+Math.sin(a)*d,false)}
   const clouds=[];for(let i=0;i<11;i++){const g=new Group(),m=new MeshLambertMaterial({color:C.cloud,flatShading:true,fog:false,emissive:C.cloud,emissiveIntensity:dark?.1:.35});for(let k=0;k<4;k++)add(g,new IcosahedronGeometry(2+rnd()*1.8,1),m,k*2.5-3.7,rnd(),rnd()*1.6,false);g.scale.setScalar(1+rnd());g.position.set(-90+rnd()*230,30+rnd()*14,-110+rnd()*230);scene.add(g);clouds.push(g)}
@@ -129,12 +135,12 @@ export function createWorld({canvas,data,dark=false,onNear=()=>{},onAuto=()=>{},
 
   const fs=fest&&festival?festival(fest,{scene,add,mat,posts:party,spot:height,still:()=>still,onGift:(x,y,z)=>{const hit=items.bag&&Math.random()<.45;if(hit)sparkle(x,y,z,'bag');onFind(hit?'bag':'')}}):null;
 
-  /* 道具：用跟平面版同一張點陣圖疊成立體的小羽毛，漂在草地上，騎過去就撿到 */
+  /* 道具：用跟平面版同一張點陣圖疊成立體的小羽毛，漂在小徑上，騎過去就撿到 */
   const voxel=id=>{const{px,pal}=items[id],g=new Group(),L=[];px.forEach((q,j)=>[...q].forEach((c,i)=>pal[c]&&L.push([i-px[0].length/2+.5,px.length/2-j-.5,pal[c]])));const a=new InstancedMesh(new BoxGeometry(.13,.13,.13),new MeshStandardMaterial({color:'#ffffff',roughness:.5,emissive:'#ffffff',emissiveIntensity:.08}),L.length),o=new Object3D(),c=new Color();L.forEach(([x,y,k],i)=>{o.position.set(x*.13,y*.13,0);o.updateMatrix();a.setMatrixAt(i,o.matrix);a.setColorAt(i,c.set(k))});a.castShadow=true;g.add(a);return g};
   const drops=[],fx=[];let wait=10;
   const sparkle=(x,y,z,id)=>{const g=voxel(id);g.position.set(x,y+.6,z);scene.add(g);fx.push({g,t:0,y:y+.6})};
-  /* 只挑大自然的陸地：離馬路、房子、道館、湖、樹都有距離 */
-  const wild=()=>{for(let k=0;k<80;k++){const a=me.a+(Math.random()-.5)*2.4,d=11+Math.random()*15,x=me.x+Math.sin(a)*d,z=me.z+Math.cos(a)*d,off=nearest(x,z)[1];if(off>6&&off<17&&Math.hypot(x-30,z-10)<108&&free(x,z,6,12)&&solids.every(s=>Math.hypot(s.x-x,s.z-z)>s.r+1.6))return[x,z]}return null};
+  /* 出現在前方的小徑上，偏左或偏右一點，順著騎就看得到 */
+  const wild=()=>{const[i]=nearest(me.x,me.z),f=Math.sin(me.a)*TAN[i].x+Math.cos(me.a)*TAN[i].z>=0?1:-1,L=curve.getLength()/N;for(const d of[f,-f]){const k=Math.round(i+d*(16+Math.random()*16)/L);if(k<4||k>N-4)continue;const o=(Math.random()-.5)*3.2;return[S[k].x-TAN[k].z*o,S[k].z+TAN[k].x*o]}return null};
   const drop=id=>{const p=wild();if(!p)return false;const g=voxel(id),y=height(p[0],p[1])+1.15;add(g,new TorusGeometry(.85,.05,6,28).rotateX(Math.PI/2),mat('#ffd35c',{emissive:'#ffc22e',emissiveIntensity:.8}),0,-1,0,false);g.position.set(p[0],y,p[1]);scene.add(g);drops.push({id,g,x:p[0],z:p[1],y,t:0});return true};
   const loot=dt=>{if((wait-=dt)<0){wait=35+Math.random()*25;if(items.hooh&&isDay()&&!drops.length&&Math.random()<.4)drop('hooh')}
     for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.t+=dt;d.g.rotation.y+=dt*1.6;d.g.position.y=d.y+(still?0:Math.sin(time*2.2)*.16);if(Math.hypot(d.x-me.x,d.z-me.z)<2.4){scene.remove(d.g);drops.splice(i,1);sparkle(d.x,d.y,d.z,d.id);onFind(d.id)}else if(d.t>120){scene.remove(d.g);drops.splice(i,1)}}

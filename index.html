@@ -174,7 +174,7 @@ main .dt .dv{border:0;margin:3px;--f:var(--line);box-shadow:var(--bx)}.dt:focus-
 <section id="world" hidden aria-label="建模世界"><canvas id="view" tabindex="-1" aria-label="騎腳踏車前往三座道館。也可以用上方的按鈕自動騎過去。"></canvas>
 <div class="hud"><div class="bar"><b class="f" id="w-name">命運收服大師</b><button class="alt" id="w-me" data-tab="share">查看背包</button><button class="alt" id="w-out" hidden>離開道館</button><button class="sw" id="w-off" role="switch" aria-checked="true"><i></i>建模世界</button></div><div class="go3" id="w-go" role="group" aria-label="自動騎到道館"></div></div>
 <p class="tip" id="w-tip"></p><div class="stick" id="w-stick" aria-hidden="true"><i></i></div>
-<div class="toast" id="w-toast" role="status" hidden></div><div class="gym" id="g-ui" hidden></div><div class="stop" id="w-stop" role="status" hidden></div><div class="load" id="w-load"><p id="w-msg">正在鋪路…</p><button class="alt" id="w-flat" hidden>回到平面版</button></div></section>
+<div class="toast" id="w-toast" role="status" hidden></div><div class="gym" id="g-ui" hidden></div><div class="stop" id="w-stop" role="status" hidden></div><div class="load" id="w-load"><p id="w-msg">正在整理小徑…</p><button class="alt" id="w-flat" hidden>回到平面版</button></div></section>
 <div class="w clash" id="clash" role="alert" hidden><p>另一台裝置也寫了東西，兩份不一樣。要留哪一份？</p><div class="row"><button class="go" id="cl1" data-cl="theirs">用雲端那份</button><button class="alt" id="cl2" data-cl="mine">留這台的</button></div></div>
 <main id="main"></main>
 <footer><div class="w s"><p id="saved" role="status">寫的東西會自動存在這台裝置裡。</p><details id="src" hidden><summary>資料來源</summary><p>學校資料整理自技專校院招生委員會聯合會 115 學年度（去年）公告與大學問學系介紹。名額是設計群甄選入學的一般生名額；今年的名額和日期，一律以 116 學年度簡章為準。</p><p>二階考試項目和每校能填的系數，是 116 學年度（今年）甄選入學的資料，2026 年 12 月 24 日逐系核對過<a href="https://www.jctv.ntut.edu.tw/downloads/116/apply/ugcdrom/index.html" target="_blank" rel="noopener">聯合會的官方簡章查詢系統</a>。送出志願前，請再到<a href="https://www.jctv.ntut.edu.tw/" target="_blank" rel="noopener">聯合會網站</a>確認一次。</p></details></div></footer>
@@ -212,22 +212,32 @@ const EK={yt:'面試 20%、術科考試 10%',hw:'面試 20%、術科實作 10%',
 const LM={雲科大:2,虎尾科大:1,臺中科大:1,北商大:3,高科大:3,南臺:2,嶺東:2,致理:1,北科大:2,朝陽:1};
 const sch=k=>((D.find(d=>d[0]===k)||[])[1]||'').split(' ')[0];
 const NO='還不知道';
+/* 認識自己：每一類科系（動畫、遊戲、視覺、產品、工藝、空間）都有對應的選項，TG 記錄選項指向哪幾類 */
 const Q=[
 ['q1','哪一件作品，讓你做到忘記時間？','作業、塗鴉、剪影片、幫朋友做的小東西都算。'],
 ['q2','哪一種作業，你再也不想做第二次？','說說是哪個部分讓你很累。'],
 ['q3','做作品時，你最喜歡哪一段？','可以選好幾個。',['想點子','畫角色或場景','做動畫','剪接配樂','3D 建模','動手做模型或手作','排版和配色','讓東西能互動','寫故事',NO]],
-['q4','分組的時候，你通常是哪個人？','',['出主意的人','默默做完的人','抓細節的人','分配工作的人','上台講的人',NO]],
-['q5','同一件作品要改十次，改哪種你比較撐得住？','',['畫面和配色','動作順不順','關卡好不好玩','剪輯節奏','故事通不通',NO]],
-['q6','如果 AI 能幫你做作品，哪個部分你還是想自己來？','例如想角色、畫線稿、配色。想不到也沒關係，過幾天再回來看。'],
-['q7','大學四年，你想過怎樣的生活？','',['每天回家','住宿也可以','想去遠一點的城市','想離家近但自己住',NO]],
+['t1','路過哪些東西，你會忍不住停下來看？','可以選好幾個。',['動畫或特效片段','遊戲的角色和關卡','海報和包裝','招牌和字型','很好用的小工具','造型特別的椅子和燈','木頭或金屬做的東西','陶瓷和玻璃','咖啡店的裝潢',NO]],
+['t2','學校給你一間工作室，你選哪一間？','',['動畫和影音','遊戲和 AR、VR','印刷和字體','產品模型','金工和木工','玻璃和陶瓷','室內空間模型',NO]],
+['t3','你最想幫哪種人？','',['想聽故事的人','想玩得開心的人','看不懂複雜資訊的人','東西用得不順手的人','想留住傳統手藝的人','住得不舒服的人',NO]],
+['q5','同一件作品要改十次，改哪種你比較撐得住？','',['畫面和配色','動作順不順','關卡好不好玩','剪輯節奏','故事通不通','尺寸和好不好用','材質和手感','動線和光線',NO]],
+['q6','如果 AI 能幫你做作品，哪個部分你還是想自己來？','例如想角色、畫線稿、配色、動手做模型。想不到也沒關係，過幾天再回來看。'],
 ['q8','關於學費、住宿或距離，你想先跟家人確認什麼？','寫下來，之後聊天就不用重想。']];
 const V=[
 ['v1','專題開始了，你比較想……','學一點程式，讓作品能玩','專心把畫面做到最好','選第一個的話，可以看互動和遊戲類的系，像北商大的遊戲組就要寫程式。選第二個，視覺傳達類的系會更適合你。'],
+['v5','你比較想做出……','螢幕上會動的東西','能拿在手上的東西','讀多媒體科，不一定只能選多媒體系。喜歡動手做東西的話，產品、工藝、空間類的系也很值得逛。'],
+['v6','你比較想做……','從來沒有人做過的東西','把老東西、老地方變好','喜歡第一個，可以多看遊戲和產品類的系。喜歡第二個，雲科大創意生活、嶺東創意產品、臺中科大室內設計都會碰到文創或老屋改造。'],
 ['v2','你比較喜歡的環境是……','人多，容易找到各種隊友','人少，大家比較熟','差別真的很大：去年設計群甄選，南臺多媒體與電腦娛樂系收 115 個人，北商大數位多媒體只收 9 個。'],
 ['v3','二階考試，你寧願遇到……','現場實作','準備好備審，再去面試','每間考的不一樣。臺中科大多媒體今年要現場實作，占 20%；臺科大商業設計組就是看備審和面試。'],
-['v4','兩個系都上了，你選……','離家近，內容普通喜歡','離家遠，內容超喜歡','兩個都沒有錯。可以再想想：發生什麼事，會讓你改選另一個？'],
-['v5','你比較想做出……','螢幕上會動的東西','能拿在手上的東西','讀多媒體科，不一定只能選多媒體系。喜歡動手做東西的話，產品、工藝、空間類的系也很值得逛。']];
-
+['v4','兩個系都上了，你選……','離家近，內容普通喜歡','離家遠，內容超喜歡','兩個都沒有錯。可以再想想：發生什麼事，會讓你改選另一個？']];
+/* 舊題目已經拿掉，但之前答過的還是會出現在「答案」裡 */
+const QOLD=[['q4','分組的時候，你通常是哪個人？'],['q7','大學四年，你想過怎樣的生活？']];
+const isM=k=>k==='q3'||k==='t1';
+const TG={'畫角色或場景':'動畫 遊戲','做動畫':'動畫','剪接配樂':'動畫','3D 建模':'遊戲 產品','動手做模型或手作':'產品 工藝 空間','排版和配色':'視覺','讓東西能互動':'遊戲','寫故事':'動畫','動畫或特效片段':'動畫','遊戲的角色和關卡':'遊戲','海報和包裝':'視覺','招牌和字型':'視覺','很好用的小工具':'產品','造型特別的椅子和燈':'產品 空間','木頭或金屬做的東西':'工藝','陶瓷和玻璃':'工藝','咖啡店的裝潢':'空間','動畫和影音':'動畫','遊戲和 AR、VR':'遊戲','印刷和字體':'視覺','產品模型':'產品','金工和木工':'工藝','玻璃和陶瓷':'工藝','室內空間模型':'空間','想聽故事的人':'動畫','想玩得開心的人':'遊戲','看不懂複雜資訊的人':'視覺','東西用得不順手的人':'產品','想留住傳統手藝的人':'工藝','住得不舒服的人':'空間','畫面和配色':'視覺','動作順不順':'動畫','關卡好不好玩':'遊戲','剪輯節奏':'動畫','故事通不通':'動畫','尺寸和好不好用':'產品','材質和手感':'工藝','動線和光線':'空間','學一點程式，讓作品能玩':'遊戲','專心把畫面做到最好':'視覺 動畫','螢幕上會動的東西':'動畫 遊戲','能拿在手上的東西':'產品 工藝','從來沒有人做過的東西':'遊戲 產品','把老東西、老地方變好':'工藝 空間'};
+const CATS=['動畫','遊戲','視覺','產品','工藝','空間'];
+/* 每類的選項數不同，所以用「選中的比例」比較；答滿三題有指向的才給建議 */
+const lean=()=>{const all={},hit={};let n=0;for(const[k,o]of[...Q.filter(q=>q[3]).map(q=>[q[0],q[3]]),...V.map(v=>[v[0],[v[2],v[3]]])]){let any=false;for(const x of o)for(const c of(TG[x]||'').split(' ').filter(Boolean)){all[c]=(all[c]||0)+1;if(isM(k)?(S[k]||[]).includes(x):S[k]===x){hit[c]=(hit[c]||0)+1;any=true}}if(any)n++}return n<3?[]:CATS.filter(c=>hit[c]).sort((a,b)=>hit[b]/all[b]-hit[a]/all[a]).slice(0,2)};
+const fchips=()=>{const L=lean();return ['全部',...L,...CATS.filter(c=>!L.includes(c))].map((f,i)=>`<button id="f${i}" data-f="${f}" aria-pressed="${f===filt}">${f}</button>`).join('')};
 
 const T={explore:['紅綠道館','探索','先想想自己喜歡什麼，再挑出五個最想去的系。','紅綠','1'],prepare:['黑白道館','準備','幫自己訂幾個目標，做完一件就打勾一件。','黑白','2'],decide:['朱紫道館','決定','排出六個你真的想去的系。','朱紫','3'],share:['背包','']};
 const DR=/^\d{4}-\d\d-\d\d$/,K='wish-quest-v1',$=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -238,7 +248,7 @@ const clean=o=>{const r={};if(o&&typeof o==='object')for(const[k,v]of Object.ent
  if(k==='pick'){if(Array.isArray(v))r.pick=[...new Set(v)].filter(x=>D.some(d=>d[0]===x)).slice(0,5)}
  else if(k==='goals'){if(Array.isArray(v))r.goals=v.filter(x=>x&&typeof x.t==='string'&&x.t.trim()).slice(0,12).map(x=>({id:+x.id||0,t:x.t.slice(0,120),d:DR.test(x.d)?x.d:'',ok:x.ok?1:0}))}
  else if(k==='tasks'){if(Array.isArray(v))r.tasks=v.filter(x=>x&&typeof x.t==='string'&&x.t.trim()).slice(0,120).map((x,i)=>({id:i+1,g:+x.g||0,t:x.t.slice(0,120),d:DR.test(x.d)?x.d:'',k:x.k?1:0}))}
- else if(k==='q3'){if(Array.isArray(v))r.q3=v.filter(x=>Q[2][3].includes(x))}
+ else if(isM(k)){if(Array.isArray(v))r[k]=v.filter(x=>Q.find(q=>q[0]===k)[3].includes(x))}
  else if(k==='me.like'||k==='me.hate'){if(Array.isArray(v))r[k]=v.filter(x=>typeof x==='string').slice(0,12).map(x=>x.slice(0,10))}
  else if(typeof v==='string')r[k]=v.slice(0,800)}return r};
 const sub5=k=>`<p class="sj"><b>${EK[k]?'甄選二階要考：'+EK[k]:'甄選二階不用考試，看備審和作品'}</b>${LM[sch(k)]?sch(k)+'甄選最多填 '+LM[sch(k)]+' 個系':''}</p>`;
@@ -288,7 +298,7 @@ const opt=(k,a,on)=>a.map((c,i)=>`<button id="${k}-${i}" data-chip="${k}" data-v
 const N=Q.length+V.length,qk=i=>i<Q.length?Q[i][0]:V[i-Q.length][0];
 const left=()=>Array.from({length:N-1},(_,i)=>i).filter(i=>!has(qk(i)));
 const deck=()=>{const q=Q[qi],v=V[qi-Q.length];return `<div class="w"><div class="seg" role="img" aria-label="第 ${qi+1} 題，共 ${N} 題">${Array.from({length:N},(_,i)=>`<i class="${has(qk(i))?'d':''} ${i===qi?'n':''}"></i>`).join('')}</div>
-<div class="ask">${q?`<h2 id="qh">${q[1]}</h2>${q[3]?`<div class="row pick">${opt(q[0],q[3],c=>q[0]==='q3'?(S.q3||[]).includes(c):g(q[0])===c)}</div>${q[2]?`<p>${q[2]}</p>`:''}`:`<textarea id="${q[0]}" data-k="${q[0]}" maxlength="800" aria-labelledby="qh" placeholder="${q[2]}">${e(g(q[0]))}</textarea>${has(q[0])?'':`<button class="tx" id="${q[0]}-n" data-no="${q[0]}">${NO}</button>`}`}`
+<div class="ask">${q?`<h2 id="qh">${q[1]}</h2>${q[3]?`<div class="row pick">${opt(q[0],q[3],c=>isM(q[0])?(S[q[0]]||[]).includes(c):g(q[0])===c)}</div>${q[2]?`<p>${q[2]}</p>`:''}`:`<textarea id="${q[0]}" data-k="${q[0]}" maxlength="800" aria-labelledby="qh" placeholder="${q[2]}">${e(g(q[0]))}</textarea>${has(q[0])?'':`<button class="tx" id="${q[0]}-n" data-no="${q[0]}">${NO}</button>`}`}`
 :`<h2>${v[1]}</h2><div class="duel f">${opt(v[0],[v[2],v[3]],c=>g(v[0])===c)}</div>${has(v[0])?`<p>${v[4]}</p>`:''}`}</div>
 <div class="flip"><button class="alt" id="qp" data-q="-1" ${qi?'':'disabled'}>上一題</button><span>${qi+1} / ${N}</span>${qi<N-1?'<button class="go" id="qn" data-q="1">下一題</button>':'<button class="go" id="qn" data-sub="1">去逛科系</button>'}</div>${qi===N-1&&left().length?`<p>還有 ${left().length} 題沒回答。<button class="tx" id="qleft" data-left="1">回去看</button></p>`:''}</div>`};
 /* 先看完資訊再評分：評分放在最後，還沒評分時主按鈕會帶你過去 */
@@ -332,8 +342,8 @@ ${g(k+'.dept')==='other'?`<label for="${k}.other">校系名稱<input id="${k}.ot
 ${g(k+'.dept') in EK?sub5(g(k+'.dept'))+(over(i)?`<p class="sj"><b class="bad">${sch(g(k+'.dept'))}填太多個了，這格換一間學校吧</b></p>`:''):g(k+'.dept')==='other'?'<p class="sj">自己填的系，請到<a href="https://www.jctv.ntut.edu.tw/downloads/116/apply/ugcdrom/index.html" target="_blank" rel="noopener">官方簡章查詢系統</a>查要考什麼、最多能填幾個系。</p>':''}<p style="margin-top:18px"><b>你覺得上的機會？</b></p><div class="row pick">${opt(k+'.tier',['拚拚看','實力相當','比較穩'],c=>g(k+'.tier')===c)}</div><div class="two">${Object.entries(F).map(([x,l])=>area(k+'.'+x,l)).join('')}</div>
 <p style="margin-top:20px"><b>如果只上這一間，會去嗎？</b></p><div class="row pick">${opt(k+'.go',['會去','不會去'],c=>g(k+'.go')===c)}</div>${g(k+'.go')==='不會去'?'<p>那就把這格留給你真的願意去的地方。沒上甄選，後面還有聯合登記分發。</p>':''}</div>`};
 const pages={
-explore:()=>page([`<section class="band" id="deck">${deck()}</section>`,`<section class="w sec" id="depts"><div class="row pick filt">${['全部','動畫','遊戲','視覺','產品','工藝','空間'].map((f,i)=>`<button id="f${i}" data-f="${f}" aria-pressed="${f===filt}">${f}</button>`).join('')}</div>
-<details class="all"><summary>從清單挑，共 ${D.filter(d=>filt==='全部'||d[4]===filt).length} 個</summary><div class="idx">${D.filter(d=>filt==='全部'||d[4]===filt).map(d=>`<button id="m-${d[0]}" data-go="${d[0]}" aria-current="${d[0]===cur}">${d[1]}<small>${has('rate.'+d[0])?g('rate.'+d[0])+' 分':'還沒評分'}</small></button>`).join('')}</div></details><p class="s">${(k=>k<10?'一個一個看，打個分數就好，逛滿 10 個過關。面試、實作是甄選入學才要考，走登記分發只看統測成績。':'已經過關了，想多看幾個也可以。面試、實作是甄選入學才要考，走登記分發只看統測成績。')(need.explore()[1][0])}</p>${card()}</section>`,`<section class="w sec"><p style="margin:0 0 16px">考完統測有兩條路。甄選入學先看統測成績，再考面試或實作，下面寫的就是這條。登記分發只看統測成績，不用面試。</p>${picks().length?picks().map(p=>`<div class="top5"><h3>${D.find(d=>d[0]===p)[2]}</h3>${sub5(p)}${area('why.'+p,'為什麼想多了解它？一句話就好')}<button class="tx" id="x-${p}" data-pick="${p}">從前五拿掉</button></div>`).join('')+(picks().length<5?`<button class="go" id="more" data-sub="1">再去挑 ${5-picks().length} 個</button>`:''):'<p>逛科系時按「放進前五」，就會收在這裡。</p><button class="go" id="godep" data-sub="1">去逛科系</button>'}</section>`]),
+explore:()=>page([`<section class="band" id="deck">${deck()}</section>`,`<section class="w sec" id="depts"><div class="row pick filt">${fchips()}</div>
+<details class="all"><summary>從清單挑，共 ${D.filter(d=>filt==='全部'||d[4]===filt).length} 個</summary><div class="idx">${D.filter(d=>filt==='全部'||d[4]===filt).map(d=>`<button id="m-${d[0]}" data-go="${d[0]}" aria-current="${d[0]===cur}">${d[1]}<small>${has('rate.'+d[0])?g('rate.'+d[0])+' 分':'還沒評分'}</small></button>`).join('')}</div></details><p class="s">${(k=>k<10?'一個一個看，打個分數就好，逛滿 10 個過關。面試、實作是甄選入學才要考，走登記分發只看統測成績。':'已經過關了，想多看幾個也可以。面試、實作是甄選入學才要考，走登記分發只看統測成績。')(need.explore()[1][0])}</p>${lean().length?`<p>照你的答案，可以先從${lean().map(c=>'「'+c+'」').join('和')}類逛起。</p>`:''}${card()}</section>`,`<section class="w sec"><p style="margin:0 0 16px">考完統測有兩條路。甄選入學先看統測成績，再考面試或實作，下面寫的就是這條。登記分發只看統測成績，不用面試。</p>${picks().length?picks().map(p=>`<div class="top5"><h3>${D.find(d=>d[0]===p)[2]}</h3>${sub5(p)}${area('why.'+p,'為什麼想多了解它？一句話就好')}<button class="tx" id="x-${p}" data-pick="${p}">從前五拿掉</button></div>`).join('')+(picks().length<5?`<button class="go" id="more" data-sub="1">再去挑 ${5-picks().length} 個</button>`:''):'<p>逛科系時按「放進前五」，就會收在這裡。</p><button class="go" id="godep" data-sub="1">去逛科系</button>'}</section>`]),
 prepare:()=>page([taskPage(),`<section class="w sec"><h2>替兩件作品留下故事</h2><p>不寫也能拿到徽章。不過先記下來，之後做備審會輕鬆很多。</p><div class="two" style="margin-top:16px">${['a','b'].map((p,i)=>`<div><h3>作品${i?'二':'一'}</h3>${Object.entries(P).map(([k,l])=>k==='name'?`<label for="w${p}.name">${l}<input id="w${p}.name" data-k="w${p}.name" maxlength="80" value="${e(g('w'+p+'.name'))}"></label>`:area('w'+p+'.'+k,l)).join('')}</div>`).join('')}</div></section>`]),
 decide:()=>page([`<section class="w sec"><p style="margin:0 0 16px">這裡先排甄選入學的六個志願，最想去的放最上面，成績出來再調整。沒上的話，後面還有只看統測成績的登記分發。</p>${six.map(i=>{const k='s'+i,o=op===i;return `<div class="wish"><div class="line"><span class="no f">${i}</span><button class="open" id="o${i}" data-open="${i}" aria-expanded="${o}">${e(dname(i))||'還沒決定'}<small>${over(i)?'這間學校填太多個了':slotOk(i)?'寫好了':dname(i)?'點開繼續寫':'點開選一個'}${has(k+'.tier')?'，'+e(g(k+'.tier')):''}</small></button><div class="mv" ${dname(i)?'':'hidden'}><button class="alt" id="u${i}" data-mv="${i},-1" ${i===1?'disabled':''} aria-label="第 ${i} 志願往上移">▲ 往上</button><button class="alt" id="d${i}" data-mv="${i},1" ${i===6?'disabled':''} aria-label="第 ${i} 志願往下移">▼ 往下</button></div></div>
 ${o?`${wbody(i)}`:''}</div>`}).join('')}</section>`]),
@@ -346,7 +356,7 @@ const SUBJ=['國文','英文','數學','設計概論','色彩原理','造形原�
 const ROAD=[];
 /* 道具：撿到就存在 item.<id>，值是數量 */
 const FP=['.........aa.','.......aaab.','......aabbb.','.....aabbbc.','....aabbbcc.','...aabbbccd.','...abbbccd..','..aabbccdd..','..abbbccd...','..abbccdd...','..bbccdd....','...sccd.....','..ss........','.ss.........'];
-const IT={hooh:{name:'鳳王的羽毛',how:'白天騎車時，偶爾會出現在草地上',px:FP,pal:{a:'#e2463c',b:'#f58a34',c:'#ffd04a',d:'#4fae72',s:'#fff3d0'}},bag:{name:'布包袱的羽毛',how:'聖誕節去撿雪橇掉下來的禮物',px:FP,pal:{a:'#ffffff',b:'#f1ece0',c:'#d9d2c2',d:'#d8433b',s:'#a8744a'}}};
+const IT={hooh:{name:'鳳王的羽毛',how:'白天騎車時，偶爾會出現在小徑上',px:FP,pal:{a:'#e2463c',b:'#f58a34',c:'#ffd04a',d:'#4fae72',s:'#fff3d0'}},bag:{name:'布包袱的羽毛',how:'聖誕節去撿雪橇掉下來的禮物',px:FP,pal:{a:'#ffffff',b:'#f1ece0',c:'#d9d2c2',d:'#d8433b',s:'#a8744a'}}};
 const nof=k=>+g('item.'+k)||0,found2=id=>{const t=$('w-toast');if(id){set('item.'+id,String(nof(id)+1));put()}t.innerHTML=id?`<span>${pxs(IT[id].px,IT[id].pal)}</span><p><b>撿到${IT[id].name}</b><br>放進背包了，現在有 ${nof(id)} 根</p>`:'<p>這份禮物是空的，再找找別的</p>';t.hidden=false;clearTimeout(ttm);ttm=setTimeout(()=>{t.hidden=true},id?4200:2200)};let ttm;
 const today=()=>ymd(new Date()),collect=id=>{const k='box.'+id;if(has(k))return false;set(k,today());return true};
 const bday=k=>{const[,m,d]=g(k).split('-').map(Number);return m+'/'+d+' 拿到'};
@@ -358,7 +368,7 @@ const boxp=()=>{const n2=Math.max(3,ROAD.length);return `<h3>道館徽章</h3><d
 <h3>路上的徽章</h3><p class="s">以後在建模世界騎車，路上可能會遇到。</p><div class="tray">${Array.from({length:n2},(_,i)=>{const x=ROAD[i],h=x&&has('box.'+x.id);return `<div class="${h?'':'no'}"><span class="bdg">${h?pxs(x.px,x.pal):'<span class="q">？</span>'}</span><b>${h?e(x.name):'還沒遇到'}</b>${h?`<small>${bday('box.'+x.id)}</small>`:x?`<small>${e(x.hint)}</small>`:''}</div>`}).join('')}</div>`};
 const itemp=()=>`<h3>道具</h3><p class="s">在建模世界騎車撿到的東西會放在這裡。</p><div class="tray two2">${Object.entries(IT).map(([k,x])=>{const c=nof(k);return `<div class="${c?'':'no'}"><span class="bdg ${c?'':'dim'}">${pxs(x.px,x.pal)}</span><b>${c?x.name:'還沒撿到'}</b><small>${c?c+' 根':x.how}</small></div>`}).join('')}</div>`;
 const report=s=>{const o=S;S=s;const L=[],did=v=>pct(v)===100?'（已拿到徽章）':'',add=(l,k)=>{if(has(k))L.push('・'+l+'\n　'+(Array.isArray(S[k])?S[k].join('、'):S[k]))};
- ME.forEach(x=>add(x[1],'me.'+x[0]));add('喜歡的科目','me.like');add('討厭的科目','me.hate');const M=L.splice(0);Q.forEach(q=>add(q[1],q[0]));V.forEach(v=>add(v[1],v[0]));
+ ME.forEach(x=>add(x[1],'me.'+x[0]));add('喜歡的科目','me.like');add('討厭的科目','me.hate');const M=L.splice(0);Q.forEach(q=>add(q[1],q[0]));QOLD.forEach(q=>add(q[1],q[0]));V.forEach(v=>add(v[1],v[0]));
  if(picks().length)L.push('\n我的前五');picks().forEach((p,i)=>L.push((i+1)+'. '+D.find(d=>d[0]===p)[2]+(EK[p]?'\n　甄選二階要考：'+EK[p]:'')+'\n　原因：'+(g('why.'+p)||'還沒寫')));
  const rd=D.filter(d=>has('rate.'+d[0])||has('note.'+d[0])).sort((a,b)=>g('rate.'+b[0])-g('rate.'+a[0]));if(rd.length)L.push('\n科系評分');rd.forEach(d=>L.push((g('rate.'+d[0])||'未評')+' 分｜'+d[1]+(has('note.'+d[0])?'\n　問：'+d[7]+'\n　答：'+g('note.'+d[0]):'')));
  const A=L.splice(0);gl().forEach(G=>{L.push('・目標：'+G.t+(G.d?'（'+dfmt(G.d)+'前）':'')+(G.ok?' 做到了':''));gt(G.id).forEach(x=>L.push('　['+(x.k?'做到':'還沒')+'] '+x.t+(x.d?'（'+dfmt(x.d)+'）':'')))});['a','b'].forEach((p,i)=>Object.entries(P).forEach(([k,l])=>add('作品'+(i+1)+' '+l,'w'+p+'.'+k)));
@@ -398,9 +408,9 @@ document.addEventListener('submit',x=>{x.preventDefault();const f=x.target;
  if(f.id==='mef'){med=false;draw();scrollTo(0,0);return}
  if(f.dataset.g){const i=+f.dataset.g,k='nt'+i;if(!(nw[i]||'').trim())return $(k).focus();addT(nw[i],i);nw[i]='';draw();$(k)?.focus({preventScroll:true});$(k)?.scrollIntoView({block:'nearest'})}
  else{const t=ng.t.trim();if(!t)return $('gt').focus();gone=null;let i=0;if(f.id==='gnew'){i=nid(gl());set('goals',[...gl(),{id:i,t,d:ng.d,ok:0}]);ngo=false}else{set('goals',gl().map(z=>z.id===eg?{...z,t,d:ng.d}:z));eg=0}ng={t:'',d:''};draw();if(i){gg=i;if(ride==='gym')draw();$('nt'+i)?.focus()}}});
-document.addEventListener('click',async x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset;
+document.addEventListener('click',async x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset;const ae=document.activeElement;if(/^(INPUT|TEXTAREA|SELECT)$/.test(ae?.tagName)&&!b.form)ae.blur();
  if(d.tab){if(ride==='gym')shut('in');else if(ride==='road')leave('in');if(d.mt)mt=+d.mt;view=d.tab;history.replaceState(null,'','#'+view);draw();scrollTo(0,0);return}
- if(d.q){qi=Math.max(0,Math.min(N-1,qi+ +d.q));if(ride==='gym'){draw();return}$('deck').innerHTML=deck();$(d.q>0?'qn':'qp')?.focus({preventScroll:true});$('deck').scrollIntoView({block:'nearest'})}
+ if(d.q){qi=Math.max(0,Math.min(N-1,qi+ +d.q));if(ride==='gym'){draw();return}$('deck').innerHTML=deck();$(d.q>0?'qn':'qp')?.focus({preventScroll:true});{const t=$('deck').getBoundingClientRect().top;if(t<0||t>innerHeight*.5)$('prog').scrollIntoView({block:'start'})}}
  else if(d.left){qi=left()[0]??qi;draw();$('prog')?.scrollIntoView({block:'nearest'})}
  else if(d.tk){const x=tl().find(z=>z.id===+d.tk);upT(x.id,{k:x.k?0:1});if(x.k)set('goals',gl().map(z=>z.id===x.g?{...z,ok:0}:z));draw()}
  else if('ed' in d){ed=+d.ed;draw();if(ed)$('et').focus()}
@@ -421,7 +431,7 @@ document.addEventListener('click',async x=>{const b=x.target.closest('button');i
  else if(d.mt){csure=false;mt=+d.mt;med=false;draw()}
  else if(d.med){med=true;draw();$('me.name').focus()}
  else if(d.sj){const k='me.'+d.sj,o='me.'+(d.sj==='like'?'hate':'like'),a=S[k]||[];set(k,a.includes(d.v)?a.filter(x=>x!==d.v):[...a,d.v]);if(!a.includes(d.v)&&S[o])set(o,S[o].filter(x=>x!==d.v));for(const z of ['like','hate'])if(!S['me.'+z]?.length)set('me.'+z,'');med=true;draw()}
- else if(d.chip){const k=d.chip;if(k==='q3'){let a=S.q3||[];a=a.includes(d.v)?a.filter(v=>v!==d.v):d.v===NO?[NO]:[...a.filter(v=>v!==NO),d.v];set(k,a.length?a:'')}else set(k,g(k)===d.v?'':d.v);draw()}
+ else if(d.chip){const k=d.chip;if(isM(k)){let a=S[k]||[];a=a.includes(d.v)?a.filter(v=>v!==d.v):d.v===NO?[NO]:[...a.filter(v=>v!==NO),d.v];set(k,a.length?a:'')}else set(k,g(k)===d.v?'':d.v);draw()}
  else if(d.no){set(d.no,NO);draw()}
  else if(d.rate){const k='rate.'+cur;set(k,g(k)===d.rate?'':d.rate);draw()}
  else if(d.torate){const t=$('rt');t.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('r1').focus({preventScroll:true})}
@@ -460,7 +470,7 @@ const st3=v=>{const p=pct(v);return p===100?'拿到徽章':due(v)};
 let to3=null;const hud=()=>{$('w-go').className='go3';$('w-go').setAttribute('aria-label','自動騎到道館');$('w-name').textContent='命運收服大師';$('w-out').hidden=true;$('w-me').hidden=false;$('w-go').innerHTML=lv.map(v=>`<button id="wg-${v}" data-w="${v}" aria-pressed="${to3===v}">${T[v][0]}<small>${to3===v?'騎過去中…':st3(v)}</small></button>`).join('')};
 const near3=v=>{const b=$('w-stop'),had=!b.hidden;$('world').classList.toggle('near',!!v);b.hidden=!v;$('w-tip').hidden=!!v||!!to3||tipped;if(v){const p=pct(v);b.innerHTML=`<div><b class="f">${T[v][0]}</b><p>${p===100?'你已經拿到'+T[v][3]+'徽章':T[v][2]}</p></div><button class="go" id="w-in" data-in="${v}">${p===100?'再進去看':p?'繼續挑戰':'進去挑戰'}</button>`}};
 let tipped=false;
-const road=async()=>{if(busy)return;setRide('road');hud();$('w-msg').textContent='正在鋪路…';$('w-flat').hidden=true;$('w-tip').textContent=matchMedia('(pointer:coarse)').matches?'推搖桿往前騎，拖曳畫面可以看四周。':'按方向鍵騎車，拖曳畫面可以看四周。';
+const road=async()=>{if(busy)return;setRide('road');hud();$('w-msg').textContent='正在整理小徑…';$('w-flat').hidden=true;$('w-tip').textContent=matchMedia('(pointer:coarse)').matches?'推搖桿往前騎，拖曳畫面可以看四周。':'按方向鍵騎車，拖曳畫面可以看四周。';
  if(!W){busy=true;$('w-load').hidden=false;try{const[{createWorld},fm]=await Promise.all([import('./world.js'),FEST?import('./fest.js'):null,...['Cubic','CubicAll'].map(f=>document.fonts?.load?.('40px '+f,'紅綠黑白朱紫道館').catch(()=>{}))]);await new Promise(z=>setTimeout(z,30));
   W=createWorld({canvas:$('view'),fest:FEST,festival:fm?.festival,dark:FEST==='ny'||FEST==='yuan'||getComputedStyle(document.documentElement).getPropertyValue('color-scheme').includes('dark')&&!getComputedStyle(document.documentElement).getPropertyValue('color-scheme').includes('light')||document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches,data:Object.fromEntries(lv.map(v=>{const z=GEM[v](GC[v]);return[v,{name:T[v][0],colors:GC[v],gem:{rim:z.rim,facets:z.f}}]})),items:IT,onFind:found2,isDay:()=>{const h=new Date().getHours();return h>=6&&h<18},onNear:near3,onAuto:v=>{to3=v;if(v)tipped=true;hud();$('w-tip').hidden=true}});window.__world=W}
   catch(x){console.error(x);busy=false;$('w-msg').textContent='這台裝置開不了建模世界，平面版的內容完全一樣。';$('w-flat').hidden=false;return}busy=false}
@@ -469,18 +479,18 @@ const road=async()=>{if(busy)return;setRide('road');hud();$('w-msg').textContent
 let fabo=false,G=null,wk=0,pk=0,gg=0,cheer={};
 const cat=k=>(D.find(d=>d[0]===k)||[])[4]||'',shortn=k=>(D.find(d=>d[0]===k)||[])[1]||'',goal=()=>gl().find(x=>x.id===gg)||gl()[0];
 const desc=()=>{const s=sub[view];
- if(view==='explore'&&s===0){const q=Q[qi],v=V[qi-Q.length],k=qk(qi),o=v?[v[2],v[3]]:q[3]||[];return{kind:'path',n:N,i:qi,key:k,type:v?'duel':q[3]?'wall':'text',opts:o,on:o.map(c=>k==='q3'?(S.q3||[]).includes(c):g(k)===c),fill:String(g(k)).length,done:Array.from({length:N},(_,i)=>has(qk(i)))}}
+ if(view==='explore'&&s===0){const q=Q[qi],v=V[qi-Q.length],k=qk(qi),o=v?[v[2],v[3]]:q[3]||[];return{kind:'path',n:N,i:qi,key:k,type:v?'duel':q[3]?'wall':'text',opts:o,on:o.map(c=>isM(k)?(S[k]||[]).includes(c):g(k)===c),fill:String(g(k)).length,done:Array.from({length:N},(_,i)=>has(qk(i)))}}
  if(view==='explore'&&s===1)return{kind:'ring',cur,items:D.filter(d=>filt==='全部'||d[4]===filt).map(d=>({k:d[0],cat:d[4],name:d[1],rate:+g('rate.'+d[0]),got:picks().includes(d[0])}))};
  if(view==='explore')return{kind:'shelf',cur:pk,items:Array.from({length:5},(_,i)=>{const p=picks()[i];return{k:p||'e'+i,cat:p?cat(p):'',name:p?shortn(p):'',ok:!!p&&has('why.'+p)}})};
  if(view==='prepare'&&s===1)return{kind:'shelf',cur:wk,items:['a','b'].map((p,i)=>({k:p,cat:'視覺',name:'作品'+(i?'二':'一'),ok:has('w'+p+'.name')}))};
  if(view==='prepare')return{kind:'cairn',cur:ngo?0:goal()?.id||0,goals:[...gl().map(x=>({id:x.id,t:x.t,n:n(gt(x.id),z=>z.k),ok:!!x.ok})),{id:0,t:'',n:0}]};
  return{kind:'steps',cur:op||0,items:six.map(i=>{const k=g('s'+i+'.dept');return{cat:k==='other'?'視覺':cat(k),name:k==='other'?g('s'+i+'.other')||'自己填':shortn(k),ok:!!slotOk(i),over:over(i)}})}};
 /* 面板高度只取最大值，鍵盤彈出或內容變長時，鏡頭才不會一直重新對位 */
-const iz={},gsync=()=>{if(!G||ride!=='gym')return;const p=pct(view),a=$('g-ui'),d=desc(),z=d.kind+(d.type||'')+innerWidth;iz[z]=Math.max(iz[z]||0,a.offsetHeight);G.inset($('w-name').parentNode.getBoundingClientRect().bottom+4,iz[z]+(innerWidth<900?12:30));G.show(d,p===100?100:0);if(p===100&&cheer[view]===0)G.party();cheer[view]=p===100?1:0};
+const iz={},gsync=()=>{if(!G||ride!=='gym')return;const p=pct(view),a=$('g-ui'),d=desc(),z=d.kind+(d.type||'')+innerWidth;iz[z]=Math.max(iz[z]||0,a.offsetHeight);G.inset($('w-name').parentNode.getBoundingClientRect().bottom+4,iz[z]+(innerWidth<900?12:30));try{G.show(d,p===100?100:0)}catch(x){console.error(x)}if(p===100&&cheer[view]===0)G.party();cheer[view]=p===100?1:0};
 const flip3=(a,m,b)=>`<div class="flip">${a}<span>${m}</span>${b}</div>`;
 const gpan={
- path(){const q=Q[qi],v=V[qi-Q.length],k=qk(qi),o=v?[v[2],v[3]]:q[3];return `<h2 class="f">${(v||q)[1]}</h2>${o?`<p class="say">${v?'選一扇門走過去':k==='q3'?'點方塊翻面，可以選好幾個':'點一個方塊翻面'}</p><div class="vh">${opt(k,o,c=>k==='q3'?(S.q3||[]).includes(c):g(k)===c)}</div>`:`<textarea id="${k}" data-k="${k}" maxlength="800" placeholder="${q[2]}">${e(g(k))}</textarea>${has(k)?'':`<button class="tx" id="${k}-n" data-no="${k}">${NO}</button>`}`}${v&&has(k)?`<p class="note">${v[4]}</p>`:''}${flip3(`<button class="alt" id="qp" data-q="-1" ${qi?'':'disabled'}>上一題</button>`,(qi+1)+' / '+N,qi<N-1?`<button class="${has(k)?'go':'alt'}" id="qn" data-q="1">${has(k)?'下一題':'先跳過'}</button>`:'<button class="go" id="qn" data-sub="1">去逛科系</button>')}${qi===N-1&&left().length?`<p class="note">還有 ${left().length} 題沒回答。<button class="tx" id="qleft" data-left="1">回去看</button></p>`:''}`},
- ring(){const L=D.filter(z=>filt==='全部'||z[4]===filt),i=L.findIndex(x=>x[0]===cur),d=L[i],r=+g('rate.'+cur),p=picks().includes(cur),full=!p&&picks().length>4;return `<div class="row pick filt">${['全部','動畫','遊戲','視覺','產品','工藝','空間'].map((f,i)=>`<button id="f${i}" data-f="${f}" aria-pressed="${f===filt}">${f}</button>`).join('')}</div>
+ path(){const q=Q[qi],v=V[qi-Q.length],k=qk(qi),o=v?[v[2],v[3]]:q[3];return `<h2 class="f">${(v||q)[1]}</h2>${o?`<p class="say">${v?'選一扇門走過去':isM(k)?'點方塊翻面，可以選好幾個':'點一個方塊翻面'}</p><div class="vh">${opt(k,o,c=>isM(k)?(S[k]||[]).includes(c):g(k)===c)}</div>`:`<textarea id="${k}" data-k="${k}" maxlength="800" placeholder="${q[2]}">${e(g(k))}</textarea>${has(k)?'':`<button class="tx" id="${k}-n" data-no="${k}">${NO}</button>`}`}${v&&has(k)?`<p class="note">${v[4]}</p>`:''}${flip3(`<button class="alt" id="qp" data-q="-1" ${qi?'':'disabled'}>上一題</button>`,(qi+1)+' / '+N,qi<N-1?`<button class="${has(k)?'go':'alt'}" id="qn" data-q="1">${has(k)?'下一題':'先跳過'}</button>`:'<button class="go" id="qn" data-sub="1">去逛科系</button>')}${qi===N-1&&left().length?`<p class="note">還有 ${left().length} 題沒回答。<button class="tx" id="qleft" data-left="1">回去看</button></p>`:''}`},
+ ring(){const L=D.filter(z=>filt==='全部'||z[4]===filt),i=L.findIndex(x=>x[0]===cur),d=L[i],r=+g('rate.'+cur),p=picks().includes(cur),full=!p&&picks().length>4;return `<div class="row pick filt">${fchips()}</div>
 <div class="hd"><button class="alt" id="prev" data-go="${L[(i+L.length-1)%L.length][0]}" aria-label="上一個系">◀</button><div><h2 class="f">${d[1]}</h2><p class="say">${i+1} / ${L.length}，左右滑也能轉</p></div><button class="alt" id="next" data-go="${L[(i+1)%L.length][0]}" aria-label="下一個系">▶</button></div>
 <div class="lst">${sub5(cur)}<p class="note">${d[6]}</p><p class="s">面試、實作是甄選入學才要考，走登記分發只看統測成績。</p><p class="s">${d[2]}，${d[3].replace('・','，')}，去年設計群甄選 ${d[5]} 名。<a href="${d[8]}" target="_blank" rel="noopener">看這個系的資料</a></p>${area('note.'+cur,d[7])}${rateBox(r)}</div>
 <div class="foot">${pickBtn(r,p,full,'收服了，按一下放走','收服進前五')}</div>`},
@@ -494,10 +504,12 @@ ${x.ok||ed?'':`${all?`<div class="ask2"><p>都做完了，這個目標算做到�
 const gui=()=>{const s=sub[view],k=view==='explore'?['path','ring','five'][s]:view==='prepare'?['cairn','work'][s]:'steps',a=$('g-ui'),y=a.querySelector('.scr')?.scrollTop||0,p=pct(view);if(view==='decide'&&!op)op=1;pk=Math.min(pk,4);const ls=a.querySelector('.lst'),ly=ls?.scrollTop||0,ln=ls?.querySelectorAll('.tl>li').length||0,sj=k+[qi,cur,pk,wk,op,gg,ngo][['path','ring','five','work','steps','cairn'].indexOf(k)]+(k==='cairn'?ngo:''),same=a.dataset.s===sj;a.dataset.s=sj;
  $('w-name').textContent=T[view][0];$('w-out').hidden=false;$('w-me').hidden=true;const w=$('w-go'),fo=document.activeElement?.id==='fab';w.className='fab';w.setAttribute('aria-label','這座道館的步驟');w.innerHTML=SN[view].length>1?`<button id="fab" aria-expanded="${fabo}" aria-label="現在是${SN[view][s][0]}，換一個步驟">${SN[view][s][0].replace(/^(逛|..)/,'$1<br>')}</button><div class="fabm" ${fabo?'':'hidden'}>${SN[view].map((x,i)=>`<button id="sb${i}" data-sub="${i}" aria-pressed="${s===i}"><span>${x[0]}</span><small>${x[1]()}</small></button>`).join('')}</div>`:'';if(fo)$('fab')?.focus({preventScroll:true});
  a.innerHTML=(p===100?`<div class="won3"><p><b>拿到${T[view][3]}徽章！</b><br>去領寶可夢畫冊 BOOK\u00a0${T[view][4]}。</p><button class="alt" id="toshare" data-tab="share" data-mt="1">看徽章盒</button></div>`:'')+(k==='ring'||k==='cairn'?gpan[k]():`<div class="scr">${gpan[k]()}</div>`);a.dataset.k=k;const sc=a.querySelector('.scr');if(sc)sc.scrollTop=same?y:0;const l2=a.querySelector('.lst');if(l2){const m=l2.querySelectorAll('.tl>li').length;l2.scrollTop=ln&&m===ln+1?l2.scrollHeight:same?ly:0}gsync()};
-const pick3=(t,x)=>{const c=i=>$(i)?.click();if(t==='opt'){const b=$(qk(qi)+'-'+x);if(b&&(qk(qi)==='q3'||b.getAttribute('aria-pressed')!=='true'))b.click()}else if(t==='item')x===cur?0:(cur=x,draw());else if(t==='goal'){gg=x;ngo=false;eg=ed=0;draw()}else if(t==='shelf'){if(view==='explore')pk=x;else wk=x;draw()}else if(t==='step'){op=x;draw()}else if(t==='swap'){const[i,j]=x;['dept','other','tier','why','con','go'].forEach(k=>{const a=g('s'+i+'.'+k),c=g('s'+j+'.'+k);set('s'+i+'.'+k,c);set('s'+j+'.'+k,a)});op=j;draw()}else if(t==='focus')$('g-ui').querySelector('textarea')?.focus()};
+const pick3=(t,x)=>{const c=i=>$(i)?.click();if(t==='opt'){const b=$(qk(qi)+'-'+x);if(b&&(isM(qk(qi))||b.getAttribute('aria-pressed')!=='true'))b.click()}else if(t==='item')x===cur?0:(cur=x,draw());else if(t==='goal'){gg=x;ngo=false;eg=ed=0;draw()}else if(t==='shelf'){if(view==='explore')pk=x;else wk=x;draw()}else if(t==='step'){op=x;draw()}else if(t==='swap'){const[i,j]=x;['dept','other','tier','why','con','go'].forEach(k=>{const a=g('s'+i+'.'+k),c=g('s'+j+'.'+k);set('s'+i+'.'+k,c);set('s'+j+'.'+k,a)});op=j;draw()}else if(t==='focus')$('g-ui').querySelector('textarea')?.focus()};
 const enter=async v=>{W.stop();const{createGym}=await import('./gym.js');if(ride!=='road')return;G??=createGym({renderer:W.renderer,canvas:$('view'),dark:W.dark,data:Object.fromEntries(lv.map(v=>{const z=GEM[v](GC[v]);return[v,{name:T[v][0],colors:GC[v],gem:{rim:z.rim,facets:z.f}}]})),onPick:pick3});window.__gym=G;view=v;history.replaceState(null,'','#'+v);cheer={};fabo=false;setRide('gym');G.open(v);draw();$('view').focus({preventScroll:true})};
 const shut=m=>{put();G?.close();setRide(m);$('main').innerHTML='';if(m!=='road')draw()};
 new ResizeObserver(()=>gsync()).observe($('g-ui'));
+/* iPhone 收起鍵盤後，畫面有時會停在被推上去的位置，之後怎麼點都對不準。收完鍵盤就把畫面拉回原位 */
+document.addEventListener('focusout',()=>{for(const t of[60,400])setTimeout(()=>{if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName))return;$('world').style.setProperty('--kb','0px');if(ride==='gym'||ride==='road')scrollTo(0,0);else{const y=scrollY;scrollTo(0,y+1);scrollTo(0,y)}},t)});
 /* 點到別的地方就收起步驟選單 */
 $('world').addEventListener('pointerdown',x=>{if(fabo&&!x.target.closest('.fab')){fabo=false;$('fab').setAttribute('aria-expanded','false');document.querySelector('.fabm').hidden=true}});
 {const V2=window.visualViewport,f=()=>$('world').style.setProperty('--kb',(ride==='gym'&&V2.scale<1.05?Math.max(0,innerHeight-V2.height-V2.offsetTop):0)+'px');V2?.addEventListener('resize',f);V2?.addEventListener('scroll',f)}
